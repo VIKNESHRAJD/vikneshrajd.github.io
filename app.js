@@ -1,6 +1,6 @@
 import {initGitHub} from './github-sync.js?v=3.3.0';
 import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=3.1.1';
-import {initAssistant} from './assistant.js?v=3.5.0';
+import {initAssistant} from './assistant.js?v=3.6.0';
 import {makeGPU,getLibraryStatus} from './graphics.js?v=3.1.1';
 import {portraitPoints} from './portrait.js?v=3.1.1';
 import {createUniverse} from './universe.js?v=3.1.1';

@@ -7,7 +7,7 @@ DEST=ROOT/'_site'
 if DEST.exists():shutil.rmtree(DEST)
 DEST.mkdir()
 allowed={'.html','.css','.js','.mjs','.json','.svg','.png','.jpg','.jpeg','.webp','.ico','.wav','.mp3','.ogg','.m4a','.txt','.xml','.woff2','.bib'}
-root_assets='index.html style.css app.js assistant.js multilingual.js tamil-data.js experience.js graphics.js github-sync.js knowledge.js portrait.js research.css research.js scene-geometry.js showcases.css showcases.js universe.js voice.js favicon.svg robots.txt sitemap.xml social-card.png github-data.json .nojekyll CNAME scroll-story.js scroll-story.css vr-opening.js vr-opening.css'.split()
+root_assets='index.html style.css app.js assistant.js multilingual.js tamil-data.js experience.js graphics.js github-sync.js knowledge.js portrait.js research.css research.js scene-geometry.js showcases.css showcases.js universe.js voice.js favicon.svg robots.txt sitemap.xml social-card.png github-data.json .nojekyll CNAME scroll-story.js scroll-story.css vr-opening.js vr-opening.css public-ai-config.js'.split()
 for name in root_assets:
     path=ROOT/name
     if path.is_file() and not path.is_symlink():shutil.copy2(path,DEST/path.name)

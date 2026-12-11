@@ -19,3 +19,9 @@ github-data.tmp
 .scroll-backups/
 
 .vr-backups/
+
+public-backend/node_modules/
+
+public-backend/.wrangler/
+
+public-backend/.dev.vars*

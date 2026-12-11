@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vikneshraj-portfolio-ai",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "vars": { "ALLOWED_ORIGINS": "https://vikneshrajd.github.io,http://127.0.0.1:8042,http://localhost:8042", "PUBLIC_AI_ENABLED": "true" },
+  "ratelimits": [
+    { "name": "CLIENT_LIMIT", "namespace_id": "36001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "BURST_LIMIT", "namespace_id": "36002", "simple": { "limit": 25, "period": 60 } }
+  ],
+  "observability": { "enabled": false }
+}
