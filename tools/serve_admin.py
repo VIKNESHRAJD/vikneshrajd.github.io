@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from admin_content import ROOT,load,save,revision
 from intelligence import collect,atomic
+from research_agent import run_action
 ASSETS=Path(__file__).parent/'admin'
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
@@ -26,12 +27,24 @@ class Handler(BaseHTTPRequestHandler):
             with self.server.lock:
                 try:return self.send(200,{'content':load(self.server.root),'revision':revision(self.server.root),'token':self.server.token})
                 except Exception as exc:return self.send(500,{'error':str(exc)})
-        paths={'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
+        paths={'/research-agent':('research-agent.html','text/html; charset=utf-8'),'/research-agent.css':('research-agent.css','text/css; charset=utf-8'),'/research-agent.js':('research-agent.js','text/javascript; charset=utf-8'),'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
         if route not in paths:return self.send(404,{'error':'Not found'})
         filename,mime=paths[route];return self.send(200,(ASSETS/filename).read_bytes(),mime)
     def do_POST(self):
         origin=f'http://{self.headers.get("Host")}'
         if not self.allowed() or self.headers.get('Origin')!=origin or not secrets.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.send(403,{'error':'Local same-origin token required'})
+        if self.path=='/api/research-agent':
+            if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
+            if not self.server.research_lock.acquire(blocking=False):return self.send(429,{'error':'Research workflow already running'})
+            try:
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=40000:return self.send(413,{'error':'Invalid request size'})
+                data=json.loads(self.rfile.read(size))
+                if not isinstance(data,dict):return self.send(400,{'error':'JSON object required'})
+                return self.send(200,run_action(self.server.root,data))
+            except (ValueError,KeyError,TypeError,AttributeError) as exc:return self.send(400,{'error':str(exc)[:300]})
+            except Exception:return self.send(503,{'error':'Research service unavailable. Check network for discovery or local Ollama and model for analysis.'})
+            finally:self.server.research_lock.release()
         if self.path=='/api/intelligence':
             with self.server.lock:
                 try:
@@ -48,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,KeyError,TypeError) as exc:return self.send(400,{'error':str(exc)})
         except Exception as exc:return self.send(500,{'error':str(exc)})
 def make_server(port,root=ROOT):
-    server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.root=root;server.token=secrets.token_urlsafe(32);server.lock=threading.Lock();return server
+    server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.root=root;server.token=secrets.token_urlsafe(32);server.lock=threading.Lock();server.research_lock=threading.Lock();return server
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8035);a=p.parse_args();server=make_server(a.port);print(f'Private portfolio studio: http://127.0.0.1:{server.server_port}/',flush=True)
     try:server.serve_forever()
