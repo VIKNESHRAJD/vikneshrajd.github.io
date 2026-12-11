@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Private local editor: never bind to a public interface."""
+import argparse,json,secrets,threading
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+from admin_content import ROOT,load,save,revision
+ASSETS=Path(__file__).parent/'admin'
+class Handler(BaseHTTPRequestHandler):
+    def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
+    def send(self,status,data,mime='application/json; charset=utf-8'):
+        if isinstance(data,dict):data=json.dumps(data,ensure_ascii=False).encode()
+        self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('X-Frame-Options','DENY');self.send_header('Referrer-Policy','no-referrer');self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");self.end_headers();self.wfile.write(data)
+    def do_GET(self):
+        if not self.allowed():return self.send(403,{'error':'Invalid host'})
+        route=urlsplit(self.path).path
+        if route=='/api/content':
+            with self.server.lock:
+                try:return self.send(200,{'content':load(self.server.root),'revision':revision(self.server.root),'token':self.server.token})
+                except Exception as exc:return self.send(500,{'error':str(exc)})
+        paths={'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
+        if route not in paths:return self.send(404,{'error':'Not found'})
+        filename,mime=paths[route];return self.send(200,(ASSETS/filename).read_bytes(),mime)
+    def do_POST(self):
+        origin=f'http://{self.headers.get("Host")}'
+        if not self.allowed() or self.headers.get('Origin')!=origin or not secrets.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.send(403,{'error':'Local same-origin token required'})
+        if self.path!='/api/save':return self.send(404,{'error':'Not found'})
+        if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
+        try:
+            size=int(self.headers.get('Content-Length','0'))
+            if not 0<size<=600000:return self.send(413,{'error':'Invalid request size'})
+            payload=json.loads(self.rfile.read(size))
+            with self.server.lock:result=save(payload['content'],payload['revision'],self.server.root)
+            return self.send(200,result)
+        except (ValueError,KeyError,TypeError) as exc:return self.send(400,{'error':str(exc)})
+        except Exception as exc:return self.send(500,{'error':str(exc)})
+def make_server(port,root=ROOT):
+    server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.root=root;server.token=secrets.token_urlsafe(32);server.lock=threading.Lock();return server
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8035);a=p.parse_args();server=make_server(a.port);print(f'Private portfolio studio: http://127.0.0.1:{server.server_port}/',flush=True)
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close()
+if __name__=='__main__':main()

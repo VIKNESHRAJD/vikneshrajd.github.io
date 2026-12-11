@@ -76,8 +76,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception: ready=False
             return self.reply(200,{'ready':ready,'model':self.server.model})
         path='index.html' if path=='/' else path.lstrip('/')
-        allowed={'index.html','style.css','app.js','graphics.js','universe.js','portrait.js','assistant.js','knowledge.js','voice.js','experience.js','favicon.svg','social-card.png','robots.txt','sitemap.xml','vendor/three.module.js','vendor/LICENSE'} | {f'audio/chapter-{i:02d}.wav' for i in range(1,6)}
-        if path not in allowed and not re.fullmatch(r'audio/assistant/(?:manifest\.json|[a-z0-9-]+\.wav)',path): return self.reply(404,{'error':'Not found'})
+        if path in ('projects','projects/','research','research/'):path=path.rstrip('/')+'/index.html'
+        allowed={'index.html','style.css','app.js','graphics.js','universe.js','portrait.js','assistant.js','knowledge.js','voice.js','experience.js','favicon.svg','social-card.png','robots.txt','sitemap.xml','vendor/three.module.js','vendor/LICENSE','scene-geometry.js','github-sync.js','github-data.json','showcases.js','showcases.css','research.js','research.css'} | {f'audio/chapter-{i:02d}.wav' for i in range(1,6)}
+        if path not in allowed and not re.fullmatch(r'(?:audio/assistant/(?:manifest\.json|[a-z0-9-]+\.wav)|projects/[a-z0-9-]+\.(?:html|svg)|research/[a-z0-9-]+\.(?:html|txt))',path): return self.reply(404,{'error':'Not found'})
         file=(ROOT/path).resolve()
         if not file.is_relative_to(ROOT) or not file.is_file(): return self.reply(404,{'error':'Not found'})
         raw=file.read_bytes(); total=len(raw); code=200; content_range=None

@@ -10,16 +10,193 @@ let prefs={};try{prefs=JSON.parse(localStorage.getItem('vd-experience-v3')||'{}'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||prefs.reduced===true;
 if(reduced)document.documentElement.classList.add('reduce-motion');
 const projects=[
- {title:'DataPilot AI',category:'AI Engineering',status:'In development',shape:'network',desc:'An AI-powered research and data science platform integrating dataset discovery, automated preprocessing, LLM reasoning, multi-agent orchestration and research memory.',focus:'Dataset discovery · automated preprocessing · multi-agent workflows · research memory. These are project objectives, not claims of finished functionality.',tags:['Python','LLMs','AI Agents','Ollama','RAG'],url:'https://github.com/VIKNESHRAJD/DataPilot-AI'},
- {title:'DNA Variant Effect Prediction',category:'Research',status:'Ongoing research',shape:'dna',desc:'Hybrid CNN and Hidden Markov Model architecture for genetic variant pathogenicity prediction using ClinVar and GRCh38.',focus:'Reference and alternate sequences, gene-disjoint evaluation, probability calibration and uncertainty. Research only; not a clinical diagnostic tool.',tags:['CNN','HMM','ClinVar','GRCh38','Bioinformatics'],url:'https://github.com/VIKNESHRAJD/DNA-Variant-HMM'},
- {title:'Aquatic AI',category:'Research',status:'Academic project · ICRTEM 2025',shape:'wave',desc:'Aquatic mammal sound classification using CNN-GRU with Wav2Vec 2.0 for bioacoustic monitoring.',focus:'Audio representations, temporal learning and aquatic species identification. A conference contribution is listed in the résumé.',tags:['CNN','GRU','Wav2Vec 2.0','Audio'],url:'https://github.com/VIKNESHRAJD/AQUATIC-AI'},
- {title:'Deepfake Detection',category:'Deep Learning',status:'Academic project',shape:'grid',desc:'Xception CNN-LSTM architecture for manipulated video detection using FaceForensics++.',focus:'Video frame extraction, image preprocessing, augmentation and spatial-temporal classification.',tags:['Xception','LSTM','Computer Vision','FaceForensics++']},
- {title:'NeuroMath',category:'Deep Learning',status:'Experiments',shape:'network',desc:'Exploring the mathematical foundations of neural networks through practical implementations.',focus:'Activation functions, loss functions, gradient flow and neural network experiments.',tags:['NumPy','Jupyter','Mathematics'],url:'https://github.com/VIKNESHRAJD/NeuroMath'},
- {title:'Web Applications',category:'Engineering',status:'Selected development work',shape:'grid',desc:'Interactive AI-driven web applications and data visualization platforms.',focus:'Responsive interfaces and practical applications built using web technologies and Python.',tags:['HTML','CSS','JavaScript','Streamlit']},
- {title:'IoT Wearable Safety',category:'Engineering',status:'Conference · NCRACE 2024',shape:'sphere',desc:'An IoT-integrated wearable device concept for enhanced fire detection and navigation assistance.',focus:'Wearable technology, environmental safety and intelligent navigation assistance.',tags:['IoT','Wearables','Safety']}
+  {
+    "title": "DataPilot AI",
+    "category": "AI Engineering",
+    "status": "In development",
+    "shape": "network",
+    "desc": "An AI-powered research and data science platform integrating dataset discovery, automated preprocessing, LLM reasoning, multi-agent orchestration and research memory.",
+    "focus": "Dataset discovery · automated preprocessing · multi-agent workflows · research memory. These are project objectives, not claims of finished functionality.",
+    "tags": [
+      "Python",
+      "LLMs",
+      "AI Agents",
+      "Ollama",
+      "RAG"
+    ],
+    "url": "https://github.com/VIKNESHRAJD/DataPilot-AI"
+  },
+  {
+    "title": "DNA Variant Effect Prediction",
+    "category": "Research",
+    "status": "Ongoing research",
+    "shape": "dna",
+    "desc": "Hybrid CNN and Hidden Markov Model architecture for genetic variant pathogenicity prediction using ClinVar and GRCh38.",
+    "focus": "Reference and alternate sequences, gene-disjoint evaluation, probability calibration and uncertainty. Research only; not a clinical diagnostic tool.",
+    "tags": [
+      "CNN",
+      "HMM",
+      "ClinVar",
+      "GRCh38",
+      "Bioinformatics"
+    ],
+    "url": "https://github.com/VIKNESHRAJD/DNA-Variant-HMM"
+  },
+  {
+    "title": "Aquatic AI",
+    "category": "Research",
+    "status": "Academic project · ICRTEM 2025",
+    "shape": "wave",
+    "desc": "Aquatic mammal sound classification using CNN-GRU with Wav2Vec 2.0 for bioacoustic monitoring.",
+    "focus": "Audio representations, temporal learning and aquatic species identification. A conference contribution is listed in the résumé.",
+    "tags": [
+      "CNN",
+      "GRU",
+      "Wav2Vec 2.0",
+      "Audio"
+    ],
+    "url": "https://github.com/VIKNESHRAJD/AQUATIC-AI"
+  },
+  {
+    "title": "Deepfake Detection",
+    "category": "Deep Learning",
+    "status": "Academic project",
+    "shape": "grid",
+    "desc": "Xception CNN-LSTM architecture for manipulated video detection using FaceForensics++.",
+    "focus": "Video frame extraction, image preprocessing, augmentation and spatial-temporal classification.",
+    "tags": [
+      "Xception",
+      "LSTM",
+      "Computer Vision",
+      "FaceForensics++"
+    ]
+  },
+  {
+    "title": "NeuroMath",
+    "category": "Deep Learning",
+    "status": "Experiments",
+    "shape": "network",
+    "desc": "Exploring the mathematical foundations of neural networks through practical implementations.",
+    "focus": "Activation functions, loss functions, gradient flow and neural network experiments.",
+    "tags": [
+      "NumPy",
+      "Jupyter",
+      "Mathematics"
+    ],
+    "url": "https://github.com/VIKNESHRAJD/NeuroMath"
+  },
+  {
+    "title": "Web Applications",
+    "category": "Engineering",
+    "status": "Selected development work",
+    "shape": "grid",
+    "desc": "Interactive AI-driven web applications and data visualization platforms.",
+    "focus": "Responsive interfaces and practical applications built using web technologies and Python.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Streamlit"
+    ]
+  },
+  {
+    "title": "IoT Wearable Safety",
+    "category": "Engineering",
+    "status": "Conference · NCRACE 2024",
+    "shape": "sphere",
+    "desc": "An IoT-integrated wearable device concept for enhanced fire detection and navigation assistance.",
+    "focus": "Wearable technology, environmental safety and intelligent navigation assistance.",
+    "tags": [
+      "IoT",
+      "Wearables",
+      "Safety"
+    ]
+  }
 ];
-const showcaseLinks={"DataPilot AI": "projects/datapilot-ai.html", "DNA Variant Effect Prediction": "projects/dna-variant-hmm.html", "Aquatic AI": "projects/aquatic-ai.html", "Deepfake Detection": "projects/deepfake-detection.html", "NeuroMath": "projects/neuromath.html", "Web Applications": "projects/web-applications.html", "IoT Wearable Safety": "projects/iot-wearable-safety.html"};
-const skills=[['Languages',['Python','R','C','C++','SQL','PL/SQL']],['AI & deep learning',['Machine Learning','CNN','LSTM','GRU','Transformers','LLMs','Agentic AI']],['Probabilistic research',['HMM','Bayesian Networks','Kalman Filters','DBN','Calibration']],['Data science',['NumPy','Pandas','SciPy','scikit-learn','Matplotlib','Power BI','KNIME','JASP']],['Engineering',['Docker','Kubernetes','Git','GitHub','HTML','CSS','JavaScript','Streamlit']],['Tools & systems',['Jupyter','VS Code','Anaconda','Eclipse','Android Studio','Ollama','macOS','Linux','Windows']]];
+const showcaseLinks={
+  "DataPilot AI": "projects/datapilot-ai.html",
+  "DNA Variant Effect Prediction": "projects/dna-variant-hmm.html",
+  "Aquatic AI": "projects/aquatic-ai.html",
+  "Deepfake Detection": "projects/deepfake-detection.html",
+  "NeuroMath": "projects/neuromath.html",
+  "Web Applications": "projects/web-applications.html",
+  "IoT Wearable Safety": "projects/iot-wearable-safety.html"
+};
+const skills=[
+  [
+    "Languages",
+    [
+      "Python",
+      "R",
+      "C",
+      "C++",
+      "SQL",
+      "PL/SQL"
+    ]
+  ],
+  [
+    "AI & deep learning",
+    [
+      "Machine Learning",
+      "CNN",
+      "LSTM",
+      "GRU",
+      "Transformers",
+      "LLMs",
+      "Agentic AI"
+    ]
+  ],
+  [
+    "Probabilistic research",
+    [
+      "HMM",
+      "Bayesian Networks",
+      "Kalman Filters",
+      "DBN",
+      "Calibration"
+    ]
+  ],
+  [
+    "Data science",
+    [
+      "NumPy",
+      "Pandas",
+      "SciPy",
+      "scikit-learn",
+      "Matplotlib",
+      "Power BI",
+      "KNIME",
+      "JASP"
+    ]
+  ],
+  [
+    "Engineering",
+    [
+      "Docker",
+      "Kubernetes",
+      "Git",
+      "GitHub",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Streamlit"
+    ]
+  ],
+  [
+    "Tools & systems",
+    [
+      "Jupyter",
+      "VS Code",
+      "Anaconda",
+      "Eclipse",
+      "Android Studio",
+      "Ollama",
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  ]
+];
 const topics=[{title:'About me',text:'I am Vikneshraj D, pursuing M.Sc. Data Science at SASTRA University and MBA Systems, with a B.Sc. in Artificial Intelligence.',tags:['Education','Research','Engineering']},...projects,{title:'Conferences',text:'ICRTEM 2025 — Aquatic Mammal Classification Using Deep Learning-Driven Audio Analysis: A Bioacoustic Approach. NCRACE 2024 — Empowering Safety: An IoT-Integrated Wearable Device for Enhanced Fire Detection and Navigation Assistance.',tags:['2025','2024'],anchor:'#research'},{title:'Technical skills',text:'Python, R, C/C++, SQL, machine learning, deep learning, probabilistic models, data analytics and development tools. Some are ongoing learning areas.',tags:['AI','Data Science','Engineering'],anchor:'#skills'},{title:'Collaborate',text:'Open to conversations about AI, data science, scientific research and intelligent automation. Contact me at vikneshrajd@proton.me.',tags:['Contact'],anchor:'#contact'}];
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function tags(arr=[]){const wrap=el('div','tags');arr.forEach(t=>wrap.append(el('span','tag',t)));return wrap}

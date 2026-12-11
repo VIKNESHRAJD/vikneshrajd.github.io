@@ -11,3 +11,7 @@ __pycache__/
 _site/
 github-data.json
 github-data.tmp
+
+# Local studio backups (never publish)
+.admin-backups/
+.venv-admin/

@@ -1,3 +1,25 @@
+# Beyond the Known — V3.4.0 | Portfolio Studio
+
+## Private administration dashboard
+This upgrade provides a loopback-only visual content editor for the seven existing projects, five research records and six skill groups, plus the homepage tagline, about text, education summary and collaboration message. It writes actual static files, not only browser storage. Edits update the corresponding archive, case study, homepage, universe data and existing assistant records where applicable. The assistant does not automatically ingest new article bodies. Cinematic narration, personal name, education badges, emails, project slugs, conference dates/classification and particle assets are unchanged. Creation/deletion of project or research records is not available in this release.
+
+1. Commit or back up your current files, then extract V3.4.0 into your existing Git-connected folder. Generated audio and models are excluded from the archive.
+2. Create an isolated editor environment: `python3 -m venv .venv-admin`.
+3. Install the one editor dependency: `.venv-admin/bin/python -m pip install -r tools/admin-requirements.txt`.
+4. Test: `.venv-admin/bin/python tools/test_admin.py`.
+5. Launch: `.venv-admin/bin/python tools/serve_admin.py --port 8035` and open `http://127.0.0.1:8035/`.
+6. Choose a section, edit, then Save changes. Nothing is pushed automatically. Reload reads current files and rejects stale concurrent saves. Backups of changed files live in `.admin-backups/<timestamp>/`; to restore, inspect the backup and copy its contents over the project root (commit or back up your current work first). Git is also available for version history.
+7. In a second terminal, from the project folder, `python3 tools/check_release.py && python3 tools/build_pages.py`, then `python3 -m http.server 8036 --bind 127.0.0.1 --directory _site`. Open `http://127.0.0.1:8036/`. Rebuild `_site` after edits. This serves the public-only build, not your workspace or backups.
+8. Review `git status` and `git diff`; commit and push to main when satisfied. Keep the V3.3 GitHub Actions Pages publishing source. The allowlisted Pages build excludes tools, editor, backups, model weights and virtual environments. Editor source can be in your public Git repository; this does not provide a remote admin login. Never expose the local server via a tunnel or public network.
+
+If assistant knowledge changes, previously generated voice clips for modified text will not match. The assistant uses text rather than playing an outdated clip; regenerate assistant clips with your existing `.venv-voice/bin/python tools/generate_assistant_voice.py --voice am_puck --speed 0.92` when desired. Restart the local AI server after edits to reload knowledge. Cinematic WAV files are not touched; edit their script and regenerate separately if your biography has changed. The local AI server's static file allowlist now covers the current public project/research pages and particle/GitHub modules.
+
+## Validation
+See TESTING.md. The browser UI was exercised in an isolated Chromium document bridged to the real loopback API because direct local navigation is blocked in the test environment. Safari and actual GitHub deployment remain unverified. No audio or model generation was performed for this release.
+
+---
+
+## Previous release documentation (V3.3.0 and earlier)
 # Beyond the Known — V3.3.0 | Automatic GitHub synchronization
 
 ## Upgrade

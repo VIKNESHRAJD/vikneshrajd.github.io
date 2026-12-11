@@ -1,3 +1,15 @@
+# V3.4.0 validation
+
+- `python tools/test_admin.py`: three tests passed, including real local HTTP GET/POST, backup creation, cross-origin and missing token rejection, stale revision rejection, unsafe URL rejection, persisted project/skills/profile/research edits and escaped markup.
+- Chromium desktop and mobile editor tests passed using an isolated document and a bridge to the real loopback HTTP API, operating on a disposable copy. Direct browser URL navigation blocked by environment policy. Save confirmed in generated knowledge.js; research navigation and no mobile horizontal overflow checked.
+- `node --check tools/admin/admin.js`: passed.
+- `python tools/check_release.py`: passed, 115 unique home IDs, all 15 public HTML pages and 12 knowledge records.
+- `python tools/test_github_sync.py`: 2 tests passed (simulated failure is expected).
+- `node tools/test_scenes.mjs`: passed, 20 exact-size finite point clouds and sequence tests.
+- `python tools/build_pages.py`: passed; editor and backups excluded from public artifact.
+- Actual Safari, remote deployment, microphone and neural inference not tested. Audio intentionally excluded; existing audio remains local.
+
+---
 # V3.3.0 validation
 - PASS: 115 unique homepage IDs, local assets and imports, 15 HTML pages, 12 knowledge records, JS/Python syntax.
 - PASS: 20 deterministic scene geometries and automatic sequence tests.
