@@ -1,0 +1,1 @@
+Optional offline Three.js: download the MIT-licensed module from https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js to this directory as three.module.js. Keep the upstream license with it. The default site uses native WebGL immediately and upgrades to Three.js when the library loads.
