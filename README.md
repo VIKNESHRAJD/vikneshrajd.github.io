@@ -1,3 +1,59 @@
+# Beyond the Known — V3.1.1 | Living particle scenes
+
+Automatic morphing is enabled on first load. Six physical scenes follow the five existing mode labels: Identity → Intelligence (human brain) → Genomics (B-DNA model) → Systems (1984-inspired Macintosh, then vintage tape-drive mainframe data centre) → Discovery (spiral galaxy) → Identity. Each scene lasts nine seconds of active hero animation, including a roughly 1.65-second GPU transition. The cycle pauses while the hero is off-screen, a dialog is open, or motion is paused. Reduced-motion settings start with motion paused. Clicking any mode locks the selected shape; Auto morph resumes from that scene. The Systems subscene button selects either computing scene. Reconstruct returns to the portrait. The cinematic film retains its five audio chapters; its engineering chapter switches from Macintosh to mainframe at the midpoint.
+
+The new `scene-geometry.js` builds seeded 3D point clouds. The DNA model has 23 discrete base pairs, right-handed double-helical backbones, about 10.5 base pairs per turn, approximately 0.34 nm rise per pair and unequal grooves (reference: https://www.ncbi.nlm.nih.gov/books/NBK6545/). It is an idealized visual model, not a specific DNA sequence, atomic coordinate dataset or chemical simulation. Brain geometry is a stylized cerebral silhouette, sulcal folds, cerebellum and stem, not an MRI-derived anatomy mesh. Both computing shapes are original period-inspired models, not exact historical replicas. Discovery is a stylized spiral galaxy.
+
+## Upgrade (same Git-connected folder)
+
+Commit or back up local changes. Extract the V3.1.1 archive into your existing portfolio folder. It does not include generated audio, model weights or virtual environments. `portrait.js`, `knowledge.js`, voice scripts, project showcases and the GLSL rendering engine remain unchanged. Run:
+
+```sh
+python3 tools/check_release.py
+node tools/test_scenes.mjs # optional: requires Node
+python3 -m http.server 8032
+```
+
+Open http://localhost:8032/ and observe the automatic transition. Use `?renderer=canvas` for fallback comparison or `?renderer=native` to force native WebGL. The Three.js CDN remains optional. See TESTING.md for verified scope. GitHub Pages is supported; existing WAVs should be kept.
+
+```sh
+git status
+git add .
+git diff --cached --stat
+git commit -m "v3.1.1: Automatic particle scenes and vintage computing visuals"
+git tag -a v3.1.1 -m "Living particle scenes"
+git push origin main
+git push origin v3.1.1
+```
+
+---
+
+Previous release documentation follows for reference.
+
+# Beyond the Known — V3.1.0
+
+## Interactive Project Showcases
+
+Seven dedicated static case studies and a searchable project archive at `projects/index.html`. Each case study includes a project question, conceptual architecture, expandable stages, proposed evaluation criteria and limitations. Original SVG particle artwork is bundled. No accuracy figures or publication claims have been invented. Repository URLs are carried forward from V3.0.0 and were not live-verified in this upgrade.
+
+### Upgrade
+
+Commit or back up your current Git-connected folder, then extract the V3.1.0 ZIP over that same folder. Existing audio WAVs, the assistant manifest, model weights and virtual environments are not in this archive and are not replaced. The existing knowledge and portrait files are byte-identical to V3.0.0. Run `python3 tools/check_release.py` and `python3 -m http.server 8031` from the project root, and visit http://localhost:8031/projects/index.html. The homepage project detail dialogs also link to the case studies. To run local AI, use your previous `tools/serve_ai.py` invocation with port 8031. GitHub Pages needs no extra setup.
+
+```sh
+git status
+git add .
+git diff --cached --stat
+git commit -m "v3.1.0: Interactive project showcases"
+git tag -a v3.1.0 -m "Interactive project showcases"
+git push origin main
+git push origin v3.1.0
+```
+
+See TESTING.md for validation. Previous documentation below is retained for existing components; use the V3.1.0 commands above for this release.
+
+---
+
 # Beyond the Known — Vikneshraj D
 
 **Version 3.0.0 — Intelligent Digital Identity.**

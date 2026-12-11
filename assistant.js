@@ -1,5 +1,5 @@
-import {initVoice} from './voice.js?v=3.0.0';
-import {KNOWLEDGE} from './knowledge.js?v=3.0.0';
+import {initVoice} from './voice.js?v=3.1.0';
+import {KNOWLEDGE} from './knowledge.js?v=3.1.0';
 const stop = new Set('a an the is are was were of to in for on and or me my your his her about what how why which can could would should do does did tell show please more it this that they their you he i with as use uses using used'.split(' '));
 export const tokens = s => [...new Set((s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(t=>!stop.has(t)))];
 export function retrieve(query, previous=''){

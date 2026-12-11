@@ -27,3 +27,25 @@ print(f'PASS: {len(p.ids)} unique HTML IDs, local assets and imports, anchors, P
 print('JavaScript syntax: '+('passed' if shutil.which('node') else 'skipped (Node not installed)'))
 clips=[ROOT/'audio'/f'chapter-{i:02d}.wav' for i in range(1,6)]
 print(f'Cinematic WAVs: {sum(f.is_file() for f in clips)}/5; assistant manifest: {"present" if (ROOT/"audio/assistant/manifest.json").is_file() else "missing"}. Missing audio is expected in the upgrade archive.')
+# V3.1: validate all showcase pages, images, relative navigation and fragment targets.
+from urllib.parse import urlsplit, unquote
+class ShowcasePage(HTMLParser):
+    def __init__(self): super().__init__();self.ids=[];self.refs=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a:self.ids.append(a['id'])
+        for key in ('href','src'):
+            if key in a and tag in ('a','link','script','img'):self.refs.append(a[key])
+pages={}
+for f in [ROOT/'index.html',*(ROOT/'projects').glob('*.html')]:
+    p=ShowcasePage();p.feed(f.read_text());assert len(set(p.ids))==len(p.ids),f;pages[f.resolve()]=p
+for f,p in pages.items():
+    for ref in p.refs:
+        u=urlsplit(ref)
+        if u.scheme or u.netloc:continue
+        target=(f.parent/unquote(u.path)).resolve() if u.path else f
+        if target.is_dir():target=target/'index.html'
+        assert target.is_file(),(f,ref)
+        if u.fragment and target in pages:assert u.fragment in pages[target].ids,(f,ref)
+assert len(pages)==9
+print('PASS: 7 project case studies, project directory, home page, local page links, fragments and images.')

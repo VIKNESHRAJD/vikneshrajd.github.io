@@ -1,6 +1,16 @@
-# V3.0.0 validation
+# V3.1.1 validation — Living particle scenes
 
-- Offline release checker: HTML IDs, duplicate attributes, local asset/import references, anchors, Python syntax, knowledge record IDs and required SEO assets. JavaScript syntax validated using Node. Run `python3 tools/check_release.py` locally.
-- Desktop and mobile isolated Chromium tests at 1440×1000 and 390×844: project count, launch-card assistant and cinematic navigation, project question retrieval, universe search/selection, mobile menu link, saved preference values, fresh render at 5,000 points, simulated GitHub data and refresh, horizontal overflow. Browser navigation was blocked by the environment, so modules were assembled into an isolated document with Canvas rendering, a localStorage stand-in and reload intent check; fresh documents loaded the saved settings. The last test was not an actual production page reload. GitHub fetch used mock values, not live data.
-- Final GPU renderer, Safari, real microphone/recognition, actual neural voice and actual Ollama model not verified here. No production deployment or GitHub push performed. Performance changes are design improvements, not measured benchmark claims.
-- Knowledge and generated audio compatibility: knowledge.js and narration.json unchanged from V2.6.0. No generated WAVs or model files are included; preserve existing files by extracting over the existing folder. The original portrait image is not included; derived recognizable point cloud is retained.
+- Passed release checker: 105 unique homepage IDs, all nine HTML pages, local assets, anchors, JS syntax and Python syntax.
+- Passed Node geometry tests: 20 generated clouds (five shapes at four point counts), finite coordinates, exact sizes, six-scene automatic order and timing boundaries, restart from any scene, stable reduced-motion poses.
+- Passed isolated Chromium with Canvas renderer: default automatic mode, actual first automatic advance (portrait to brain), manual selection of all five labels, Systems variant switch, auto-mode resume, reconstruct, pause, cinematic navigation, mobile width and no uncaught page errors. GitHub fetch was simulated and page assets inlined due to environment restrictions. Static screenshots were taken in reduced-motion mode for clarity.
+- Not tested: normal local HTTP navigation (blocked by browser policy), actual Three.js or native GPU rendering, Safari, microphone, neural voice inference and live GitHub deployment. The existing GPU engine and audio source files were not modified. DNA and brain are illustrative geometry, not atomic coordinates or validated anatomical models.
+
+Previous release validation follows.
+
+# V3.1.0 validation
+
+- Passed: existing release checker (JS syntax via Node, Python syntax, 102 homepage IDs, knowledge records, local asset imports).
+- Passed: all nine HTML documents (homepage, archive, seven case studies) checked for unique IDs, relative asset/page links and valid fragment targets.
+- Passed: Chromium isolated-document tests for archive category filters, combined keyword search, empty state, case study link target, individual stage toggles and expand/collapse all. All eight new pages checked at 1440px and 390px, with no horizontal overflow or JavaScript errors. CSS, images and scripts inlined for tests because browser navigation is blocked by environment policy. Screenshots are rendered from those isolated documents.
+- Not verified: actual cross-page navigation on a running host, live GitHub links, Safari, GPU, microphone, Ollama or Kokoro inference. Existing home graphics/voice/assistant features retained, not fully regression-tested in this release.
+- No generated audio/model weights included. Knowledge and portrait data unchanged. Architecture steps are explanatory, not executable model demos. No invented empirical performance metrics.

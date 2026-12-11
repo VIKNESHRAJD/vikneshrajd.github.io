@@ -37,3 +37,7 @@
 @media(max-width:480px){header{padding:0 4vw;gap:6px}.brand small{display:none}.header-tools{gap:5px}.header-tools .pill.small{padding:7px 10px;font-size:11px}.hero h1{font-size:clamp(56px,13.3vw,78px)}.launch-card{border-radius:18px}.experience-settings{padding:21px}.launch{padding-top:48px;padding-bottom:48px}}
 @media(min-width:901px){.hero h1{font-size:clamp(74px,7.8vw,140px);letter-spacing:-.075em}.hero-copy{width:min(680px,55%)}}
 .mobile-nav a:nth-child(4){display:block}.mobile-nav{max-height:calc(100dvh - 62px);overflow-y:auto}
+.showcase-entry{margin:0 0 25px!important}
+
+/* V3.1.1 — automatic scene director. */
+.scene-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:12px;color:#b9c7dc;font:11px/1.5 var(--mono)}.scene-meta .quiet{margin:0;padding:0;color:#b9d6ff;text-decoration:underline;text-underline-offset:3px}.scene-meta [hidden]{display:none!important}.scene-meter{flex-basis:100%;width:100%;max-width:340px;height:2px;background:#ffffff17;overflow:hidden;border-radius:4px}.scene-meter span{display:block;height:100%;background:#b9d6ff;transform-origin:left;transform:scaleX(0)}.art-caption{max-width:62%;text-align:right;line-height:1.7}.reduce-motion .scene-meter span{transition:none}
