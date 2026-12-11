@@ -1,7 +1,7 @@
 # Beyond the Known — Vikneshraj D
 
-**Version 2.2.0 — Digital particle portrait.**
-An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.1.0; retains project content, education, conference entries, skills, public GitHub integration, browser narration and the local FAQ guide.
+**Version 2.3.0 — Cinematic storytelling.**
+An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.2.0; retains project content, education, conference entries, skills, public GitHub integration, browser narration and the local FAQ guide.
 
 ## Run locally (macOS / Linux)
 
@@ -13,7 +13,13 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000. Stop the server with Ctrl+C. Use a local server (not a file:// URL) because JavaScript uses ES modules.
 
-## What's new
+## V2.3.0 cinematic introduction
+
+Click **Play the cinematic intro**. Five fullscreen chapters — Identity, Intelligence, Discovery, Engineering and The Next Idea — use the existing particle forms with camera movement, captions, and smooth scene transitions. With voice off, chapters run for approximately 74 seconds total at normal frame rates. With voice on, available browser speech synthesis narrates each chapter and automatic advancement waits for narration completion (plus a short hold); unavailable or stalled speech falls back to timed captions. Voice is off by default. A local English voice is preferred; if unavailable, the browser's default voice may use an online speech service. It is not your own recorded voice.
+
+Use the chapter buttons, Previous/Next, Pause/Resume, Replay and Auto controls. Left/right arrows navigate; Space toggles playback when not on a button; Escape exits. Reduced-motion preference disables automatic progression and cinematic movement by default. The final chapter stops until the visitor chooses Explore the mind or exits. The original homepage, research, projects, guide and GitHub integration remain available.
+
+## Earlier features retained
 
 - Desktop: 24,000 morphing points; mobile: 9,000. Five selectable forms: identity (photo-derived portrait), intelligence (abstract brain), genomics (DNA), systems (network) and discovery (sphere). Identity is the default. Reconstruct scatters and reassembles the portrait; Auto morph enables continuous cycling.
 - Custom GLSL vertex shader interpolates buffered source and target coordinates, computes perspective, motion and point sizes. Fragment shader generates luminous cores, halos and depth-dependent color. Portrait samples preserve photographic shading and use an approximate shallow relief, not true multi-view 3D reconstruction. Tone is interpolated by the shaders; Canvas uses the same photo-derived points.
@@ -42,10 +48,10 @@ For an existing portfolio repository, back up your current work before replacing
 
 ```sh
 git add .
-git commit -m "v2.2.0: photo-derived particle portrait"
-git tag -a v2.2.0 -m "Digital particle portrait"
+git commit -m "v2.3.0: cinematic storytelling"
+git tag -a v2.3.0 -m "Cinematic storytelling"
 git push origin main
-git push origin v2.2.0
+git push origin v2.3.0
 ```
 
 Use the tag only if it does not already exist. A GitHub Release can be published from this tag manually. No repository was changed by the authoring environment.

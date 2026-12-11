@@ -1,10 +1,7 @@
-# V2.2.0 validation
+# V2.3.0 validation
 
-- Source JavaScript syntax checks: passed (`node --check` on app.js, graphics.js and portrait.js).
-- Embedded point data: 24,000 samples, generated from the supplied photograph.
-- Chromium isolated-document desktop Canvas rendering: passed; identity, genomics, reconstruction control, story navigation and local guide dialog exercised without uncaught JS errors.
-- Chromium mobile Canvas rendering: passed at 390 × 844; no horizontal overflow; portrait placed above the headline.
-- Direct localhost browser navigation: blocked by the environment. The test inlined the actual bundled CSS and JS (with module imports resolved) and disabled external network calls.
-- Browser native WebGL attempt: fell back to Canvas. Updated shaders and Three.js rendering are not runtime-verified in V2.2.0. The optional pinned Three.js module is not bundled.
-- Live GitHub API, browser speech, Safari performance and deployed GitHub Pages: not verified.
-- Single-image shallow depth approximation, not a complete 3D head model.
+- Node syntax check: app.js, graphics.js, portrait.js — passed.
+- Chromium isolated document (inline copies of the source modules, forced Canvas mode; localhost navigation was blocked): desktop 1440×900 and mobile 390×844 passed initial five-mode hero, film opening, five chapter controls, pause/progress freeze, next chapter, direct chapter selection, replay, auto toggle, Escape close, and document horizontal overflow check. No uncaught JavaScript errors in these interactions. GitHub API requests were blocked during tests.
+- Rendering previews show actual Canvas output; GPU code is inherited from V2.2.0, but Three.js/native WebGL scene changes, Safari and actual browser voice playback have not been verified in this environment.
+- Portrait is shallow photo-derived depth, not a full 3D reconstruction. Original photograph not included. Point data is publicly recognizable if deployed.
+- The narration is optional synthesized speech; no recorded voice or soundtrack is included.
