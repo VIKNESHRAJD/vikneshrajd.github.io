@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0b111b"/><path d="M11 15h10l11 32 11-32h10L37 51H27z" fill="#eef3ff"/><circle cx="51" cy="48" r="4" fill="#9ec8ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0b111b"/><text x="7" y="44" font-family="Arial,sans-serif" font-size="31" font-weight="bold" letter-spacing="-2" fill="#eef3ff">VR</text><circle cx="54" cy="45" r="3" fill="#9ec8ff"/></svg>

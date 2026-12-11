@@ -15,3 +15,5 @@ github-data.tmp
 # Local studio backups (never publish)
 .admin-backups/
 .venv-admin/
+
+.scroll-backups/
