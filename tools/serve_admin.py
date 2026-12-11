@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from admin_content import ROOT,load,save,revision
+from intelligence import collect,atomic
 ASSETS=Path(__file__).parent/'admin'
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
@@ -14,16 +15,28 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():return self.send(403,{'error':'Invalid host'})
         route=urlsplit(self.path).path
+        if route=='/api/intelligence':
+            with self.server.lock:
+                try:
+                    p=self.server.root/'intelligence-data.json'
+                    if not p.exists():return self.send(200,{'status':'No saved snapshot. Rebuild to generate one.'})
+                    d=json.loads(p.read_text());return self.send(200,{'status':f"{len(d['briefs'])} briefs · {len(d['nodes'])} nodes · {d['generated_at']}"})
+                except Exception:return self.send(500,{'error':'Snapshot unreadable'})
         if route=='/api/content':
             with self.server.lock:
                 try:return self.send(200,{'content':load(self.server.root),'revision':revision(self.server.root),'token':self.server.token})
                 except Exception as exc:return self.send(500,{'error':str(exc)})
-        paths={'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
+        paths={'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
         if route not in paths:return self.send(404,{'error':'Not found'})
         filename,mime=paths[route];return self.send(200,(ASSETS/filename).read_bytes(),mime)
     def do_POST(self):
         origin=f'http://{self.headers.get("Host")}'
         if not self.allowed() or self.headers.get('Origin')!=origin or not secrets.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.send(403,{'error':'Local same-origin token required'})
+        if self.path=='/api/intelligence':
+            with self.server.lock:
+                try:
+                    d=collect(self.server.root);atomic(self.server.root/'intelligence-data.json',d);return self.send(200,{'status':f"Rebuilt: {len(d['briefs'])} briefs · {len(d['nodes'])} nodes · {d['generated_at']}"})
+                except Exception:return self.send(500,{'error':'Could not rebuild snapshot; check source files.'})
         if self.path!='/api/save':return self.send(404,{'error':'Not found'})
         if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
         try:
