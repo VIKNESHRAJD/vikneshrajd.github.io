@@ -26,3 +26,7 @@
 @media(max-width:600px){.vr-opening-brand{gap:10px;font-size:10px;letter-spacing:.04em;}.vr-opening-brand b{font-size:30px}.vr-opening-skip{padding:8px 12px;font-size:11px}.vr-opening-info{bottom:12vh}.vr-opening-info p{font-size:9px}.vr-opening-meter{bottom:5vh;left:6vw;right:6vw;width:auto;display:flex;align-items:center;gap:12px}.vr-opening-track{flex:1;margin:0}.vr-opening-meter output{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#vrOpening{display:none!important}.project .arrow,.directory-arrow,.launch-arrow{translate:none!important;transition:none!important}}
 html.reduce-motion #vrOpening{display:none!important}
+/* V3.5.3 opening only */
+.vr-math-kicker{position:absolute;top:clamp(62px,8.5vh,95px);left:0;right:0;text-align:center;font:10px/1.3 var(--mono,monospace);letter-spacing:.19em;color:#8fb1d5;pointer-events:none}
+.vr-opening-meter small{display:block;font:9px/1.2 var(--mono,monospace);letter-spacing:.13em;color:#8fb1d5;margin-bottom:8px}
+@media(max-width:600px){.vr-math-kicker{font-size:8px;letter-spacing:.1em;top:12vh}.vr-opening-meter small{display:none}.vr-opening-info h2{font-size:clamp(28px,8vw,42px)}}
