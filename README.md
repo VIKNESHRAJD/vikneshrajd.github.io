@@ -1,3 +1,15 @@
+# Beyond the Known — V3.5.0 | Multilingual Assistant
+
+Extract into the existing Git-connected portfolio after backing up edits. Existing generated audio is not included or overwritten. The full archive contains the original V3.4 content; custom edits to overwritten source files must be merged or restored from Git.
+
+Choose Ask me, then Auto, English or தமிழ். Auto detects Tamil script in typed questions; choose தமிழ் explicitly before using the microphone for Tamil recognition. Public GitHub Pages supports curated Tamil and English knowledge retrieval. This is not unrestricted machine translation; Tanglish transliteration is not supported reliably. Tamil text covers the 12 existing portfolio records. Mixed technical English names are supported. The existing male Kokoro English voice is unchanged. Tamil responses are text-only; no robotic fallback or unsupported Tamil synthesis is attempted. Browser speech recognition can use an external provider and is browser-dependent.
+
+Local generative mode: `.venv-voice/bin/python tools/serve_ai.py --model qwen2.5:3b --voice am_puck --speed 0.92 --port 8037`; open http://127.0.0.1:8037 and connect local AI. Ollama must already be running and the model downloaded. Tamil output quality depends on the model. Public hosting remains static. If Portfolio Studio edits a record, stale Tamil translations display an explicit notice and current English evidence until tamil-data.js is reviewed and updated (including its original field). Restart the server after content edits.
+
+Public-only preview: `python3 tools/build_pages.py` then `python3 -m http.server 8037 --bind 127.0.0.1 --directory _site`. Tests: `python3 tools/check_release.py`, `python3 tools/test_multilingual.py`, `node --experimental-default-type=module tools/test_multilingual.mjs` (Node 22). No new package installation for text retrieval. Existing V3.3 GitHub Actions deployment remains supported.
+
+---
+
 # Beyond the Known — V3.4.0 | Portfolio Studio
 
 ## Private administration dashboard

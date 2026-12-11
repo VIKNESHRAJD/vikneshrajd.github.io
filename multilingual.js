@@ -1,0 +1,6 @@
+import {TAMIL} from './tamil-data.js?v=3.5.0';
+import {KNOWLEDGE} from './knowledge.js?v=3.1.0';
+export const isTamil = q => /[\u0B80-\u0BFF]/.test(q);
+export function languageFor(q, preference='auto'){return preference==='auto'?(isTamil(q)?'ta':'en'):preference;}
+export function normalizeTamil(q){let text=q;for(const d of KNOWLEDGE){for(const a of (TAMIL[d.id]?.aliases||[])){if(q.includes(a)){text+=' '+d.title+' '+d.keywords[0];break;}}}if(/திட்டங்கள்|திட்டங்களை|என்ன திட்டம்/.test(q))text+=' list your projects';if(/ஒப்பிடு|வேறுபாடு|ஒப்பீடு/.test(q))text+=' compare';if(/மேலும்|அதை|அதன்/.test(q))text+=' more about it';if(/துல்லியம்|சம்பளம்|வயது|மதிப்பெண்|முடிவுகள்|தரவரிசை/.test(q))text+=' accuracy';return text;}
+export function tamilAnswer(result, q){if(!result.docs.length)return { ...result,text:'இந்தக் கேள்விக்கு பொருத்தமான தகவல் போர்ட்ஃபோலியோவில் இல்லை. திட்டங்கள், கல்வி, ஆராய்ச்சி அல்லது தொடர்பு குறித்து கேளுங்கள்.'};if(/verified value/.test(result.text))return {...result,text:'இந்தக் கேள்விக்கான உறுதிப்படுத்தப்பட்ட மதிப்பு போர்ட்ஃபோலியோவில் இல்லை. முடிவுகள் அல்லது தனிப்பட்ட விவரங்களை ஊகிக்க முடியாது.'};return {...result,text:result.docs.map(d=>{const t=TAMIL[d.id];return t&&t.original===d.text?t.title+'\n'+t.text:d.title+'\nதமிழ் மொழிபெயர்ப்பு புதுப்பிக்கப்படவில்லை. தற்போதைய ஆங்கிலத் தகவல்:\n'+d.text;}).join('\n\n')};}

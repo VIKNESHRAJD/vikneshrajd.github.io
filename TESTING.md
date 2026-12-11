@@ -1,3 +1,12 @@
+# V3.5.0 validation
+- PASS: structural checker, 116 unique homepage IDs, 15 HTML pages, JavaScript/Python syntax, 12 knowledge records.
+- PASS: JavaScript Tamil retrieval for all 12 records, project list, comparison, follow-up, language selection, unsupported-value guard, no-match, stale translation detection and English regression.
+- PASS: three Python multilingual tests, including simulated Ollama response and Tamil prompt.
+- PASS: public build includes multilingual modules, 49 public files without generated audio.
+- Browser launch with system Chromium succeeded, but direct navigation was blocked by administrator policy; actual layout, microphone recognition, live model output, GPU and Safari unverified. Existing English audio not included in archive. Tamil output is text-only.
+
+---
+
 # V3.4.0 validation
 
 - `python tools/test_admin.py`: three tests passed, including real local HTTP GET/POST, backup creation, cross-origin and missing token rejection, stale revision rejection, unsafe URL rejection, persisted project/skills/profile/research edits and escaped markup.
