@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "voice": "am_puck",
+  "speed": 0.92,
+  "clips": [
+    {
+      "text": "DataPilot AI\nAn AI-powered research and data science platform integrating dataset discovery, automated preprocessing, LLM reasoning, multi-agent orchestration and research memory. Dataset discovery · automated preprocessing · multi-agent workflows · research memory. These are project objectives, not claims of finished functionality. Status: In development. Technologies: Python, LLMs, AI Agents, Ollama, RAG.",
+      "file": "p1.wav"
+    },
+    {
+      "text": "DNA Variant Effect Prediction\nHybrid CNN and Hidden Markov Model architecture for genetic variant pathogenicity prediction using ClinVar and GRCh38. Reference and alternate sequences, gene-disjoint evaluation, probability calibration and uncertainty. Research only; not a clinical diagnostic tool. Status: Ongoing research. Technologies: CNN, HMM, ClinVar, GRCh38, Bioinformatics.",
+      "file": "p2.wav"
+    },
+    {
+      "text": "Aquatic AI\nAquatic mammal sound classification using CNN-GRU with Wav2Vec 2.0 for bioacoustic monitoring. Audio representations, temporal learning and aquatic species identification. A conference contribution is listed in the résumé. Status: Academic project · ICRTEM 2025. Technologies: CNN, GRU, Wav2Vec 2.0, Audio.",
+      "file": "p3.wav"
+    },
+    {
+      "text": "Deepfake Detection\nXception CNN-LSTM architecture for manipulated video detection using FaceForensics++. Video frame extraction, image preprocessing, augmentation and spatial-temporal classification. Status: Academic project. Technologies: Xception, LSTM, Computer Vision, FaceForensics++.",
+      "file": "p4.wav"
+    },
+    {
+      "text": "NeuroMath\nExploring the mathematical foundations of neural networks through practical implementations. Activation functions, loss functions, gradient flow and neural network experiments. Status: Experiments. Technologies: NumPy, Jupyter, Mathematics.",
+      "file": "p5.wav"
+    },
+    {
+      "text": "Web Applications\nInteractive AI-driven web applications and data visualization platforms. Responsive interfaces and practical applications built using web technologies and Python. Status: Selected development work. Technologies: HTML, CSS, JavaScript, Streamlit.",
+      "file": "p6.wav"
+    },
+    {
+      "text": "IoT Wearable Safety\nAn IoT-integrated wearable device concept for enhanced fire detection and navigation assistance. Wearable technology, environmental safety and intelligent navigation assistance. Status: Conference · NCRACE 2024. Technologies: IoT, Wearables, Safety.",
+      "file": "p7.wav"
+    },
+    {
+      "text": "Education & identity\nVikneshraj D is pursuing M.Sc. Data Science at SASTRA University and MBA Systems, with a B.Sc. in Artificial Intelligence. Interests include generative AI, data science, scientific research and intelligent automation.",
+      "file": "e1.wav"
+    },
+    {
+      "text": "Conferences\nICRTEM 2025 — Aquatic Mammal Classification Using Deep Learning-Driven Audio Analysis: A Bioacoustic Approach. NCRACE 2024 — Empowering Safety: An IoT-Integrated Wearable Device for Enhanced Fire Detection and Navigation Assistance. ICRTEM was in March 2025; NCRACE was in March 2024. No DOI, journal publication or verified publication link is listed.",
+      "file": "c1.wav"
+    },
+    {
+      "text": "Technical skills & learning areas\nLanguages: Python, R, C, C++, SQL, PL/SQL; AI & deep learning: Machine Learning, CNN, LSTM, GRU, Transformers, LLMs, Agentic AI; Probabilistic research: HMM, Bayesian Networks, Kalman Filters, DBN, Calibration; Data science: NumPy, Pandas, SciPy, scikit-learn, Matplotlib, Power BI, KNIME, JASP; Engineering: Docker, Kubernetes, Git, GitHub, HTML, CSS, JavaScript, Streamlit; Tools & systems: Jupyter, VS Code, Anaconda, Eclipse, Android Studio, Ollama, macOS, Linux, Windows. These include ongoing learning areas, not a claim of expert proficiency.",
+      "file": "s1.wav"
+    },
+    {
+      "text": "Collaboration & contact\nOpen to research collaborations and conversations about AI, data science and intelligent automation. Email: vikneshrajd@proton.me or vikneshraj2004@gmail.com.",
+      "file": "l1.wav"
+    },
+    {
+      "text": "Public GitHub\nPublic repositories and account activity are available on GitHub. The portfolio shows live public GitHub activity when its API is reachable. No current repository counts are stored in this knowledge base.",
+      "file": "g1.wav"
+    },
+    {
+      "text": "Selected projects:\n• DataPilot AI — In development\n• DNA Variant Effect Prediction — Ongoing research\n• Aquatic AI — Academic project · ICRTEM 2025\n• Deepfake Detection — Academic project\n• NeuroMath — Experiments\n• Web Applications — Selected development work\n• IoT Wearable Safety — Conference · NCRACE 2024",
+      "file": "projects.wav"
+    },
+    {
+      "text": "I don’t have a matching source in the portfolio. Ask about Vikneshraj’s projects, academic background, technical skills, conferences or collaboration.",
+      "file": "unknown.wav"
+    },
+    {
+      "text": "The public portfolio does not establish a verified value for that question. I can describe the listed project methods, status and research objectives, but will not invent results or personal details.",
+      "file": "unverified.wav"
+    }
+  ]
+}

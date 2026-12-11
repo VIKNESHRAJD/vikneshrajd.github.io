@@ -1,6 +1,40 @@
 # Beyond the Known — Vikneshraj D
 
-**Version 2.5.0 — Personal Generative AI.**
+**Version 2.6.0 — Conversational Digital Avatar.**
+
+## V2.6.0 — Speak to the portfolio
+
+This release adds a voice console to Ask my mind, with opt-in microphone recognition, editable transcripts, optional automatic sending, per-answer Listen controls, automatic narration, and a state-/audio-reactive particle orb. It uses the existing Kokoro male voice (`am_puck`, speed `.92` by default), not browser speech synthesis. No continuous microphone listening; pressing Speak starts a single recognition session. Closing the dialog, stopping audio, or hiding the page stops the active session. The microphone feature requires a compatible browser and permission; browser speech recognition may send audio to its provider. Text chat remains available.
+
+### Upgrade in your existing Git repository
+
+Commit/back up existing changes first, then extract the ZIP over the existing folder. No chapter WAVs, generated assistant WAVs, model files, or virtual environments are included, so your existing voice files are not overwritten. The original photograph is not included. Use your existing `.venv-voice` environment (Python 3.12) with `kokoro-onnx` and `soundfile`. If missing, follow the voice installation instructions further below.
+
+### Generate the public male narration clips (one time)
+
+```bash
+.venv-voice/bin/python tools/generate_assistant_voice.py --voice am_puck --speed 0.92
+```
+
+If you previously chose another male voice, use that same voice ID and speed. This generates 15 knowledge-answer clips and `audio/assistant/manifest.json`; comparison responses play the corresponding clips sequentially. These files are intended for public hosting and contain only public portfolio information. Regenerate when knowledge records change. No external keys are required. No existing cinematic audio is changed. Without these clips, the public assistant still works in text mode. There is deliberately no robotic speech fallback.
+
+Test public behavior using `python3 -m http.server 8028`; open `http://localhost:8028/`. Use **Ask me → Voice on → Speak** or type a question. Enable automatic sending only if desired. Use the Listen button below a reply to hear it manually.
+
+### Local live generative conversation + voice
+
+Start Ollama if necessary and ensure `qwen2.5:3b` (or your chosen installed model) is available. Run the server using the voice environment, not the system Python:
+
+```bash
+.venv-voice/bin/python tools/serve_ai.py --model qwen2.5:3b --voice am_puck --speed 0.92 --port 8028
+```
+
+Open `http://127.0.0.1:8028/`, choose **Ask me → Connect local AI → Voice on**. The server lazily loads the cached Kokoro model, synthesizes arbitrary supported answer text through `/api/speak`, and returns WAV audio. The endpoint is loopback-only, same-origin, bounded in text size, and serializes voice requests. If the model is absent, run the public clip generation command first. Local TTS errors fall back to visible text. Actual neural audio generation and physical microphone recognition must be tested on your Mac.
+
+### Hosting distinction
+
+GitHub Pages supports static text knowledge retrieval, browser microphone recognition (when supported), and the prepared narration clips. Live LLM and arbitrary neural voice generation require the separate local server or a separately hosted secured backend. Do not expose the loopback development server directly to the internet. The animated orb reflects voice states and uses playback amplitude where Web Audio is available; it is not a lip-synced human avatar.
+
+
 An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.3.1 and the locally generated V2.3.2 narration; retains project content, education, conference entries, skills, public GitHub integration, cinematic narration and the cinematic narration. The previous FAQ is replaced by a ranked knowledge retriever and optional local generative AI.
 
 ## Upgrade from V2.4.0 — keep your male voice
@@ -9,7 +43,7 @@ Extract over the existing Git-connected portfolio folder, **not into a new repos
 
 ```sh
 cd ~/Downloads/Portfolio-Face-V2.2
-unzip -o ~/Downloads/Vikneshraj-Portfolio-V2.5.0.zip -d .
+unzip -o ~/Downloads/Vikneshraj-Portfolio-V2.6.0.zip -d .
 ls -lh audio/chapter-*.wav
 python3 -m http.server 8027
 ```
@@ -101,10 +135,10 @@ For an existing portfolio repository, back up your current work before replacing
 
 ```sh
 git add .
-git commit -m "v2.5.0: portfolio knowledge and local generative AI"
-git tag -a v2.5.0 -m "Personal Generative AI"
+git commit -m "v2.6.0: conversational digital avatar"
+git tag -a v2.6.0 -m "Conversational Digital Avatar"
 git push origin main
-git push origin v2.5.0
+git push origin v2.6.0
 ```
 
 Use the tag only if it does not already exist. A GitHub Release can be published from this tag manually. No repository was changed by the authoring environment.

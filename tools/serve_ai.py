@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = json.loads((ROOT / 'knowledge.js').read_text(encoding='utf-8').split('=', 1)[1].strip().removesuffix(';'))
 STOP = set('a an the is are was were of to in for on and or me my your his her about what how why which can could would should do does did tell show please more it this that they their you he i with as use uses using used'.split())
 SLOTS = BoundedSemaphore(1)
+VOICE_SLOTS = BoundedSemaphore(1)
 
 def tokens(text):
     return set(re.findall(r'[a-z0-9]+', text.lower())) - STOP
@@ -75,8 +76,8 @@ class Handler(BaseHTTPRequestHandler):
             except Exception: ready=False
             return self.reply(200,{'ready':ready,'model':self.server.model})
         path='index.html' if path=='/' else path.lstrip('/')
-        allowed={'index.html','style.css','app.js','graphics.js','universe.js','portrait.js','assistant.js','knowledge.js','vendor/three.module.js','vendor/LICENSE'} | {f'audio/chapter-{i:02d}.wav' for i in range(1,6)}
-        if path not in allowed: return self.reply(404,{'error':'Not found'})
+        allowed={'index.html','style.css','app.js','graphics.js','universe.js','portrait.js','assistant.js','knowledge.js','voice.js','vendor/three.module.js','vendor/LICENSE'} | {f'audio/chapter-{i:02d}.wav' for i in range(1,6)}
+        if path not in allowed and not re.fullmatch(r'audio/assistant/(?:manifest\.json|[a-z0-9-]+\.wav)',path): return self.reply(404,{'error':'Not found'})
         file=(ROOT/path).resolve()
         if not file.is_relative_to(ROOT) or not file.is_file(): return self.reply(404,{'error':'Not found'})
         raw=file.read_bytes(); total=len(raw); code=200; content_range=None
@@ -93,22 +94,43 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         expected={'http://127.0.0.1:'+str(self.server.server_port),'http://localhost:'+str(self.server.server_port)}
         if not self.allowed_host() or self.headers.get('Origin') not in expected: return self.reply(403,{'error':'Local same-origin requests only'})
-        if self.path!='/api/chat': return self.reply(404,{'error':'Not found'})
+        if self.path not in ('/api/chat','/api/speak'): return self.reply(404,{'error':'Not found'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'JSON required'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=32768: return self.reply(413,{'error':'Invalid request size'})
-            body=json.loads(self.rfile.read(size)); q=body['question']; prev=body.get('previous',''); history=body.get('history',[])
+            body=json.loads(self.rfile.read(size))
+            if self.path=='/api/speak':
+                text=body.get('text')
+                if not isinstance(text,str) or not text.strip() or len(text)>6000: raise ValueError()
+                return self.speak(text)
+            q=body['question']; prev=body.get('previous',''); history=body.get('history',[])
             if not isinstance(q,str) or not q.strip() or len(q)>500 or not isinstance(prev,str): raise ValueError()
-        except (ValueError,KeyError,TypeError): return self.reply(400,{'error':'Invalid question'})
+        except (ValueError,KeyError,TypeError,AttributeError): return self.reply(400,{'error':'Invalid question'})
         if not SLOTS.acquire(blocking=False): return self.reply(429,{'error':'Local model busy'})
         try: self.reply(200,generate(q.strip(),prev[:500],history,self.server.model))
         except Exception: self.reply(503,{'error':'Local model unavailable'})
         finally: SLOTS.release()
 
+    def speak(self,text):
+        if self.server.voice is None: return self.reply(503,{'error':'Local neural voice not enabled'})
+        if not VOICE_SLOTS.acquire(blocking=False): return self.reply(429,{'error':'Voice engine busy'})
+        try:
+            raw=self.server.voice.wav(text)
+        except Exception:
+            return self.reply(503,{'error':'Neural voice unavailable; check cached model and dependencies'})
+        finally: VOICE_SLOTS.release()
+        try:
+            self.send_response(200);self.send_header('Content-Type','audio/wav');self.send_header('Content-Length',str(len(raw)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(raw)
+        except (BrokenPipeError,ConnectionResetError): pass
+
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=8027);parser.add_argument('--model',default='qwen2.5:3b');args=parser.parse_args()
-    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.model=args.model
+    parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=8027);parser.add_argument('--model',default='qwen2.5:3b');parser.add_argument('--voice',default=None,help='Enable local Kokoro male voice, e.g. am_puck');parser.add_argument('--speed',type=float,default=.92);args=parser.parse_args()
+    if args.voice and (not args.voice.startswith(('am_','bm_')) or not .6<=args.speed<=1.3): parser.error('Choose a male voice and speed .6–1.3')
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.model=args.model;server.voice=None
+    if args.voice:
+        from voice_engine import NeuralVoice
+        server.voice=NeuralVoice(args.voice,args.speed)
     print(f'Portfolio: http://127.0.0.1:{args.port} | Ollama: {args.model} | loopback only')
     try: server.serve_forever()
     except KeyboardInterrupt: pass

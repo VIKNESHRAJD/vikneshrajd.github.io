@@ -1,7 +1,7 @@
-import {initAssistant} from './assistant.js?v=2.5.0';
-import {makeGPU,getLibraryStatus} from './graphics.js?v=2.5.0';
+import {initAssistant} from './assistant.js?v=2.6.0';
+import {makeGPU,getLibraryStatus} from './graphics.js?v=2.6.0';
 import {portraitPoints} from './portrait.js';
-import {createUniverse} from './universe.js?v=2.5.0';
+import {createUniverse} from './universe.js?v=2.6.0';
 'use strict';
 const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const projects=[

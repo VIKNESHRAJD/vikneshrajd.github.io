@@ -1,7 +1,7 @@
-# V2.5.0 validation
+# V2.6.0 validation
 
-- JavaScript module syntax and Python compilation passed.
-- Node tests verified DNA retrieval, cross-project comparison, all-project list, conferences, contact, unsupported values, unknown topics and project follow-up resolution.
-- Chromium isolated-document tests on desktop (1440×1000) and mobile (390×844) passed: assistant dialog, submit, follow-up, comparison, unknown/unsupported queries, reset, source link rendering, no horizontal overflow, existing cinematic player opening and closing. Browser used Canvas fallback and blocked external requests.
-- Python HTTP tests used a mocked Ollama response: model readiness, server-side retrieval and generated response shape, rejecting cross-origin POST and blocking private static files. Actual language model inference, response quality, full Three.js GPU rendering, Safari, live GitHub and voice playback were not tested here.
-- Local inference uses a model already installed on the user's computer or downloaded by the user. No model, audio WAVs or original photograph are included. No repository was changed.
+- JavaScript syntax checks (`node --check --input-type=module`) and Python compilation: passed.
+- Desktop (1440×1000) and mobile (390×844) isolated Chromium document: passed editable microphone transcript, manual send, optional automatic send, knowledge-mode reply, recorded WAV playback, stop, mocked local AI + voice response, reset, close, and horizontal overflow checks. Browser navigation to localhost was blocked by the environment; modules were assembled into an isolated document with Canvas rendering. Microphone results were simulated and playback used a test tone WAV, not generated neural narration.
+- HTTP handler on loopback: passed simulated Ollama health/chat, WAV synthesis response with simulated engine, cross-origin rejection, request-size limit, rejection of private paths, and unavailable-voice fallback.
+- Prepared public narration: 15 text/file mappings produced by the generator; model downloads and real Kokoro generation not tested. Audio not included; generate on Mac using the existing voice environment. Existing chapter WAVs preserved when extracting.
+- Physical microphone, browser provider availability, actual Ollama/Kokoro inference, Safari, GPU rendering, live public GitHub deployment: not verified. No GitHub upload performed.
