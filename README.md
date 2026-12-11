@@ -1,3 +1,29 @@
+# Beyond the Known — V3.3.0 | Automatic GitHub synchronization
+
+## Upgrade
+Back up or commit your local files first. Extract this archive into the existing Git-connected portfolio folder. The male narration, portrait, six-scene geometry, research articles and project pages are retained. Generated WAV files, model weights, snapshots and virtual environments are intentionally excluded.
+
+## Run locally
+- `python3 tools/check_release.py`
+- `python3 tools/test_github_sync.py`
+- Optional: `node tools/test_github_sync.mjs` and `node tools/test_scenes.mjs`
+- Optional: `python3 tools/sync_github.py` (requires GitHub API network access; no token required for public data)
+- `python3 -m http.server 8034`, then open `http://localhost:8034/#github`.
+- Without a snapshot the dashboard fetches public repositories directly. The Refresh live button updates repositories and profile metrics; release records remain timestamped from the last snapshot. Language counts are counts of repositories by primary language, not code volume. No fabricated contribution totals are shown.
+
+## Scheduled GitHub Pages deployment (one-time setup)
+1. Commit and push the upgrade to `main` including `.github/workflows/portfolio-pages.yml`. Review `git diff --cached --stat`, and never commit tokens, virtual environments or private files. Existing generated audio must be committed if public playback is desired.
+2. In repository Settings > Pages > Build and deployment, choose **GitHub Actions** (replaces Deploy from a branch). Disable any competing custom Pages deployment workflow if present.
+3. In Actions > Portfolio sync and deploy > Run workflow, choose main and run it. Verify the build and deploy jobs complete. The website is still `https://vikneshrajd.github.io/`.
+4. The workflow runs on pushes to main, on manual dispatch and approximately every six hours (UTC minute 23); GitHub may delay or disable inactive scheduled workflows. The built snapshot is included in the Pages artifact, not committed back into the repository. No additional personal access token is required for the workflow; it uses the ephemeral GITHUB_TOKEN. Never expose that token in frontend code. If your Git credential lacks workflow permission, authorize the update through GitHub Desktop or an appropriately scoped credential.
+5. The workflow publishes an allowlisted static site, not Python backend files or models. If the profile/repository sync fails, the build fails and the previous successful deployment remains live. Release lookup failures are tracked separately and the snapshot labels its coverage. The collector follows up to 20 pages of 100 public repositories and scans up to 5 releases each for the 20 most recently pushed non-fork, non-archived repositories. Drafts are excluded. No private repository synchronization.
+
+## Rollback
+If desired, change Pages source back to Deploy from a branch / main / root and disable the custom workflow. The dashboard still has a browser-based public API fallback. Release history requires a generated snapshot. To avoid deploying local files that were not intended for the public site, keep private files outside the repository.
+
+Official reference: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+
+## Previous versions (historical documentation)
 # Beyond the Known — V3.2.0 | Research library & scientific blog
 
 ## Upgrade instructions

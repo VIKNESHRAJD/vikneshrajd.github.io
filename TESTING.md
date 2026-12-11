@@ -1,3 +1,13 @@
+# V3.3.0 validation
+- PASS: 115 unique homepage IDs, local assets and imports, 15 HTML pages, 12 knowledge records, JS/Python syntax.
+- PASS: 20 deterministic scene geometries and automatic sequence tests.
+- PASS: mocked Python GitHub API pagination, deduplication, filtering private/foreign repositories, published release filtering, and release failure handling.
+- PASS: JavaScript filters, topic search, sorting, language counts, fork filtering, empty results.
+- PASS: isolated Chromium dashboard test with simulated API/snapshot data: load more, search, filters, sorting, live refresh, failed-refresh data retention, scheduled release preservation and mobile width.
+- PASS: local build output and workflow YAML syntax parse. No Python tools included in public artifact.
+- Not verified: live GitHub API, GitHub Actions execution, Pages deployment, Safari, GPU or neural inference. The snapshot was not generated against live data in this environment. No actual GitHub changes made. The archive excludes generated voice audio and snapshots. All prior project and research content retained.
+
+## Prior validation (historical)
 # V3.2.0 validation
 - PASS: structural checker, 15 HTML pages, 105 unique homepage IDs, local references and fragments, JS/Python syntax, 12 knowledge records.
 - PASS: existing deterministic scene-order and geometry tests (20 point clouds).

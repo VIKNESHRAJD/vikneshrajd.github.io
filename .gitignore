@@ -8,3 +8,6 @@ __pycache__/
 .env.*
 *.pem
 *.key
+_site/
+github-data.json
+github-data.tmp

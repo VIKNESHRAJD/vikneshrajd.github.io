@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Publish only known web assets; never copy virtualenvs, models or source tools."""
+from pathlib import Path
+import shutil
+ROOT=Path(__file__).resolve().parents[1]
+DEST=ROOT/'_site'
+if DEST.exists():shutil.rmtree(DEST)
+DEST.mkdir()
+allowed={'.html','.css','.js','.mjs','.json','.svg','.png','.jpg','.jpeg','.webp','.ico','.wav','.mp3','.ogg','.m4a','.txt','.xml','.woff2','.bib'}
+root_assets='index.html style.css app.js assistant.js experience.js graphics.js github-sync.js knowledge.js portrait.js research.css research.js scene-geometry.js showcases.css showcases.js universe.js voice.js favicon.svg robots.txt sitemap.xml social-card.png github-data.json .nojekyll CNAME'.split()
+for name in root_assets:
+    path=ROOT/name
+    if path.is_file() and not path.is_symlink():shutil.copy2(path,DEST/path.name)
+for folder in ('projects','research','audio','vendor'):
+    for path in (ROOT/folder).rglob('*'):
+        rel=path.relative_to(ROOT)
+        if path.is_symlink() or not path.is_file() or path.suffix not in allowed or any(p.startswith('.') for p in rel.parts):continue
+        if folder=='audio' and not (len(rel.parts)==2 and path.name in {f'chapter-{i:02d}.wav' for i in range(1,6)} or len(rel.parts)==3 and rel.parts[1]=='assistant' and (path.suffix=='.wav' or path.name=='manifest.json')):continue
+        if folder=='vendor' and path.suffix not in ('.js','.mjs'):continue
+        dest=DEST/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,dest)
+print(f'Prepared {sum(p.is_file() for p in DEST.rglob("*"))} public website files.')
