@@ -27,6 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--voice', default='am_puck', help='Kokoro voice ID (af_heart, af_bella, af_nicole, am_michael, etc.)')
     parser.add_argument('--speed', type=float, default=.92)
+    parser.add_argument('--chapter', type=int, choices=range(1,6), help='Regenerate only the selected cinematic chapter.')
     parser.add_argument('--sample', action='store_true', help='Generate only a sample outside the website, for auditioning.')
     parser.add_argument('--lang', default='en-us')
     args = parser.parse_args()
@@ -52,14 +53,15 @@ def main():
         print(f'{dest.name}: {len(samples)/sr:.1f} seconds')
     if args.sample:
         dest=CACHE/f'sample-{args.voice}.wav'
-        make(lines[0],dest)
+        make(lines[(args.chapter or 1)-1],dest)
         print(f'Listen: open "{dest}"')
         return
     audio=ROOT/'audio'; audio.mkdir(exist_ok=True)
     # Generate all chapters before replacing any existing narration.
     with tempfile.TemporaryDirectory(dir=audio) as directory:
         tmp=Path(directory)
-        for i,line in enumerate(lines,1): make(line,tmp/f'chapter-{i:02d}.wav')
+        for i,line in enumerate(lines,1):
+            if args.chapter is None or i==args.chapter: make(line,tmp/f'chapter-{i:02d}.wav')
         for f in tmp.glob('*.wav'): os.replace(f,audio/f.name)
     print('Narration ready. Reload the portfolio and play the cinematic intro.')
 

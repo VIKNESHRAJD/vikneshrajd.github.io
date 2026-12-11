@@ -1,6 +1,6 @@
 import {initGitHub} from './github-sync.js?v=3.3.0';
 import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=3.1.1';
-import {initAssistant} from './assistant.js?v=3.6.0';
+import {initAssistant} from './assistant.js?v=3.6.1';
 import {makeGPU,getLibraryStatus} from './graphics.js?v=3.1.1';
 import {portraitPoints} from './portrait.js?v=3.1.1';
 import {createUniverse} from './universe.js?v=3.1.1';
@@ -197,7 +197,7 @@ const skills=[
     ]
   ]
 ];
-const topics=[{title:'About me',text:'I am Vikneshraj D, pursuing M.Sc. Data Science at SASTRA University and MBA Systems, with a B.Sc. in Artificial Intelligence.',tags:['Education','Research','Engineering']},...projects,{title:'Conferences',text:'ICRTEM 2025 — Aquatic Mammal Classification Using Deep Learning-Driven Audio Analysis: A Bioacoustic Approach. NCRACE 2024 — Empowering Safety: An IoT-Integrated Wearable Device for Enhanced Fire Detection and Navigation Assistance.',tags:['2025','2024'],anchor:'#research'},{title:'Technical skills',text:'Python, R, C/C++, SQL, machine learning, deep learning, probabilistic models, data analytics and development tools. Some are ongoing learning areas.',tags:['AI','Data Science','Engineering'],anchor:'#skills'},{title:'Collaborate',text:'Open to conversations about AI, data science, scientific research and intelligent automation. Contact me at vikneshrajd@proton.me.',tags:['Contact'],anchor:'#contact'}];
+const topics=[{title:'About me',text:'I’m Vikneshraj Durairaj, pursuing M.Sc. Data Science at SASTRA University and MBA Systems, with a B.Sc. in Artificial Intelligence.',tags:['Education','Research','Engineering']},...projects,{title:'Conferences',text:'ICRTEM 2025 — Aquatic Mammal Classification Using Deep Learning-Driven Audio Analysis: A Bioacoustic Approach. NCRACE 2024 — Empowering Safety: An IoT-Integrated Wearable Device for Enhanced Fire Detection and Navigation Assistance.',tags:['2025','2024'],anchor:'#research'},{title:'Technical skills',text:'Python, R, C/C++, SQL, machine learning, deep learning, probabilistic models, data analytics and development tools. Some are ongoing learning areas.',tags:['AI','Data Science','Engineering'],anchor:'#skills'},{title:'Collaborate',text:'Open to conversations about AI, data science, scientific research and intelligent automation. Contact me at vikneshrajd@proton.me.',tags:['Contact'],anchor:'#contact'}];
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function tags(arr=[]){const wrap=el('div','tags');arr.forEach(t=>wrap.append(el('span','tag',t)));return wrap}
 function link(text,url){const a=el('a','pill',text);a.href=url;if(url.startsWith('http')){a.target='_blank';a.rel='noopener noreferrer'}return a}
@@ -232,7 +232,7 @@ $('home').addEventListener('pointermove',e=>{const r=$('home').getBoundingClient
 // V2.3.1: cinematic chapter director with pre-rendered neural audio.
 let storyIndex=0;
 const storySlides=[
- {theme:'IDENTITY',title:'Beyond the known.',text:'I am Vikneshraj D. I believe curiosity is the beginning of discovery. I explore how intelligence emerges from mathematics, data and computation.',form:0,duration:13},
+ {theme:'IDENTITY',title:'Beyond the known.',text:'Hi, I’m Vikneshraj Durairaj. Welcome to Beyond the Known, a space where artificial intelligence, scientific research, and engineering come together. My work explores how we can turn curiosity into meaningful technology.',form:0,duration:18},
  {theme:'INTELLIGENCE',title:'Curiosity is my operating system.',text:'With a background in artificial intelligence, I am pursuing a master’s in data science at SASTRA University and an MBA in Systems. I want to understand not only how models work, but why they work.',form:1,duration:17},
  {theme:'DISCOVERY',title:'From patterns to meaning.',text:'My research explores genetic variation using deep learning and Hidden Markov Models. I also work with aquatic mammal sounds, where neural networks can help us understand the living world.',form:2,duration:16},
  {theme:'ENGINEERING',title:'Ideas, made real.',text:'DataPilot AI is my ongoing exploration of autonomous agents, research memory and intelligent data science workflows. I build, experiment and learn from every iteration.',form:3,duration:14},
@@ -245,7 +245,7 @@ function stopVoice(){speechEpoch++;if(track){track.pause();track.removeAttribute
 function status(text){if($('storyStatus').textContent!==text)$('storyStatus').textContent=text}
 function failVoice(epoch){if(epoch!==speechEpoch)return;stopVoice();voiceState='failed';status('Narration unavailable · Continuing with captions')}
 function resumeTrack(){if(!track)return;const epoch=speechEpoch;try{track.play().catch(()=>{if(epoch===speechEpoch&&storyPlaying)failVoice(epoch)})}catch{failVoice(epoch)}}
-function speak(){stopVoice();if(!audio||!$('storyDialog').open||!storyPlaying)return;const epoch=speechEpoch;const clip=new Audio(`audio/chapter-${String(storyIndex+1).padStart(2,'0')}.wav`);track=clip;clip.preload='auto';voiceState='waiting';status('Loading cinematic narration…');clip.onplaying=()=>{if(epoch!==speechEpoch)return;voiceState='speaking';status('Cinematic narration · Captions on')};clip.onwaiting=()=>{if(epoch===speechEpoch&&storyPlaying){voiceState='waiting';status('Buffering narration…')}};clip.onended=()=>{if(epoch!==speechEpoch)return;voiceState='ended';voiceEndedAt=storyElapsed;status('Chapter narration complete')};clip.onerror=()=>failVoice(epoch);resumeTrack()}
+function speak(){stopVoice();if(!audio||!$('storyDialog').open||!storyPlaying)return;const epoch=speechEpoch;const clip=new Audio(`audio/chapter-${String(storyIndex+1).padStart(2,'0')}.wav?v=3.6.1`);track=clip;clip.preload='auto';voiceState='waiting';status('Loading cinematic narration…');clip.onplaying=()=>{if(epoch!==speechEpoch)return;voiceState='speaking';status('Cinematic narration · Captions on')};clip.onwaiting=()=>{if(epoch===speechEpoch&&storyPlaying){voiceState='waiting';status('Buffering narration…')}};clip.onended=()=>{if(epoch!==speechEpoch)return;voiceState='ended';voiceEndedAt=storyElapsed;status('Chapter narration complete')};clip.onerror=()=>failVoice(epoch);resumeTrack()}
 function toggleAudio(){audio=!audio;audioUI();if($('storyDialog').open){if(audio){storyElapsed=0;voiceEndedAt=0;speak()}else{stopVoice();status('Voice off · Captions on')}}}
 $('soundToggle').onclick=$('storyAudio').onclick=toggleAudio;audioUI();
 const chapterButtons=storySlides.map((slide,i)=>{const b=el('button','cinema-chapter');b.type='button';b.append(el('span','chapter-num',String(i+1).padStart(2,'0')),el('span','chapter-label',slide.theme));b.onclick=()=>setStory(i);$('storyChapters').append(b);return b});
