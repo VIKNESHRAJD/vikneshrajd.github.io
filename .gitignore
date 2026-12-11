@@ -17,3 +17,5 @@ github-data.tmp
 .venv-admin/
 
 .scroll-backups/
+
+.vr-backups/
