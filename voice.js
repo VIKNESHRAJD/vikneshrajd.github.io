@@ -5,7 +5,7 @@ export function initVoice({input,send,isBusy}){
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  const local=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
  let state='idle', enabled=false, recognition=null, generation=0, request=null, audio=null, finishAudio=null, manifest=null, ac=null, analyser=null, source=null, wave=null, raf=0;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('reduce-motion');
  const messages={idle:'Ready to listen',listening:'Listening…',thinking:'Finding an answer…',loading:'Preparing neural voice…',speaking:'Speaking…',error:'Voice unavailable'};
  function setState(next,detail){state=next;panel.dataset.state=next;status.textContent=messages[next];if(detail!==undefined)note.textContent=detail;stopButton.disabled=!['listening','loading','speaking'].includes(next);mic.setAttribute('aria-pressed',String(next==='listening'));mic.textContent=next==='listening'?'■ Stop listening':'🎙 Speak';}
  function clearAudio(){if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio.removeAttribute('src');audio.load();audio=null;}try{source?.disconnect();analyser?.disconnect()}catch{}source=analyser=wave=null;if(finishAudio){const finish=finishAudio;finishAudio=null;finish()}}

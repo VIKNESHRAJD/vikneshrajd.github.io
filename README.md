@@ -1,6 +1,32 @@
 # Beyond the Known — Vikneshraj D
 
-**Version 2.6.0 — Conversational Digital Avatar.**
+**Version 3.0.0 — Intelligent Digital Identity.**
+
+## V3.0.0 — Production-oriented portfolio consolidation
+
+The complete existing portfolio plus the redesigned launch cards, accessible mobile navigation, scroll progress, active navigation, saved quality/reduced-motion settings, deferred public GitHub requests with retry, searchable static project descriptions, favicon, social preview image, canonical URL, structured person metadata, robots and sitemap. The public knowledge records are unchanged, so your existing generated male audio still matches them. No original photograph, audio WAVs, model files, or environment are included. No automatic public LLM deployment is implied.
+
+### Upgrade safely
+
+Commit or back up your current Git-connected folder first. Extract this archive over that same folder, preserving `audio/` and `.venv-voice/`. Review changes before committing. Run `python3 tools/check_release.py` for offline structure checks. Static test: `python3 -m http.server 8030`; local generative AI and voice:
+
+```sh
+.venv-voice/bin/python tools/serve_ai.py --model qwen2.5:3b --voice am_puck --speed 0.92 --port 8030
+```
+
+Open http://127.0.0.1:8030/. Keep the server bound to loopback. For the static site choose GitHub Pages main / root. The canonical and social URLs assume `https://vikneshrajd.github.io/`; update these if the deployment location changes. Confirm all five chapter WAVs, assistant manifest/WAVs, renderer, and microphone on the Mac. Browser local storage is used only for experience preferences. Public speech recognition may use a browser provider. No paid API or public inference backend is bundled. See TESTING.md for the scope of verification.
+
+```sh
+git status
+git add .
+git diff --cached --stat
+git commit -m "v3.0.0: Intelligent Digital Identity"
+git tag -a v3.0.0 -m "Intelligent Digital Identity"
+git push origin main
+git push origin v3.0.0
+```
+
+The sections below document earlier components retained in V3.0.0. Use the new version tag above, not earlier release tags.
 
 ## V2.6.0 — Speak to the portfolio
 
@@ -135,10 +161,10 @@ For an existing portfolio repository, back up your current work before replacing
 
 ```sh
 git add .
-git commit -m "v2.6.0: conversational digital avatar"
-git tag -a v2.6.0 -m "Conversational Digital Avatar"
+git commit -m "v3.0.0: Intelligent Digital Identity"
+git tag -a v3.0.0 -m "Intelligent Digital Identity"
 git push origin main
-git push origin v2.6.0
+git push origin v3.0.0
 ```
 
 Use the tag only if it does not already exist. A GitHub Release can be published from this tag manually. No repository was changed by the authoring environment.
