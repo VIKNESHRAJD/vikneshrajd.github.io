@@ -1,3 +1,10 @@
+# V3.2.0 validation
+- PASS: structural checker, 15 HTML pages, 105 unique homepage IDs, local references and fragments, JS/Python syntax, 12 knowledge records.
+- PASS: existing deterministic scene-order and geometry tests (20 point clouds).
+- PASS: isolated Chromium desktop/mobile research library, category filters, keyword search, empty state, conference metadata, simulated clipboard-denied fallback, no JS errors or mobile overflow on library.
+- Not verified: native clipboard success, live GitHub Pages, actual Safari or GPU rendering, neural models and narration. No network deployment performed. Audio is intentionally excluded.
+
+## Previous test reports (historical)
 # V3.1.1 validation — Living particle scenes
 
 - Passed release checker: 105 unique homepage IDs, all nine HTML pages, local assets, anchors, JS syntax and Python syntax.

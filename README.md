@@ -1,3 +1,16 @@
+# Beyond the Known — V3.2.0 | Research library & scientific blog
+
+## Upgrade instructions
+Commit or back up existing changes. Extract the complete ZIP into your existing Git-connected portfolio directory. Audio clips, model weights and virtual environments are not included; existing files remain intact. If the local folder was deleted, restore it from Trash or clone the GitHub repository before extracting. Run `python3 tools/check_release.py` and optionally `node tools/test_scenes.mjs`, then `python3 -m http.server 8033`. Open `/research/` for the new library. Node is optional for ordinary hosting.
+
+## Research library
+- Two résumé-listed conference records (ICRTEM 2025 and NCRACE 2024).
+- Three draft methodological notes: gene-disjoint validation, audio recording splits and reproducible AI workflows. Review these before publishing; they are not peer-reviewed papers or measured findings.
+- Search and category filters; five dedicated reading pages, linked project showcases, downloadable plain-text reference metadata and accessible clipboard fallback.
+- Research pages added to sitemap. No DOI, proceedings, author ordering or full text has been invented. The previous 12-record assistant knowledge base is unchanged to preserve audio compatibility.
+- Existing six-scene automatic particle cycle and voice features are unchanged.
+
+## Previous versions (historical documentation)
 # Beyond the Known — V3.1.1 | Living particle scenes
 
 Automatic morphing is enabled on first load. Six physical scenes follow the five existing mode labels: Identity → Intelligence (human brain) → Genomics (B-DNA model) → Systems (1984-inspired Macintosh, then vintage tape-drive mainframe data centre) → Discovery (spiral galaxy) → Identity. Each scene lasts nine seconds of active hero animation, including a roughly 1.65-second GPU transition. The cycle pauses while the hero is off-screen, a dialog is open, or motion is paused. Reduced-motion settings start with motion paused. Clicking any mode locks the selected shape; Auto morph resumes from that scene. The Systems subscene button selects either computing scene. Reconstruct returns to the portrait. The cinematic film retains its five audio chapters; its engineering chapter switches from Macintosh to mainframe at the midpoint.
