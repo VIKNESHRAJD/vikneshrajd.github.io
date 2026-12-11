@@ -37,7 +37,7 @@ class ShowcasePage(HTMLParser):
         for key in ('href','src'):
             if key in a and tag in ('a','link','script','img'):self.refs.append(a[key])
 pages={}
-for f in [ROOT/'index.html',ROOT/'intelligence.html',*(ROOT/'projects').glob('*.html'),*(ROOT/'research').glob('*.html')]:
+for f in [ROOT/'index.html',ROOT/'intelligence.html',ROOT/'immersive.html',*(ROOT/'projects').glob('*.html'),*(ROOT/'research').glob('*.html')]:
     p=ShowcasePage();p.feed(f.read_text());assert len(set(p.ids))==len(p.ids),f;pages[f.resolve()]=p
 for f,p in pages.items():
     for ref in p.refs:
@@ -47,5 +47,5 @@ for f,p in pages.items():
         if target.is_dir():target=target/'index.html'
         assert target.is_file(),(f,ref)
         if u.fragment and target in pages:assert u.fragment in pages[target].ids,(f,ref)
-assert len(pages)==16
-print('PASS: 7 project case studies, project directory, 6 research pages, home page, intelligence observatory, local page links, fragments and images.')
+assert len(pages)==17
+print('PASS: 7 project case studies, project directory, 6 research pages, home page, intelligence observatory, immersive laboratory, local page links, fragments and images.')
