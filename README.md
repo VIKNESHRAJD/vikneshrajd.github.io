@@ -1,7 +1,7 @@
 # Beyond the Known — Vikneshraj D
 
-**Version 2.3.0 — Cinematic storytelling.**
-An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.2.0; retains project content, education, conference entries, skills, public GitHub integration, browser narration and the local FAQ guide.
+**Version 2.3.1 — Neural cinematic narration.**
+An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.2.0; retains project content, education, conference entries, skills, public GitHub integration, cinematic narration and the local FAQ guide.
 
 ## Run locally (macOS / Linux)
 
@@ -13,9 +13,25 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000. Stop the server with Ctrl+C. Use a local server (not a file:// URL) because JavaScript uses ES modules.
 
-## V2.3.0 cinematic introduction
+## V2.3.1 — Generate the natural voice once
 
-Click **Play the cinematic intro**. Five fullscreen chapters — Identity, Intelligence, Discovery, Engineering and The Next Idea — use the existing particle forms with camera movement, captions, and smooth scene transitions. With voice off, chapters run for approximately 74 seconds total at normal frame rates. With voice on, available browser speech synthesis narrates each chapter and automatic advancement waits for narration completion (plus a short hold); unavailable or stalled speech falls back to timed captions. Voice is off by default. A local English voice is preferred; if unavailable, the browser's default voice may use an online speech service. It is not your own recorded voice.
+The browser speech synthesizer has been removed. The film uses five pre-rendered WAV clips with one consistent narrator. The default is Kokoro `af_heart` (female US English), with slightly relaxed pacing (0.94x). Listen to a sample and choose a different voice if desired. The model is not included, and the WAV files must be generated before deployment. Missing audio is handled using timed captions, never a robotic fallback.
+
+On your Mac, use Homebrew and uv to create a separate Python 3.12 environment (your existing Python remains unchanged):
+
+```sh
+brew install uv
+uv venv --python 3.12 .venv-voice
+uv pip install --python .venv-voice/bin/python kokoro-onnx soundfile
+.venv-voice/bin/python tools/generate_narration.py --sample
+.venv-voice/bin/python tools/generate_narration.py
+```
+
+The sample command prints the path to a WAV you can audition. The generator downloads the ONNX model and voice pack into your home cache on first run; Internet access is needed for setup. To audition another voice, append `--voice af_bella` or `--voice af_nicole` to the sample command. Use that same flag for the full generation if preferred. The generator writes `audio/chapter-01.wav` through `audio/chapter-05.wav`; commit those files, not the model or Python environment. For a human voiceover, record the five texts in `tools/narration.json` and save with the same WAV filenames instead.
+
+Model documentation: https://github.com/thewh1teagle/kokoro-onnx and https://huggingface.co/hexgrad/Kokoro-82M .
+
+Click **Play the cinematic intro**. Narration is enabled by default only when you click play. Visitors can turn it off. Progress is tied to the audio timeline, and automatic chapter transitions wait for narration to finish. Pausing, replaying, switching chapters, and closing the film control the associated audio. Silent mode uses the original timed captions. No API key or inference server is required after generating the files.
 
 Use the chapter buttons, Previous/Next, Pause/Resume, Replay and Auto controls. Left/right arrows navigate; Space toggles playback when not on a button; Escape exits. Reduced-motion preference disables automatic progression and cinematic movement by default. The final chapter stops until the visitor chooses Explore the mind or exits. The original homepage, research, projects, guide and GitHub integration remain available.
 
@@ -48,10 +64,10 @@ For an existing portfolio repository, back up your current work before replacing
 
 ```sh
 git add .
-git commit -m "v2.3.0: cinematic storytelling"
-git tag -a v2.3.0 -m "Cinematic storytelling"
+git commit -m "v2.3.1: neural cinematic narration"
+git tag -a v2.3.1 -m "Neural cinematic narration"
 git push origin main
-git push origin v2.3.0
+git push origin v2.3.1
 ```
 
 Use the tag only if it does not already exist. A GitHub Release can be published from this tag manually. No repository was changed by the authoring environment.
@@ -67,7 +83,7 @@ Use the tag only if it does not already exist. A GitHub Release can be published
 - `vendor/README.md`: optional local library notes.
 - `TESTING.md`: actual validation and limitations.
 
-The guide remains a local keyword-based FAQ, not a live LLM. Voice uses browser speech synthesis, not the owner's recording. GitHub data may be limited by API availability. Conference entries are as supplied; DOI/publication status not independently verified.
+The guide remains a local keyword-based FAQ, not a live LLM. Voice uses static audio files, not the owner's recording unless you supply your own. GitHub data may be limited by API availability. Conference entries are as supplied; DOI/publication status not independently verified.
 
 ## Portrait privacy and regeneration
 
