@@ -25,8 +25,8 @@ def download(name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--voice', default='af_heart', help='Kokoro voice ID (af_heart, af_bella, af_nicole, am_michael, etc.)')
-    parser.add_argument('--speed', type=float, default=.94)
+    parser.add_argument('--voice', default='am_puck', help='Kokoro voice ID (af_heart, af_bella, af_nicole, am_michael, etc.)')
+    parser.add_argument('--speed', type=float, default=.92)
     parser.add_argument('--sample', action='store_true', help='Generate only a sample outside the website, for auditioning.')
     parser.add_argument('--lang', default='en-us')
     args = parser.parse_args()

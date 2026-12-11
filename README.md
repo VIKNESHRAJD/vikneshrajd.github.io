@@ -1,7 +1,22 @@
 # Beyond the Known — Vikneshraj D
 
-**Version 2.3.1 — Neural cinematic narration.**
-An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.2.0; retains project content, education, conference entries, skills, public GitHub integration, cinematic narration and the local FAQ guide.
+**Version 2.4.0 — Interactive Neural Universe.**
+An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.3.1 and the locally generated V2.3.2 narration; retains project content, education, conference entries, skills, public GitHub integration, cinematic narration and the local FAQ guide.
+
+## Upgrade from V2.3.2 — keep your male voice
+
+Extract over the existing Git-connected portfolio folder, **not into a new repository**. This archive contains no chapter WAV files and does not delete anything in `audio/`; the five WAV files you generated remain unchanged. Do not delete the old folder or run the voice generator again unless you want a different narration. Check `git status` and commit or back up your current work first. Example:
+
+```sh
+cd ~/Downloads/Portfolio-Face-V2.2
+unzip -o ~/Downloads/Vikneshraj-Portfolio-V2.4.0.zip -d .
+ls -lh audio/chapter-*.wav
+python3 -m http.server 8026
+```
+
+## V2.4.0 — Interactive Neural Universe
+
+The former Mind section is replaced with a dedicated explorer containing eleven existing portfolio topics. Select a glowing node or use the searchable directory. Camera rotation and zoom ease into the selected node, and the side panel displays its description, tags, repository links and nearby topics. Filter by Identity, AI Engineering, Research, Deep Learning or Engineering. Use drag, +/- zoom, Orbit, Reset, Expand, or keyboard arrows, +/-, Home and Escape. On small screens, overlapping labels are hidden; the directory always offers all matching topics. The graph links represent portfolio navigation (category/geometry-based), not a trained neural network, research citation graph or causal analysis. The shared Three.js/native WebGL engine draws the star field when available; Canvas renders the semantic overlay and is also the compatibility fallback. Existing portrait, cinematic narration, project cards, GitHub integration and local guide are preserved.
 
 ## Run locally (macOS / Linux)
 
@@ -13,9 +28,9 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000. Stop the server with Ctrl+C. Use a local server (not a file:// URL) because JavaScript uses ES modules.
 
-## V2.3.1 — Generate the natural voice once
+## Neural narration — only generate if needed
 
-The browser speech synthesizer has been removed. The film uses five pre-rendered WAV clips with one consistent narrator. The default is Kokoro `af_heart` (female US English), with slightly relaxed pacing (0.94x). Listen to a sample and choose a different voice if desired. The model is not included, and the WAV files must be generated before deployment. Missing audio is handled using timed captions, never a robotic fallback.
+The browser speech synthesizer has been removed. The film uses five pre-rendered WAV clips with one consistent narrator. The default is Kokoro `am_puck` (male US English), with slightly relaxed pacing (0.92x). Listen to a sample and choose a different voice if desired. The model is not included, and the WAV files must be generated before deployment. Missing audio is handled using timed captions, never a robotic fallback.
 
 On your Mac, use Homebrew and uv to create a separate Python 3.12 environment (your existing Python remains unchanged):
 
@@ -27,7 +42,7 @@ uv pip install --python .venv-voice/bin/python kokoro-onnx soundfile
 .venv-voice/bin/python tools/generate_narration.py
 ```
 
-The sample command prints the path to a WAV you can audition. The generator downloads the ONNX model and voice pack into your home cache on first run; Internet access is needed for setup. To audition another voice, append `--voice af_bella` or `--voice af_nicole` to the sample command. Use that same flag for the full generation if preferred. The generator writes `audio/chapter-01.wav` through `audio/chapter-05.wav`; commit those files, not the model or Python environment. For a human voiceover, record the five texts in `tools/narration.json` and save with the same WAV filenames instead.
+The sample command prints the path to a WAV you can audition. The generator downloads the ONNX model and voice pack into your home cache on first run; Internet access is needed for setup. To audition another voice, append `--voice am_michael` or `--voice am_liam` to the sample command. Use that same flag for the full generation if preferred. The generator writes `audio/chapter-01.wav` through `audio/chapter-05.wav`; commit those files, not the model or Python environment. For a human voiceover, record the five texts in `tools/narration.json` and save with the same WAV filenames instead.
 
 Model documentation: https://github.com/thewh1teagle/kokoro-onnx and https://huggingface.co/hexgrad/Kokoro-82M .
 
@@ -64,10 +79,10 @@ For an existing portfolio repository, back up your current work before replacing
 
 ```sh
 git add .
-git commit -m "v2.3.1: neural cinematic narration"
-git tag -a v2.3.1 -m "Neural cinematic narration"
+git commit -m "v2.4.0: interactive neural universe"
+git tag -a v2.4.0 -m "Interactive Neural Universe"
 git push origin main
-git push origin v2.3.1
+git push origin v2.4.0
 ```
 
 Use the tag only if it does not already exist. A GitHub Release can be published from this tag manually. No repository was changed by the authoring environment.
@@ -78,6 +93,7 @@ Use the tag only if it does not already exist. A GitHub Release can be published
 - `tools/generate_portrait.py`: optional offline generator (Python, Pillow, NumPy, SciPy), crop tuned to the supplied photo.
 - `graphics.js`: shared vertex and fragment shaders, rendering backends, particle transitions and library loader.
 - `app.js`: project content, story, interactions, particle geometry, fallback, GitHub and guide.
+- `universe.js`: project constellation, camera travel, filters, search, related topics, accessible controls and full-window explorer.
 - `style.css`: responsive interface, typography and controls.
 - `index.html`: page structure and personal content.
 - `vendor/README.md`: optional local library notes.

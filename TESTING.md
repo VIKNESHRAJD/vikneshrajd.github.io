@@ -1,5 +1,9 @@
-# V2.3.1 validation
-- JavaScript syntax check and Python generator compilation: passed.
-- Mock Audio controller test (Node): chapter URL, playback start/end, cleanup on switch, stale events ignored, missing-file fallback, audio toggle and stop: passed.
-- Real neural audio generation not run: network/model download unavailable in creation environment. No WAV files bundled. No real audio playback, listening quality, browser integration or new GPU/mobile rendering test was performed for this patch. Earlier V2.3.0 Canvas tests do not verify this new audio code.
-- Existing graphics, portrait data, styles, content and navigation are retained. Browser voice synthesis is intentionally removed.
+# V2.4.0 — Validation
+
+- Node.js module syntax checks: passed for app.js, graphics.js, universe.js and portrait.js.
+- Isolated Chromium assembled-document tests (Canvas fallback): 11 topics, selection/detail modal, category filtering, text search, empty state, expanded view and Escape, reset, zoom/keyboard controls, existing cinematic open/next/exit: passed. No uncaught JavaScript errors in desktop test.
+- 390px mobile: selecting Aquatic AI and checking document width: passed (no horizontal overflow).
+- Native renderer requested in Chromium: Canvas fallback activated; topic navigation still passed. Actual Three.js/WebGL rendering on a GPU and Safari have not been verified.
+- Direct localhost navigation blocked by the environment; browser tests used assembled HTML/CSS/JS with modules isolated, external network blocked. Real HTTP module loading and live GitHub API were not tested.
+- Audio WAVs intentionally absent from this archive, so the user's existing files remain when extracting over their prior version. Actual male audio playback not retested. The five source narration texts and player logic are unchanged.
+- Preview images show the actual Canvas rendering of the assembled document.
