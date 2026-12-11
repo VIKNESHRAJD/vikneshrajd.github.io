@@ -1,9 +1,7 @@
-# V2.4.0 — Validation
+# V2.5.0 validation
 
-- Node.js module syntax checks: passed for app.js, graphics.js, universe.js and portrait.js.
-- Isolated Chromium assembled-document tests (Canvas fallback): 11 topics, selection/detail modal, category filtering, text search, empty state, expanded view and Escape, reset, zoom/keyboard controls, existing cinematic open/next/exit: passed. No uncaught JavaScript errors in desktop test.
-- 390px mobile: selecting Aquatic AI and checking document width: passed (no horizontal overflow).
-- Native renderer requested in Chromium: Canvas fallback activated; topic navigation still passed. Actual Three.js/WebGL rendering on a GPU and Safari have not been verified.
-- Direct localhost navigation blocked by the environment; browser tests used assembled HTML/CSS/JS with modules isolated, external network blocked. Real HTTP module loading and live GitHub API were not tested.
-- Audio WAVs intentionally absent from this archive, so the user's existing files remain when extracting over their prior version. Actual male audio playback not retested. The five source narration texts and player logic are unchanged.
-- Preview images show the actual Canvas rendering of the assembled document.
+- JavaScript module syntax and Python compilation passed.
+- Node tests verified DNA retrieval, cross-project comparison, all-project list, conferences, contact, unsupported values, unknown topics and project follow-up resolution.
+- Chromium isolated-document tests on desktop (1440×1000) and mobile (390×844) passed: assistant dialog, submit, follow-up, comparison, unknown/unsupported queries, reset, source link rendering, no horizontal overflow, existing cinematic player opening and closing. Browser used Canvas fallback and blocked external requests.
+- Python HTTP tests used a mocked Ollama response: model readiness, server-side retrieval and generated response shape, rejecting cross-origin POST and blocking private static files. Actual language model inference, response quality, full Three.js GPU rendering, Safari, live GitHub and voice playback were not tested here.
+- Local inference uses a model already installed on the user's computer or downloaded by the user. No model, audio WAVs or original photograph are included. No repository was changed.

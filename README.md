@@ -1,22 +1,44 @@
 # Beyond the Known — Vikneshraj D
 
-**Version 2.4.0 — Interactive Neural Universe.**
-An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.3.1 and the locally generated V2.3.2 narration; retains project content, education, conference entries, skills, public GitHub integration, cinematic narration and the local FAQ guide.
+**Version 2.5.0 — Personal Generative AI.**
+An original immersive portfolio inspired by cinematic particle storytelling. Builds on V2.3.1 and the locally generated V2.3.2 narration; retains project content, education, conference entries, skills, public GitHub integration, cinematic narration and the cinematic narration. The previous FAQ is replaced by a ranked knowledge retriever and optional local generative AI.
 
-## Upgrade from V2.3.2 — keep your male voice
+## Upgrade from V2.4.0 — keep your male voice
 
 Extract over the existing Git-connected portfolio folder, **not into a new repository**. This archive contains no chapter WAV files and does not delete anything in `audio/`; the five WAV files you generated remain unchanged. Do not delete the old folder or run the voice generator again unless you want a different narration. Check `git status` and commit or back up your current work first. Example:
 
 ```sh
 cd ~/Downloads/Portfolio-Face-V2.2
-unzip -o ~/Downloads/Vikneshraj-Portfolio-V2.4.0.zip -d .
+unzip -o ~/Downloads/Vikneshraj-Portfolio-V2.5.0.zip -d .
 ls -lh audio/chapter-*.wav
-python3 -m http.server 8026
+python3 -m http.server 8027
 ```
+
+## V2.5.0 — Portfolio intelligence
+
+Open **Ask me** to use the redesigned assistant. Knowledge mode runs entirely in the browser and uses twelve public portfolio records with weighted lexical retrieval, source links, basic follow-up context, suggested questions and project comparisons. It is not an LLM, vector search or fine-tuning. Questions about unverified personal details and performance numbers are handled conservatively. This mode works on GitHub Pages without an API key or inference server. It does not retain chat across page reloads. The knowledge records are public, and must not contain secrets.
+
+### Optional real generative AI on your Mac
+
+You already have Ollama installed. In Terminal, check `ollama list`. If necessary, download the default model (`ollama pull qwen2.5:3b`). Make sure the Ollama application is running; if it is not, run `ollama serve` in a separate terminal. Do not start another Ollama server if port 11434 is already in use.
+
+From the portfolio folder, stop any existing local web server and run:
+
+```sh
+python3 tools/serve_ai.py --model qwen2.5:3b --port 8027
+```
+
+Visit http://127.0.0.1:8027, open **Ask me**, and click **Connect local AI**. The status changes only when the selected model is available. The backend retrieves relevant knowledge server-side, sends the question, evidence and up to four prior messages to Ollama's local `/api/chat` endpoint, and returns the generated answer with evidence links. If the model fails, the browser falls back to knowledge retrieval. You may choose another installed Ollama model using `--model MODEL:TAG`.
+
+This is a lightweight lexical RAG implementation, not a trained custom model or embedding index. The Python server binds only to 127.0.0.1, restricts static files, accepts same-origin JSON requests and limits request size and concurrent generation. It is for local development, not a production public service; do not expose it to the Internet. The UI offers no cloud key input and stores no chat history persistently. The backend does not log questions. Prompts are not a perfect guarantee against hallucinations, so users should check the cited evidence.
+
+GitHub Pages cannot run the Python server. Public visitors receive the browser-only mode; to make LLM generation available publicly you would need a separately deployed authenticated, rate-limited HTTPS inference backend or a separately tested in-browser model. Neither is included in this release. Ollama API: https://docs.ollama.com/api/chat.
+
+The original portrait and five audio WAV files are not included or overwritten; the existing generated portrait point cloud is retained. Do not run the voice generator again if you like your current voice.
 
 ## V2.4.0 — Interactive Neural Universe
 
-The former Mind section is replaced with a dedicated explorer containing eleven existing portfolio topics. Select a glowing node or use the searchable directory. Camera rotation and zoom ease into the selected node, and the side panel displays its description, tags, repository links and nearby topics. Filter by Identity, AI Engineering, Research, Deep Learning or Engineering. Use drag, +/- zoom, Orbit, Reset, Expand, or keyboard arrows, +/-, Home and Escape. On small screens, overlapping labels are hidden; the directory always offers all matching topics. The graph links represent portfolio navigation (category/geometry-based), not a trained neural network, research citation graph or causal analysis. The shared Three.js/native WebGL engine draws the star field when available; Canvas renders the semantic overlay and is also the compatibility fallback. Existing portrait, cinematic narration, project cards, GitHub integration and local guide are preserved.
+The former Mind section is replaced with a dedicated explorer containing eleven existing portfolio topics. Select a glowing node or use the searchable directory. Camera rotation and zoom ease into the selected node, and the side panel displays its description, tags, repository links and nearby topics. Filter by Identity, AI Engineering, Research, Deep Learning or Engineering. Use drag, +/- zoom, Orbit, Reset, Expand, or keyboard arrows, +/-, Home and Escape. On small screens, overlapping labels are hidden; the directory always offers all matching topics. The graph links represent portfolio navigation (category/geometry-based), not a trained neural network, research citation graph or causal analysis. The shared Three.js/native WebGL engine draws the star field when available; Canvas renders the semantic overlay and is also the compatibility fallback. Existing portrait, cinematic narration, project cards and GitHub integration are preserved.
 
 ## Run locally (macOS / Linux)
 
@@ -79,10 +101,10 @@ For an existing portfolio repository, back up your current work before replacing
 
 ```sh
 git add .
-git commit -m "v2.4.0: interactive neural universe"
-git tag -a v2.4.0 -m "Interactive Neural Universe"
+git commit -m "v2.5.0: portfolio knowledge and local generative AI"
+git tag -a v2.5.0 -m "Personal Generative AI"
 git push origin main
-git push origin v2.4.0
+git push origin v2.5.0
 ```
 
 Use the tag only if it does not already exist. A GitHub Release can be published from this tag manually. No repository was changed by the authoring environment.
@@ -92,14 +114,17 @@ Use the tag only if it does not already exist. A GitHub Release can be published
 - `portrait.js`: 24,000 embedded photo-derived coordinates, seeds and tones.
 - `tools/generate_portrait.py`: optional offline generator (Python, Pillow, NumPy, SciPy), crop tuned to the supplied photo.
 - `graphics.js`: shared vertex and fragment shaders, rendering backends, particle transitions and library loader.
-- `app.js`: project content, story, interactions, particle geometry, fallback, GitHub and guide.
+- `app.js`: project content, story, interactions, particle geometry, fallback and GitHub.
+- `assistant.js`: conversation UI, ranked retrieval and local AI client.
+- `knowledge.js`: shared public portfolio knowledge records.
+- `tools/serve_ai.py`: loopback-only Python RAG endpoint and static server.
 - `universe.js`: project constellation, camera travel, filters, search, related topics, accessible controls and full-window explorer.
 - `style.css`: responsive interface, typography and controls.
 - `index.html`: page structure and personal content.
 - `vendor/README.md`: optional local library notes.
 - `TESTING.md`: actual validation and limitations.
 
-The guide remains a local keyword-based FAQ, not a live LLM. Voice uses static audio files, not the owner's recording unless you supply your own. GitHub data may be limited by API availability. Conference entries are as supplied; DOI/publication status not independently verified.
+The public website uses ranked lexical retrieval, not live generation. The optional loopback-only Python server provides Ollama-backed generation. Voice uses static audio files, not the owner's recording unless you supply your own. GitHub data may be limited by API availability. Conference entries are as supplied; DOI/publication status not independently verified.
 
 ## Portrait privacy and regeneration
 
