@@ -28,3 +28,9 @@ public-backend/.dev.vars*
 .intelligence-private/
 intelligence-data.json
 .vr-backups/
+
+# Visitor backend local artifacts
+visitor-backend/node_modules/
+visitor-backend/.wrangler/
+visitor-backend/.dev.vars*
+.vr-backups/

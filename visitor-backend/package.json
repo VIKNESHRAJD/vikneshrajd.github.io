@@ -1,0 +1,1 @@
+{"name":"vr-visitor-inbox","private":true,"type":"module","scripts":{"test":"node --test visitor.test.mjs"},"devDependencies":{"wrangler":"^4.173.1"}}

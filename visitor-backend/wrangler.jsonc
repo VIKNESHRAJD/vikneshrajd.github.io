@@ -1,0 +1,46 @@
+{
+  "name": "vikneshraj-visitor-inbox",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "ratelimits": [
+    {
+      "name": "VISIT_LIMIT",
+      "namespace_id": "61001",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "61002",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    },
+    {
+      "name": "CONTACT_GLOBAL",
+      "namespace_id": "61003",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "17 3 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "VISITOR_DB",
+      "database_name": "vr-visitor-inbox",
+      "database_id": "e2cb6006-948e-445c-bb4c-a2eced8e2d81"
+    }
+  ]
+}
