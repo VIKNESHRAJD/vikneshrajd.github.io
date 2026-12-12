@@ -12,6 +12,7 @@ from command_center import action as command_action
 from workflow_agents import action as workflow_action, Scheduler, studio_lock
 from research_engine import action as research_engine_action
 from engineering import action as engineering_action
+from cognitive import action as cognitive_action
 ASSETS=Path(__file__).parent/'admin'
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
@@ -32,12 +33,22 @@ class Handler(BaseHTTPRequestHandler):
             with self.server.lock:
                 try:return self.send(200,{'content':load(self.server.root),'revision':revision(self.server.root),'token':self.server.token})
                 except Exception as exc:return self.send(500,{'error':str(exc)})
-        paths={'/engineering':('engineering.html','text/html; charset=utf-8'),'/engineering.css':('engineering.css','text/css; charset=utf-8'),'/engineering.js':('engineering.js','text/javascript; charset=utf-8'),'/research-engine':('research-engine.html','text/html; charset=utf-8'),'/research-engine.css':('research-engine.css','text/css; charset=utf-8'),'/research-engine.js':('research-engine.js','text/javascript; charset=utf-8'),'/workflow-agents':('agents.html','text/html; charset=utf-8'),'/agents.css':('agents.css','text/css; charset=utf-8'),'/agents.js':('agents.js','text/javascript; charset=utf-8'),'/command':('command.html','text/html; charset=utf-8'),'/command.css':('command.css','text/css; charset=utf-8'),'/command.js':('command.js','text/javascript; charset=utf-8'),'/semantic':('semantic.html','text/html; charset=utf-8'),'/semantic.css':('semantic.css','text/css; charset=utf-8'),'/semantic.js':('semantic.js','text/javascript; charset=utf-8'),'/research-agent':('research-agent.html','text/html; charset=utf-8'),'/research-agent.css':('research-agent.css','text/css; charset=utf-8'),'/research-agent.js':('research-agent.js','text/javascript; charset=utf-8'),'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
+        paths={'/cognitive':('cognitive.html','text/html; charset=utf-8'),'/cognitive.css':('cognitive.css','text/css; charset=utf-8'),'/cognitive.js':('cognitive.js','text/javascript; charset=utf-8'),'/engineering':('engineering.html','text/html; charset=utf-8'),'/engineering.css':('engineering.css','text/css; charset=utf-8'),'/engineering.js':('engineering.js','text/javascript; charset=utf-8'),'/research-engine':('research-engine.html','text/html; charset=utf-8'),'/research-engine.css':('research-engine.css','text/css; charset=utf-8'),'/research-engine.js':('research-engine.js','text/javascript; charset=utf-8'),'/workflow-agents':('agents.html','text/html; charset=utf-8'),'/agents.css':('agents.css','text/css; charset=utf-8'),'/agents.js':('agents.js','text/javascript; charset=utf-8'),'/command':('command.html','text/html; charset=utf-8'),'/command.css':('command.css','text/css; charset=utf-8'),'/command.js':('command.js','text/javascript; charset=utf-8'),'/semantic':('semantic.html','text/html; charset=utf-8'),'/semantic.css':('semantic.css','text/css; charset=utf-8'),'/semantic.js':('semantic.js','text/javascript; charset=utf-8'),'/research-agent':('research-agent.html','text/html; charset=utf-8'),'/research-agent.css':('research-agent.css','text/css; charset=utf-8'),'/research-agent.js':('research-agent.js','text/javascript; charset=utf-8'),'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
         if route not in paths:return self.send(404,{'error':'Not found'})
         filename,mime=paths[route];return self.send(200,(ASSETS/filename).read_bytes(),mime)
     def do_POST(self):
         origin=f'http://{self.headers.get("Host")}'
         if not self.allowed() or self.headers.get('Origin')!=origin or not secrets.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.send(403,{'error':'Local same-origin token required'})
+        if self.path=='/api/cognitive':
+            if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
+            if not self.server.research_lock.acquire(blocking=False):return self.send(429,{'error':'Another local AI or workflow operation is running'})
+            try:
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=40000:return self.send(413,{'error':'Invalid request size'})
+                data=json.loads(self.rfile.read(size));return self.send(200,cognitive_action(self.server.root,data))
+            except (ValueError,KeyError,TypeError,AttributeError) as exc:return self.send(400,{'error':str(exc)[:300]})
+            except Exception:return self.send(503,{'error':'Local cognitive service unavailable. Check private databases and Ollama.'})
+            finally:self.server.research_lock.release()
         if self.path=='/api/engineering':
             if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
             if not self.server.research_lock.acquire(blocking=False):return self.send(429,{'error':'Local AI or engineering workflow already running'})
