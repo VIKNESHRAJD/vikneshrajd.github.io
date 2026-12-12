@@ -9,6 +9,7 @@ from intelligence import collect,atomic
 from research_agent import run_action
 from semantic import action as semantic_action
 from command_center import action as command_action
+from workflow_agents import action as workflow_action, Scheduler, studio_lock
 ASSETS=Path(__file__).parent/'admin'
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
@@ -29,12 +30,23 @@ class Handler(BaseHTTPRequestHandler):
             with self.server.lock:
                 try:return self.send(200,{'content':load(self.server.root),'revision':revision(self.server.root),'token':self.server.token})
                 except Exception as exc:return self.send(500,{'error':str(exc)})
-        paths={'/command':('command.html','text/html; charset=utf-8'),'/command.css':('command.css','text/css; charset=utf-8'),'/command.js':('command.js','text/javascript; charset=utf-8'),'/semantic':('semantic.html','text/html; charset=utf-8'),'/semantic.css':('semantic.css','text/css; charset=utf-8'),'/semantic.js':('semantic.js','text/javascript; charset=utf-8'),'/research-agent':('research-agent.html','text/html; charset=utf-8'),'/research-agent.css':('research-agent.css','text/css; charset=utf-8'),'/research-agent.js':('research-agent.js','text/javascript; charset=utf-8'),'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
+        paths={'/workflow-agents':('agents.html','text/html; charset=utf-8'),'/agents.css':('agents.css','text/css; charset=utf-8'),'/agents.js':('agents.js','text/javascript; charset=utf-8'),'/command':('command.html','text/html; charset=utf-8'),'/command.css':('command.css','text/css; charset=utf-8'),'/command.js':('command.js','text/javascript; charset=utf-8'),'/semantic':('semantic.html','text/html; charset=utf-8'),'/semantic.css':('semantic.css','text/css; charset=utf-8'),'/semantic.js':('semantic.js','text/javascript; charset=utf-8'),'/research-agent':('research-agent.html','text/html; charset=utf-8'),'/research-agent.css':('research-agent.css','text/css; charset=utf-8'),'/research-agent.js':('research-agent.js','text/javascript; charset=utf-8'),'/intelligence-admin.js':('intelligence-admin.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/admin.css':('admin.css','text/css; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8')}
         if route not in paths:return self.send(404,{'error':'Not found'})
         filename,mime=paths[route];return self.send(200,(ASSETS/filename).read_bytes(),mime)
     def do_POST(self):
         origin=f'http://{self.headers.get("Host")}'
         if not self.allowed() or self.headers.get('Origin')!=origin or not secrets.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.send(403,{'error':'Local same-origin token required'})
+        if self.path=='/api/workflows':
+            if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
+            try:
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=12000:return self.send(413,{'error':'Invalid request size'})
+                data=json.loads(self.rfile.read(size));result=workflow_action(self.server.root,data)
+                scheduler=getattr(self.server,'workflow_scheduler',None)
+                result['scheduler']={'enabled':scheduler is not None,'error':scheduler.error if scheduler else ''}
+                return self.send(200,result)
+            except (ValueError,KeyError,TypeError,AttributeError) as exc:return self.send(400,{'error':str(exc)[:300]})
+            except Exception:return self.send(503,{'error':'Local workflow store unavailable.'})
         if self.path=='/api/command':
             if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'JSON required'})
             if not self.server.research_lock.acquire(blocking=False):return self.send(429,{'error':'Another local workflow is running'})
@@ -89,8 +101,15 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(port,root=ROOT):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.root=root;server.token=secrets.token_urlsafe(32);server.lock=threading.Lock();server.research_lock=threading.Lock();return server
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8035);a=p.parse_args();server=make_server(a.port);print(f'Private portfolio studio: http://127.0.0.1:{server.server_port}/',flush=True)
-    try:server.serve_forever()
-    except KeyboardInterrupt:pass
-    finally:server.server_close()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8035);p.add_argument('--enable-workflows',action='store_true',help='Run approved local workflows and recurring schedules');a=p.parse_args()
+    with studio_lock(ROOT):
+        server=make_server(a.port);scheduler=Scheduler(server) if a.enable_workflows else None;server.workflow_scheduler=scheduler
+        try:
+            if scheduler:scheduler.start()
+            print(f'Private portfolio studio: http://127.0.0.1:{server.server_port}/ · Workflow scheduler {"enabled" if scheduler else "disabled"}',flush=True)
+            server.serve_forever()
+        except KeyboardInterrupt:pass
+        finally:
+            if scheduler:scheduler.close()
+            server.server_close()
 if __name__=='__main__':main()
