@@ -1,1 +1,14 @@
-{"name":"vr-visitor-inbox","private":true,"type":"module","scripts":{"test":"node --test visitor.test.mjs"},"devDependencies":{"wrangler":"^4.173.1"}}
+{
+  "name": "vr-visitor-inbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test visitor.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "libphonenumber-js": "1.13.18"
+  }
+}

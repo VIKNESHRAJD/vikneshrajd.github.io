@@ -10,9 +10,9 @@ QUERIES=[
 "SELECT day,SUM(views) AS views,SUM(sessions) AS sessions FROM page_stats WHERE day>=date('now','-29 days') GROUP BY day ORDER BY day",
 "SELECT device,SUM(views) AS views FROM page_stats GROUP BY device ORDER BY views DESC",
 "SELECT page,SUM(views) AS views FROM page_stats GROUP BY page ORDER BY views DESC LIMIT 20",
-"SELECT id,created_at,name,email,phone,topic,message FROM contacts ORDER BY created_at DESC,id DESC LIMIT 100"]
+"SELECT id,created_at,name,email,phone,topic,message,other_purpose,rating,feedback FROM contacts ORDER BY created_at DESC,id DESC LIMIT 100"]
 # Return one row per group with a JSON array, avoiding repeated CLI startup.
-FIELDS=[('summary',['views','sessions','today','contacts']),('daily',['day','views','sessions']),('devices',['device','views']),('pages',['page','views']),('inbox',['id','created_at','name','email','phone','topic','message'])]
+FIELDS=[('summary',['views','sessions','today','contacts']),('daily',['day','views','sessions']),('devices',['device','views']),('pages',['page','views']),('inbox',['id','created_at','name','email','phone','topic','message','other_purpose','rating','feedback'])]
 SNAPSHOT=' UNION ALL '.join("SELECT '%s' AS kind, COALESCE(json_group_array(json_object(%s)), '[]') AS payload FROM (%s)"%(name,','.join("'%s',%s"%(k,k) for k in keys),q) for (name,keys),q in zip(FIELDS,QUERIES))
 def query(root,sql):
     base=root/'visitor-backend'; cli=base/'node_modules/.bin/wrangler'

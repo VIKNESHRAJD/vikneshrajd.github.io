@@ -5,11 +5,12 @@ import shutil
 from intelligence import collect, atomic
 ROOT=Path(__file__).resolve().parents[1]
 atomic(ROOT/'intelligence-data.json',collect(ROOT))
+if not (ROOT/'vendor/contact-phone.mjs').is_file():raise SystemExit('Run npm install in visitor-backend and node tools/prepare_contact_phone.mjs first.')
 DEST=ROOT/'_site'
 if DEST.exists():shutil.rmtree(DEST)
 DEST.mkdir()
 allowed={'.html','.css','.js','.mjs','.json','.svg','.png','.jpg','.jpeg','.webp','.ico','.wav','.mp3','.ogg','.m4a','.txt','.xml','.woff2','.bib'}
-root_assets='public-refine.css thank-you.html gift.js gift.css gift-messages.mjs contact.html contact.js visitor.js visitor.css visitor-config.js index.html style.css app.js assistant.js multilingual.js tamil-data.js experience.js graphics.js github-sync.js knowledge.js portrait.js research.css research.js scene-geometry.js showcases.css showcases.js universe.js voice.js favicon.svg robots.txt sitemap.xml social-card.png github-data.json .nojekyll CNAME scroll-story.js scroll-story.css vr-opening.js vr-opening.css public-ai-config.js twin-context.mjs immersive.html immersive.css immersive.js immersive-model.mjs intelligence.html intelligence.css intelligence.js intelligence-data.json'.split()
+root_assets='contact-premium.css contact-validation.mjs public-refine.css thank-you.html gift.js gift.css gift-messages.mjs contact.html contact.js visitor.js visitor.css visitor-config.js index.html style.css app.js assistant.js multilingual.js tamil-data.js experience.js graphics.js github-sync.js knowledge.js portrait.js research.css research.js scene-geometry.js showcases.css showcases.js universe.js voice.js favicon.svg robots.txt sitemap.xml social-card.png github-data.json .nojekyll CNAME scroll-story.js scroll-story.css vr-opening.js vr-opening.css public-ai-config.js twin-context.mjs immersive.html immersive.css immersive.js immersive-model.mjs intelligence.html intelligence.css intelligence.js intelligence-data.json'.split()
 for name in root_assets:
     path=ROOT/name
     if path.is_file() and not path.is_symlink():shutil.copy2(path,DEST/path.name)

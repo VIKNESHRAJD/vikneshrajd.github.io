@@ -29,7 +29,7 @@
   // A short first-entry animation, independent of the existing Three.js hero.
   // Dialog is removed even if graphics are unavailable; no input is blocked indefinitely.
   const d=document.createElement('dialog');d.id='vrOpening';d.setAttribute('aria-label','Welcome to Vikneshraj Durairaj’s portfolio');
-  d.innerHTML='<canvas aria-hidden="true"></canvas><div class="vr-opening-brand"><b>VR<span>.</span></b><span>VIKNESHRAJ DURAIRAJ</span></div><button type="button" class="vr-opening-skip">Skip intro ↗</button><div class="vr-opening-info"><p>FROM CURIOSITY TO CREATION</p><h2>Beyond the known.</h2></div><div class="vr-opening-meter" aria-hidden="true"><output>000</output><span class="vr-opening-track"><i></i></span></div>';
+  d.innerHTML='<canvas aria-hidden="true"></canvas><div class="vr-opening-brand"><b>VR</b><span>VIKNESHRAJ DURAIRAJ</span></div><button type="button" class="vr-opening-skip">Skip intro ↗</button><div class="vr-opening-info"><p>FROM CURIOSITY TO CREATION</p><h2>Beyond the known.</h2></div><div class="vr-opening-meter" aria-hidden="true"><output>000</output><span class="vr-opening-track"><i></i></span></div>';
   if(typeof d.showModal!=='function')return;
   const canvas=d.querySelector('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;
   document.body.append(d);

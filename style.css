@@ -51,3 +51,6 @@
 
 /* V5.0: space for Immersive Lab navigation */
 @media(min-width:901px){header{padding-inline:3vw}header nav{gap:clamp(11px,1.5vw,24px);white-space:nowrap}}
+
+/* V6.1.4 VR monogram */
+.brand,.cinema-brand,.gift-brand{font-family:"Avenir Next","Century Gothic","Trebuchet MS",system-ui,sans-serif;font-weight:800;letter-spacing:-.085em}
