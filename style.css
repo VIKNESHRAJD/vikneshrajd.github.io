@@ -48,3 +48,6 @@
 
 /* V4.3 assistant controls only */
 .twin-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0;color:#aabbd0;font-size:11px}.twin-controls [aria-pressed=true]{border-color:#76bca5;color:#c8f2df;background:#1c3835}.twin-controls select{background:#111924;color:#e7efff}.twin-controls option{background:#111924;color:#e7efff}#aiMemoryStatus{flex-basis:100%;line-height:1.4}.voice-console[data-state=loading]{border-color:#d4aa75}.voice-console[data-state=error]{border-color:#b48080}
+
+/* V5.0: space for Immersive Lab navigation */
+@media(min-width:901px){header{padding-inline:3vw}header nav{gap:clamp(11px,1.5vw,24px);white-space:nowrap}}
