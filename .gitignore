@@ -34,3 +34,5 @@ visitor-backend/node_modules/
 visitor-backend/.wrangler/
 visitor-backend/.dev.vars*
 .vr-backups/
+*.vrenc
+*.vrbundle

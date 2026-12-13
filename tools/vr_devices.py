@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from cryptography.fernet import Fernet, InvalidToken
 import vr_security
+import stat
 
 LOCK=threading.RLock()
 MAX=2_000_000
@@ -19,7 +20,19 @@ def require(ok,msg):
     if not ok:raise ValueError(msg)
 def raw(obj):return json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
 def txt(x,n,minimum=0):return isinstance(x,str) and minimum<=len(x)<=n
-def path(root):return vr_security.safe_path(vr_security.private(root)/'device-workspace.vrenc')
+def path(root):
+    root=Path(root).resolve();p=vr_security.safe_path(vr_security.private(root)/'device-workspace.vrenc');old=vr_security.safe_path(root/'device-workspace.vrenc')
+    with LOCK:
+        if old.exists():
+            require(not p.exists(),'Two workspace files found; stop Studio and preserve both for recovery')
+            require(stat.S_ISREG(old.stat().st_mode) and old.stat().st_size<=MAX*2,'Invalid legacy workspace')
+            try:
+                value=json.loads(vr_security.key(root).decrypt(old.read_bytes()))
+                require(isinstance(value,dict) and value.get('version')==1 and valid_id(value.get('device')),'Invalid legacy workspace')
+            except (InvalidToken,ValueError,TypeError):raise ValueError('Legacy workspace could not be verified; no files moved') from None
+            old.chmod(0o600);os.replace(old,p)
+            print('Verified legacy device workspace moved into private storage.',flush=True)
+    return p
 def load(root):
     p=path(root);f=vr_security.key(root)
     if not p.exists():return {'version':1,'device':uid(),'label':platform.system(),'key':'','peer':'','revisions':{},'seq':0,'inventory':{},'remote':None,'last_sync':None}
@@ -79,7 +92,8 @@ def heads(revs):
     return result
 
 def view(s):
-    return {'device':s['device'],'label':s['label'],'paired':bool(s['key'] and s['peer']),'has_key':bool(s['key']),'fingerprint':fingerprint(s['key']),'peer':s['peer'],'records':heads(s['revisions']),'revision_count':len(s['revisions']),'limit':MAX_REVS,'inventory':s['inventory'],'remote':s['remote'],'last_sync':s['last_sync']}
+    import vr_sync
+    return {'auto':vr_sync.summary(s),'device':s['device'],'label':s['label'],'paired':bool(s['key'] and s['peer']),'has_key':bool(s['key']),'fingerprint':fingerprint(s['key']),'peer':s['peer'],'records':heads(s['revisions']),'revision_count':len(s['revisions']),'limit':MAX_REVS,'inventory':s['inventory'],'remote':s['remote'],'last_sync':s['last_sync']}
 
 def action(root,d):
     require(isinstance(d,dict),'Invalid request');op=d.get('action')
@@ -88,6 +102,12 @@ def action(root,d):
         # First read persists stable local identity; no external request.
         if not path(root).exists():save(root,s)
         if op=='snapshot':return view(s)
+        if op in ('auto_enable','auto_pause','rotate_key','accept_rotation','revoke_peer'):
+            import vr_sync
+            return vr_sync.control(root,s,op,d)
+        if op=='auto_now':
+            import vr_sync
+            return vr_sync.tick(root,force=True)
         if op=='label':
             require(txt(d.get('label'),60,1),'Device label must be 1–60 characters');s['label']=d['label'].strip();require(bool(s['label']),'Empty label')
         elif op=='create_key':
@@ -144,3 +164,6 @@ def configure(server):
             except (ValueError,TypeError,KeyError,AttributeError):return self.response(400,{'error':'Device request rejected. Check pairing, revision history, fields or workspace limits.'})
             except (OSError,InvalidToken):return self.response(503,{'error':'Private device storage unavailable'})
     server.RequestHandlerClass=DeviceHandler
+    import vr_sync
+    path(server.root) # Verify/migrate legacy file before serving requests.
+    vr_sync.start(server)
