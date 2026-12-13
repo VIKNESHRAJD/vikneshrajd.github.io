@@ -14,6 +14,7 @@ from research_engine import action as research_engine_action
 from engineering import action as engineering_action
 from cognitive import action as cognitive_action
 from visitor_dashboard import action as visitor_dashboard_action
+import vr_security
 ASSETS=Path(__file__).parent/'admin'
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
@@ -143,7 +144,8 @@ def make_server(port,root=ROOT):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8035);p.add_argument('--enable-workflows',action='store_true',help='Run approved local workflows and recurring schedules');a=p.parse_args()
     with studio_lock(ROOT):
-        server=make_server(a.port);scheduler=Scheduler(server) if a.enable_workflows else None;server.workflow_scheduler=scheduler
+        owner=vr_security.startup(ROOT)
+        server=make_server(a.port);vr_security.configure(server,Handler,owner);scheduler=Scheduler(server) if a.enable_workflows else None;server.workflow_scheduler=scheduler
         try:
             if scheduler:scheduler.start()
             print(f'Private portfolio studio: http://127.0.0.1:{server.server_port}/ · Workflow scheduler {"enabled" if scheduler else "disabled"}',flush=True)

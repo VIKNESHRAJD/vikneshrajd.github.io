@@ -1,0 +1,3 @@
+'use strict';
+const form=document.getElementById('login'),statusEl=document.getElementById('status'),password=document.getElementById('password');
+form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;try{const r=await fetch('/api/security/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:password.value})});const d=await r.json();password.value='';if(!r.ok)throw Error(d.error);location.replace('/command');}catch(e){statusEl.textContent=e.message;password.focus();}finally{b.disabled=false;}});

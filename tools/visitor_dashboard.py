@@ -3,6 +3,7 @@ import json, os, re, sqlite3, subprocess, threading
 from pathlib import Path
 from contextlib import contextmanager, closing
 from datetime import datetime, timezone
+from vr_security import encrypt_note, decrypt_note
 LOCK=threading.Lock()
 UUID=re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}',re.I)
 QUERIES=[
@@ -47,7 +48,10 @@ def query(root,sql):
 @contextmanager
 def db(root):
     folder=root/'.intelligence-private';folder.mkdir(exist_ok=True,mode=0o700)
-    path=folder/'visitor-dashboard.sqlite3'; con=sqlite3.connect(path);path.chmod(0o600)
+    path=folder/'visitor-dashboard.sqlite3'
+    if folder.is_symlink() or path.is_symlink():raise ValueError('Private storage cannot be a symlink')
+    con=sqlite3.connect(path);path.chmod(0o600)
+    con.execute('PRAGMA secure_delete=ON')
     with closing(con), con:
         con.execute('CREATE TABLE IF NOT EXISTS seen(id TEXT PRIMARY KEY, seen_at TEXT NOT NULL)')
         con.execute("CREATE TABLE IF NOT EXISTS conversation(id TEXT PRIMARY KEY, state TEXT NOT NULL, note TEXT NOT NULL, updated TEXT NOT NULL)");yield con
@@ -59,7 +63,7 @@ def snapshot(root):
         c.execute("DELETE FROM seen WHERE seen_at < datetime('now','-180 days')")
         seen={r[0] for r in c.execute('SELECT id FROM seen')}
         c.execute("DELETE FROM conversation WHERE updated < datetime('now','-180 days')")
-        conversations={r[0]:(r[1],r[2]) for r in c.execute('SELECT id,state,note FROM conversation')}
+        conversations={r[0]:(r[1],decrypt_note(root,r[0],r[2])) for r in c.execute('SELECT id,state,note FROM conversation')}
     deliveries={}
     for job in data.pop('delivery'):deliveries.setdefault(job['contact_id'],{})[job['kind']]=job['state']
     for m in data['inbox']:
@@ -84,7 +88,7 @@ def action(root,data):
         elif op=='conversation':
             state,note=data.get('state'),data.get('note')
             if state not in ('new','in_progress','replied','closed') or not isinstance(note,str) or len(note)>1000:raise ValueError('Invalid conversation status or note')
-            with db(root) as c:c.execute("INSERT OR REPLACE INTO conversation VALUES(?,?,?,datetime('now'))",(ident,state,note.strip()))
+            with db(root) as c:c.execute("INSERT OR REPLACE INTO conversation VALUES(?,?,?,datetime('now'))",(ident,state,encrypt_note(root,ident,note.strip())))
         else:
             with db(root) as c:c.execute("INSERT OR REPLACE INTO seen VALUES(?,datetime('now'))",(ident,))
         return {'ok':True}
