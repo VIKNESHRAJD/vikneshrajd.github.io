@@ -5,11 +5,12 @@ from datetime import datetime,timezone
 from urllib.parse import urlsplit
 from cryptography.fernet import InvalidToken
 import vr_security
+import vr_neural_memory as neural
 LOCK=threading.RLock()
 KINDS={'identity','research','goal','decision','learning'}
 STATES={'active','blocked','done','archived'}
 LIMIT=200
-MAX=1_500_000
+MAX=4_000_000
 
 def require(ok,msg):
     if not ok:raise ValueError(msg)
@@ -24,6 +25,7 @@ def load(root):
     except (InvalidToken,ValueError,TypeError,AttributeError):raise ValueError('Twin memory cannot be verified; restore a protected backup') from None
 
 def save(root,s):
+    neural.prune(s)
     p=path(root);raw=json.dumps(s,ensure_ascii=False,separators=(',',':')).encode();require(len(raw)<=MAX,'Memory storage limit reached')
     fd,tmp=tempfile.mkstemp(prefix='.twin-',dir=p.parent)
     try:
@@ -76,6 +78,7 @@ def answer_local(question,records,model):
     return res['response'].strip()[:2400]
 def action(root,d):
     require(isinstance(d,dict),'Invalid request');op=d.get('action')
+    if op in neural.OPS:return neural.action(root,d)
     if op in ('ask','search'):
         q=text(d.get('query'),500,1)
         with LOCK:rows=retrieve(load(root),q)
@@ -123,7 +126,7 @@ def configure(server):
             if not hmac.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.response(403,{'error':'Local token required'})
             try:
                 n=int(self.headers.get('Content-Length','0'));require(0<n<=16000 and self.headers.get_content_type()=='application/json','Invalid request size or type');d=json.loads(self.rfile.read(n))
-                if isinstance(d,dict) and d.get('action')=='ask':
+                if isinstance(d,dict) and d.get('action') in ({'ask'} | neural.NETWORK):
                     if not self.server.research_lock.acquire(blocking=False):return self.response(429,{'error':'Another local AI operation is running'})
                     try:return self.response(200,action(self.server.root,d))
                     finally:self.server.research_lock.release()
