@@ -1,0 +1,43 @@
+/* VR 6.1.6 private workspace. All resources local; existing CSP remains unchanged. */
+:root{--vr-font:-apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",system-ui,sans-serif;--vr-bg:#0e0e15;--vr-card:#1a1824;--vr-input:#12111b;--vr-text:#f5f2fc;--vr-muted:#b7b2c7;--vr-line:#383346;--vr-accent:#c9b7ff;--vr-glass:#15131ded;--vr-green:#a5e3c5;--vr-danger:#ffb0bd;--vr-shadow:0 14px 38px #0002;--bg:var(--vr-bg);--panel:var(--vr-card);--text:var(--vr-text);--ink:var(--vr-text);--muted:var(--vr-muted);--accent:var(--vr-accent);--blue:var(--vr-accent);--line:var(--vr-line);--green:var(--vr-green)}
+:root[data-vr-theme=light]{color-scheme:light;--vr-bg:#f3f3f8;--vr-card:#fff;--vr-input:#f5f4fa;--vr-text:#242031;--vr-muted:#5f596e;--vr-line:#d9d4e4;--vr-accent:#6541a8;--vr-glass:#f9f8fdee;--vr-green:#176746;--vr-danger:#a82343;--vr-shadow:0 12px 32px #3524560b}
+body{font-family:var(--vr-font);color:var(--vr-text);background:radial-gradient(ellipse at 85% 0,#a58bf61b,transparent 38rem),radial-gradient(ellipse at 0 50%,#8aa9ef10,transparent 40rem),var(--vr-bg)}
+header{background:var(--vr-glass);border-bottom:1px solid var(--vr-line);-webkit-backdrop-filter:blur(22px) saturate(135%);backdrop-filter:blur(22px) saturate(135%);z-index:20;gap:14px}
+header .brand{color:var(--vr-text);font-size:32px;letter-spacing:-.075em;white-space:nowrap}header .brand small{color:var(--vr-muted);font-size:11px;letter-spacing:0}.local,.private{color:var(--vr-green)}
+main h1{letter-spacing:-.055em;font-weight:690;line-height:1.05}main h2{letter-spacing:-.035em;font-weight:670}a{color:var(--vr-accent)}
+:is(.panel,.stats>div,.stats>article,.project,.item,.column,.vr-shortcuts a,.agent-card,.record-card,.metric-card,.conversation,.note,.result,.card){background:var(--vr-card);border:1px solid var(--vr-line);border-radius:20px;box-shadow:var(--vr-shadow);color:var(--vr-text)}
+.vr-shortcuts .featured{background:linear-gradient(145deg,#a58cf020,var(--vr-card));border-color:var(--vr-accent)}.vr-shortcuts a{padding:20px}.vr-shortcuts strong{color:var(--vr-text)}.vr-shortcuts span,.vr-shortcuts small{color:var(--vr-muted)}
+:is(.eyebrow,.quiet,.sub,.subtitle,.lead,.muted,label,small,footer,.pipeline,.score,.check,.choose,.agent-card ol,.column h3,.message summary span){color:var(--vr-muted)}
+:is(input:not([type=checkbox]):not([type=radio]),textarea,select,pre,.conversation textarea){background:var(--vr-input);border:1px solid var(--vr-line);border-radius:11px;color:var(--vr-text)}
+:is(input,textarea)::placeholder{color:var(--vr-muted)}
+button,.button{background:var(--vr-card);border:1px solid var(--vr-line);color:var(--vr-text);border-radius:12px;font-family:var(--vr-font);font-weight:600}
+button:hover:not(:disabled),.button:hover{color:var(--vr-accent);border-color:var(--vr-accent)}
+button.primary,.button.primary{background:var(--vr-accent);border-color:var(--vr-accent);color:var(--vr-bg)}
+button.primary:hover:not(:disabled){background:var(--vr-accent);color:var(--vr-bg);filter:brightness(.96)}
+:focus-visible{outline:2px solid var(--vr-accent);outline-offset:3px}
+#status{background:var(--vr-card);border:1px solid var(--vr-line);color:var(--vr-muted);border-radius:13px}
+:is(.shell,.layout)>aside{padding:24px 14px;gap:7px;border-color:var(--vr-line);background:transparent}
+:is(.shell,.layout)>aside a{display:block;color:var(--vr-muted);border-radius:10px;padding:8px 10px;line-height:1.4}
+:is(.shell,.layout)>aside a:hover{background:var(--vr-card);color:var(--vr-accent)}
+:is(.shell,.layout)>aside .eyebrow{padding:8px 10px 0;letter-spacing:.1em}
+:is(.shell,.layout)>aside hr{border-color:var(--vr-line)}
+.tabs button[aria-pressed=true],aside nav button.active,.vr-workspace-menu a[aria-current=page]{background:var(--vr-input);border-color:var(--vr-accent);color:var(--vr-accent)}
+.message summary[data-state]::after,.message .dot{color:var(--vr-accent)}.danger{color:var(--vr-danger)}
+:root[data-vr-theme=light] .rating-value{color:#8a580e}
+:root[data-vr-theme=light] .chart i{background:linear-gradient(#a38ad9,#7051ba)}
+.vr-workspace-menu{position:relative;flex:0 0 auto;font:13px/1.4 var(--vr-font)}
+.vr-workspace-menu summary{cursor:pointer;list-style:none;border:1px solid var(--vr-line);border-radius:12px;background:var(--vr-card);padding:9px 13px;color:var(--vr-text);font-weight:650;white-space:nowrap}
+.vr-workspace-menu summary::-webkit-details-marker{display:none}.vr-workspace-menu summary::after{content:' ▾';color:var(--vr-muted)}
+.vr-workspace-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(350px,calc(100vw - 36px));max-height:70vh;overflow:auto;padding:14px;background:var(--vr-card);border:1px solid var(--vr-line);border-radius:18px;box-shadow:0 16px 60px #0004;z-index:30}
+.vr-workspace-panel>p{font-size:11px;color:var(--vr-muted);letter-spacing:.09em;margin:4px 0 10px;text-transform:uppercase}
+.vr-workspace-panel nav{display:grid;gap:3px;margin-bottom:12px}
+.vr-workspace-panel nav a{display:block;border:1px solid transparent;border-radius:9px;padding:7px 9px;color:var(--vr-text);font-size:13px;text-decoration:none}
+.vr-workspace-panel nav a:hover{background:var(--vr-input);color:var(--vr-accent)}
+.vr-appearance{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--vr-line);font:12px/1.4 var(--vr-font);color:var(--vr-muted)}
+.vr-appearance-controls{display:flex;gap:3px;background:var(--vr-input);border:1px solid var(--vr-line);border-radius:12px;padding:3px}
+.vr-appearance-controls button{font:600 12px var(--vr-font);padding:7px 10px;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--vr-muted)}
+.vr-appearance-controls button[aria-pressed=true]{background:var(--vr-card);border-color:var(--vr-line);color:var(--vr-text)}
+@media(max-width:800px){header{flex-wrap:wrap;gap:8px}.vr-workspace-menu{margin-left:auto}.vr-workspace-panel{position:fixed;top:100%;right:12px;max-height:65vh}.vr-appearance-controls button,.vr-workspace-menu summary{min-height:40px}.vr-workspace-panel nav a{padding:10px}.shell>aside,.layout>aside{max-height:none;min-height:0}}
+@media(prefers-reduced-motion:reduce){.vr-workspace-menu *{transition:none}}
+:root:not([data-vr-theme=light]){color-scheme:dark}
+@media(prefers-reduced-motion:no-preference){.vr-workspace-menu[open] .vr-workspace-panel{animation:vr-menu-in .16s ease-out}@keyframes vr-menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}.vr-workspace-panel nav a,.vr-appearance-controls button,.vr-shortcuts a{transition:background-color .16s,border-color .16s,color .16s}}

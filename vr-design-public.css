@@ -1,0 +1,46 @@
+/* VR 6.1.6 — additive public design layer. Cinematic canvases keep their palette. */
+:root{--vr-font:-apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",system-ui,sans-serif;--vr-bg:#0d0d14;--vr-card:#181823;--vr-input:#11111c;--vr-text:#f2f0f8;--vr-muted:#b5b2c4;--vr-line:#373344;--vr-accent:#c6b6ff;--vr-glass:rgba(16,15,24,.85);--vr-shadow:0 16px 48px #0003}
+:root[data-vr-theme=light]{color-scheme:light;--vr-bg:#f4f4f9;--vr-card:#fff;--vr-input:#f5f4fa;--vr-text:#201e30;--vr-muted:#5e596c;--vr-line:#d8d4e4;--vr-accent:#6242a4;--vr-glass:rgba(249,248,253,.9);--vr-shadow:0 14px 42px #35245610}
+html[data-vr-theme] body:not(.vr-gift-page){font-family:var(--vr-font);background:radial-gradient(ellipse at 90% 5%,#a088df16,transparent 37rem),radial-gradient(ellipse at 0 30%,#7197e30e,transparent 36rem),var(--vr-bg);color:var(--vr-text);--bg:var(--vr-bg);--panel:var(--vr-card);--ink:var(--vr-text);--muted:var(--vr-muted);--line:var(--vr-line);--accent:var(--vr-accent)}
+html[data-vr-theme] body>header{background:var(--vr-glass);border-color:var(--vr-line);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+html[data-vr-theme] body>header nav,html[data-vr-theme] body>header .brand small{color:var(--vr-muted)}
+html[data-vr-theme] body>header nav a:hover{color:var(--vr-accent)}
+html[data-vr-theme] :is(.vr-discover-grid a,.skill,.repo,.research-card,.library-stat,.case-note,.stage-detail,.directory-card,.intel-stat,.intel-agent,.intel-brief,.intel-detail,.im-panel){background:var(--vr-card);border-color:var(--vr-line);border-radius:24px;box-shadow:var(--vr-shadow)}
+html[data-vr-theme] :is(.vr-discover-grid a,.research-card,.directory-card):hover{border-color:var(--vr-accent)}
+html[data-vr-theme] :is(.case-description,.case-intro h2,.case-large,.status-line,.back-link,.library-stat span,.library-stat p,.research-card p,.research-card-bottom,.article-section p,.article-aside,.intel-lead,.intel-footnote,.intel-stat span,.intel-agent small,.intel-brief small,.im-intro>p:not(.eyebrow),.im-note,.directory-copy p,.directory-status,.eyebrow){color:var(--vr-muted)}
+html[data-vr-theme] :is(.library-stat strong,.library-hero h1 span,.article-hero h1 span,.intel-main h1 span,.im-intro h1 span){color:var(--vr-accent)}
+html[data-vr-theme] :is(.case-toc,.article-aside){background:var(--vr-glass);border-color:var(--vr-line)}
+html[data-vr-theme] :is(.case-section,.case-toc,.article-section,.research-card-bottom,.case-footer){border-color:var(--vr-line)}
+html[data-vr-theme] :is(.vr-contact-page .vr-contact-panel){background:var(--vr-card);border-color:var(--vr-line);box-shadow:var(--vr-shadow)}
+html[data-vr-theme] .vr-contact-page{color-scheme:inherit;--premium-font:var(--vr-font)}
+html[data-vr-theme] .vr-contact-page :is(.brand small,.vr-contact-intro>p:not(.eyebrow),.vr-contact-intro .contact-note,.form-heading p:last-child,.vr-contact-panel label,.vr-contact-panel label .vr-label,.phone-field label,.feedback-heading small,.field-hint,.count,.vr-consent,.vr-privacy,.vr-privacy p,.feedback-section p,.security-check){color:var(--vr-muted)!important}
+html[data-vr-theme] .vr-contact-page :is(.vr-contact-panel input:not([type=checkbox]):not([type=radio]),.vr-contact-panel select,.vr-contact-panel textarea,.country-picker input,.country-button,.country-picker){background:var(--vr-input);border-color:var(--vr-line);color:var(--vr-text)}
+html[data-vr-theme] .vr-contact-page :is(.vr-contact-panel input,.vr-contact-panel textarea,.country-picker input)::placeholder{color:var(--vr-muted)}
+html[data-vr-theme] .vr-contact-page :is(.vr-contact-panel input,.vr-contact-panel textarea,.vr-contact-panel select):focus{border-color:var(--vr-accent);outline-color:var(--vr-accent);background:var(--vr-card)}
+html[data-vr-theme] .vr-contact-page :is(.vr-contact-intro h1 span,.vr-label b,.vr-consent a,.vr-privacy a,.text-button){color:var(--vr-accent)}
+html[data-vr-theme=light] .vr-contact-page :is(.field-error,#vrContactStatus[data-state=error]){color:#a82343!important}
+html[data-vr-theme=light] .vr-contact-page #vrContactStatus[data-state=success]{color:#176342}
+html[data-vr-theme=light] .vr-contact-page :is(.country-option,.country-head button){color:var(--vr-text);background:var(--vr-card)}
+html[data-vr-theme=light] .vr-contact-page .country-option:hover{background:#ece6fa}
+html[data-vr-theme=light] :is(.directory-controls input,.intel-heading input,.directory-controls select){background:var(--vr-input);color:var(--vr-text);border-color:var(--vr-line)}
+html[data-vr-theme=light] :is(.tag,.stage-button,.directory-arrow,.research-status,.record-meta,.library-disclaimer,.case-pagination a){color:var(--vr-accent);border-color:var(--vr-line)}
+html[data-vr-theme=light] :is(.pill:not(.primary),.settings-button,.mobile){color:var(--vr-text);border-color:var(--vr-line)}
+/* Explicit dark art surfaces: don't recolour scientific graphics or their overlays. */
+html[data-vr-theme=light] :is(.hero,.launch-art,.mind-stage,.universe-stage,.universe-shell,.case-art,.directory-art,.intel-graph,.im-stage,.project,.launch-card,.story-dialog,dialog:not(.country-picker)){color-scheme:dark;--ink:#f1f2f4;--muted:#adb6c7;--accent:#b9d6ff;--line:#343b4b;color:#f1f2f4}
+html[data-vr-theme=light] .hero{background:#08090b}
+html[data-vr-theme=light] :is(.hero,.project,.launch-card,.story-dialog,.im-stage,.universe-shell,dialog:not(.country-picker)) :is(.eyebrow,.muted,.lead,.pill:not(.primary)){color:#c1cbdf}
+html[data-vr-theme=light] :is(.hero,.launch-card,.project,.universe-shell) .pill:not(.primary){border-color:#59627a}
+html[data-vr-theme=light] .contact{background:radial-gradient(ellipse at bottom,#e1d9fa,transparent 70%)}
+html[data-vr-theme=light] :is(.universe-panel,.universe-index,.universe-controls,.sync-panel,.sync-repo,.sync-release,.voice-console){color-scheme:dark;--ink:#f1f2f4;--muted:#b8c4d8;--accent:#c9dbff;--line:#38465b;color:#f1f2f4}
+html[data-vr-theme=light] :is(.universe-panel,.universe-index,.universe-controls,.sync-panel,.voice-console) .eyebrow{color:#b8c4d8}
+.vr-appearance{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;font:12px/1.4 var(--vr-font);color:var(--vr-muted);letter-spacing:0;text-transform:none}
+.vr-appearance-controls{display:inline-flex;border:1px solid var(--vr-line);background:var(--vr-input);padding:3px;border-radius:12px;gap:2px;flex-wrap:wrap}
+.vr-appearance-controls button{font:600 12px/1.3 var(--vr-font);color:var(--vr-muted);border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;min-height:34px}
+.vr-appearance-controls button[aria-pressed=true]{background:var(--vr-card);border-color:var(--vr-line);color:var(--vr-text)}
+.vr-appearance-controls button:focus-visible{outline:2px solid var(--vr-accent);outline-offset:2px}
+body>footer,.case-footer{flex-wrap:wrap;align-items:center}
+@media(max-width:650px){.vr-appearance{justify-content:flex-start;width:100%}.vr-appearance-controls button{min-height:44px}.vr-contact-page .security-check{max-width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.vr-appearance-controls button{transition:none}}
+/* Subtle interface transitions only; leave existing cinematic timelines untouched. */
+@media(prefers-reduced-motion:no-preference){.vr-appearance-controls button,.vr-discover-grid a,.research-card,.directory-card{transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s}}
+html[data-vr-theme] .vr-contact-page .phone-field label small{color:var(--vr-muted)}
