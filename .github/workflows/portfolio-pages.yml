@@ -28,7 +28,8 @@ jobs:
       - name: Validate and prepare website
         run: |
           python3 tools/check_release.py
-
+          python3 tools/test_showcase.py
+          node --test tools/test_showcase.mjs
           python3 tools/test_intelligence.py
           python3 tools/build_pages.py
       - uses: actions/upload-pages-artifact@v4
