@@ -17,6 +17,7 @@ from visitor_dashboard import action as visitor_dashboard_action
 import vr_security
 import vr_devices
 ASSETS=Path(__file__).parent/'admin'
+import vr_twin
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')
     def send(self,status,data,mime='application/json; charset=utf-8'):
@@ -146,7 +147,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8035);p.add_argument('--enable-workflows',action='store_true',help='Run approved local workflows and recurring schedules');a=p.parse_args()
     with studio_lock(ROOT):
         owner=vr_security.startup(ROOT)
-        server=make_server(a.port);vr_security.configure(server,Handler,owner);vr_devices.configure(server);scheduler=Scheduler(server) if a.enable_workflows else None;server.workflow_scheduler=scheduler
+        server=make_server(a.port);vr_security.configure(server,Handler,owner);vr_devices.configure(server);vr_twin.configure(server);scheduler=Scheduler(server) if a.enable_workflows else None;server.workflow_scheduler=scheduler
         try:
             if scheduler:scheduler.start()
             print(f'Private portfolio studio: http://127.0.0.1:{server.server_port}/ · Workflow scheduler {"enabled" if scheduler else "disabled"}',flush=True)
