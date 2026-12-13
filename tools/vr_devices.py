@@ -97,11 +97,17 @@ def view(s):
 
 def action(root,d):
     require(isinstance(d,dict),'Invalid request');op=d.get('action')
+    if op=='work_run':
+        import vr_workloads
+        return vr_workloads.run(root,d)
     with LOCK:
         s=load(root)
         # First read persists stable local identity; no external request.
         if not path(root).exists():save(root,s)
         if op=='snapshot':return view(s)
+        if op=='work_create':
+            import vr_workloads
+            return vr_workloads.create(root,s,d)
         if op in ('auto_enable','auto_pause','rotate_key','accept_rotation','revoke_peer'):
             import vr_sync
             return vr_sync.control(root,s,op,d)
@@ -160,7 +166,12 @@ def configure(server):
             if not self.server.owner.valid(self.token()):return self.response(401,{'error':'Owner session expired'})
             if not hmac.compare_digest(self.headers.get('X-Admin-Token',''),self.server.token):return self.response(403,{'error':'Local token required'})
             try:
-                n=int(self.headers.get('Content-Length','0'));require(0<n<=MAX+4096 and self.headers.get_content_type()=='application/json','Invalid request size or type');d=json.loads(self.rfile.read(n));return self.response(200,action(self.server.root,d))
+                n=int(self.headers.get('Content-Length','0'));require(0<n<=MAX+4096 and self.headers.get_content_type()=='application/json','Invalid request size or type');d=json.loads(self.rfile.read(n))
+                if isinstance(d,dict) and d.get('action')=='work_run':
+                    if not self.server.research_lock.acquire(blocking=False):return self.response(429,{'error':'Another local AI or workflow operation is running'})
+                    try:return self.response(200,action(self.server.root,d))
+                    finally:self.server.research_lock.release()
+                return self.response(200,action(self.server.root,d))
             except (ValueError,TypeError,KeyError,AttributeError):return self.response(400,{'error':'Device request rejected. Check pairing, revision history, fields or workspace limits.'})
             except (OSError,InvalidToken):return self.response(503,{'error':'Private device storage unavailable'})
     server.RequestHandlerClass=DeviceHandler
