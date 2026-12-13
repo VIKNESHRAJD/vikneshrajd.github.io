@@ -1,0 +1,39 @@
+/* VR Cosmic Studio — permanent material and motion. */
+
+.vr-studio-art,.vr-studio-index{display:none}
+body.vr-studio .vr-discover{padding-block:clamp(70px,9vw,132px)}
+body.vr-studio .vr-discover h2{font-size:clamp(35px,5.7vw,84px);line-height:1.03;letter-spacing:-.065em;max-width:15ch;margin-bottom:16px}
+body.vr-studio .vr-discover>p.muted{max-width:58ch;line-height:1.7;margin-bottom:35px}
+body.vr-studio .vr-discover-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+body.vr-studio .vr-discover-grid>a{--glow:155,125,239;--tint:#b8a0fa;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:270px;padding:clamp(22px,3vw,38px);border-radius:12px;border:1px solid rgba(var(--glow),.32);background:radial-gradient(ellipse at 91% 5%,rgba(var(--glow),.15),transparent 70%),linear-gradient(150deg,#12131fef,#080b14f5);box-shadow:inset 0 1px 0 #ffffff0a;grid-column:span 7;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;text-decoration:none}
+body.vr-studio .vr-discover-grid>a:nth-child(2){--glow:90,169,237;--tint:#9bd3ff;grid-column:span 5}
+body.vr-studio .vr-discover-grid>a:nth-child(3){--glow:98,193,180;--tint:#9ee7d7;grid-column:span 5}
+body.vr-studio .vr-discover-grid>a:nth-child(4){--glow:185,130,225;--tint:#e1b9fa;grid-column:span 7}
+body.vr-studio .vr-discover-grid>a::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--px,85%) var(--py,20%),rgba(var(--glow),.20),transparent 50%);opacity:.35;transition:opacity .4s;pointer-events:none}
+body.vr-studio .vr-discover-grid>a::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080a13ed 0%,#080a13b0 36%,transparent 75%);pointer-events:none}
+body.vr-studio .vr-discover-grid>a:hover,body.vr-studio .vr-discover-grid>a:focus-visible{border-color:var(--tint);box-shadow:0 0 32px rgba(var(--glow),.15),inset 0 1px 0 rgba(var(--glow),.25)}
+body.vr-studio .vr-discover-grid>a:hover::before{opacity:1}
+body.vr-studio .vr-discover-grid>a>strong{position:relative;z-index:1;color:#f5f2ff;font-size:clamp(24px,3vw,38px);line-height:1.08;letter-spacing:-.055em;max-width:75%}
+body.vr-studio .vr-discover-grid>a>span:not(.vr-studio-index):not(.vr-link){position:relative;z-index:1;color:#c4c6da;font-size:14px;max-width:28ch;line-height:1.55}
+body.vr-studio .vr-discover-grid>a>.vr-link{position:relative;z-index:1;color:var(--tint);font-size:13px;font-weight:600;letter-spacing:.02em;margin-top:12px;padding-top:0;width:fit-content;border-bottom:1px solid transparent;transition:border-color .25s}
+body.vr-studio .vr-discover-grid>a:hover>.vr-link{border-color:var(--tint)}
+body.vr-studio .vr-studio-index{display:block;position:absolute;top:20px;left:clamp(22px,3vw,38px);font:500 11px/1.2 ui-monospace,monospace;letter-spacing:.15em;color:var(--tint);z-index:1}
+body.vr-studio .vr-studio-art{display:block;position:absolute;z-index:-1;right:-4%;top:-10%;height:116%;width:66%;color:var(--tint);opacity:.78;pointer-events:none;transform:translate3d(0,0,0) scale(1);transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .45s;filter:drop-shadow(0 0 12px rgba(var(--glow),.45))}
+body.vr-studio .vr-discover-grid>a:hover .vr-studio-art{transform:scale(1.07) rotate(-3deg);opacity:1}
+/* Extend the material, not the layout, to existing content cards. */
+body.vr-studio :is(.launch-card,.static-project,.project,.directory-card,.universe-shell,article.card){border-radius:12px;border-color:#8f79c33d;background-image:linear-gradient(140deg,#1c18304a,#070b1455);box-shadow:inset 0 1px 0 #ffffff08}
+body.vr-studio :is(.launch-card,.static-project,.project,.directory-card,article.card):hover{border-color:#ad96e5a0;box-shadow:0 0 24px #9670e014}
+body.vr-studio :is(.section-head,.launch-head) h2{letter-spacing:-.055em}
+body.vr-studio .vr-studio-enter{animation:vr-studio-enter .85s cubic-bezier(.19,1,.22,1) both;animation-delay:var(--vr-delay,0ms)}
+@keyframes vr-studio-enter{from{transform:translateY(24px);opacity:.5}to{transform:translateY(0);opacity:1}}
+body.vr-studio .vr-studio-enter:focus-within{animation:none!important;opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){body.vr-studio .vr-discover-grid>a:hover{transform:translateY(-4px)}}
+@media(max-width:850px){body.vr-studio .vr-discover-grid>a{grid-column:span 6!important;min-height:235px}body.vr-studio .vr-studio-art{opacity:.65;width:75%}}
+@media(max-width:560px){body.vr-studio .vr-discover-grid{grid-template-columns:1fr;gap:12px}body.vr-studio .vr-discover-grid>a{grid-column:1!important;min-height:218px;padding:23px}body.vr-studio .vr-discover-grid>a>strong{font-size:27px;max-width:86%}body.vr-studio .vr-studio-art{right:-7%;width:70%}body.vr-studio .vr-discover{padding-block:52px}}
+@media(prefers-reduced-motion:reduce){body.vr-studio *,body.vr-studio *::before,body.vr-studio *::after{scroll-behavior:auto}body.vr-studio .vr-studio-enter{animation:none!important;opacity:1;transform:none}body.vr-studio .vr-discover-grid>a,body.vr-studio .vr-studio-art,body.vr-studio .vr-discover-grid>a::before{transition:none!important;transform:none!important}}
+@media print{.vr-studio-art,.vr-studio-index{display:none!important}body.vr-studio .vr-studio-enter{animation:none!important;opacity:1;transform:none}}
+/* Progressive enhancement: artwork moves gently through the viewport with native scroll. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion:no-preference) {
+ body.vr-studio .vr-discover-grid>a .vr-studio-art{animation:vr-orbit-scroll linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes vr-orbit-scroll{from{translate:0 13px}to{translate:0 -13px}}
+}}

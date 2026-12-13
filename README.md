@@ -1,3 +1,27 @@
+<!-- VR-SINGLE-HOME -->
+# Single-home portfolio
+
+The standalone showcase, career résumé downloads and its separate interactive demos are retired. The original cinematic homepage, Neural Universe, project and research pages, immersive lab, original AI assistant, contact system and private VR OS remain. Earlier release notes below are historical. Rebuild with `python3 tools/check_release.py && python3 tools/build_pages.py`. If present, `visual.css` is retained for its existing homepage styling.
+
+---
+
+<!-- VR-RESEARCH-ONLY -->
+# Research-only portfolio update
+
+The public résumé, résumé downloads and separate career evidence assistant have been retired at the owner’s request. Previous release notes below are historical, not current instructions. Research evidence, interactive demonstrations, the original cinematic AI assistant and private VR OS remain. Run `python3 tools/test_showcase.py`, `node --test tools/test_showcase.mjs` and, if installed, the visual tests before rebuilding Pages.
+
+---
+
+<!-- VR-VISUAL-650 -->
+# V6.5.0 — Cinematic Visual Experience
+
+Original procedural mathematical art, a natural-scroll research journey, sticky visual chapters on desktop, progress indication, larger typography, dark purple surfaces, and an independent motion pause. No remote graphics library, tracking, or private data access. The original cinematic experience remains on `index.html`; the richer new design is on `showcase.html`. Existing public résumé and demos are preserved. Reference principles: Apple product storytelling, Linear information hierarchy, Lusion interactive visual storytelling, and Chrome's motion/accessibility guidance. No third-party artwork or site code is copied.
+
+Requires V6.4.1. Run `python3 /path/to/install_visual.py .` from the Git-connected portfolio directory. Run `python3 tools/test_visual.py`, `node --test tools/test_visual.mjs`, and previous release validations. Verify keyboard navigation, reduced motion, print, and mobile Safari before publishing. The new animation is mathematical art, not live research predictions. Pause controls affect the new showcase motion only; existing cinematic controls remain separate.
+
+
+---
+
 <!-- VR-CAREER-641 -->
 # V6.4.1 — Professional Résumé & Career Intelligence
 
