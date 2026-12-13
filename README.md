@@ -1,3 +1,13 @@
+<!-- VR-CAREER-641 -->
+# V6.4.1 — Professional Résumé & Career Intelligence
+
+The public showcase now includes an expanded résumé profile, one-page downloadable PDF, editable text, career focus guides, and local evidence search for education, internship, skills, courses, conferences and projects. The original résumé supplied by the owner is the basis for qualifications; MBA specialization is corrected to Systems. Degree dates, GPA and conference records are retained as supplied, not independently verified. New project entries use the existing portfolio's stated research/development statuses. No unverified numerical model results or publication DOI are claimed. The public résumé omits the personal phone number. Keep the separate application résumé outside the repository. Existing public and private features are unchanged by this release.
+
+Visit `/showcase.html#resume` for the career profile and `/showcase.html#assistant` for the evidence search. Run `python3 tools/test_career.py`, the existing showcase tests, release validation and public build before deployment.
+
+
+---
+
 <!-- VR-SHOWCASE-640 -->
 # Beyond the Known · V6.4.0
 
