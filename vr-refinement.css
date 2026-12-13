@@ -1,0 +1,40 @@
+/* Visual trial: scoped to homepage Explore and Toolkit. */
+html.vr-star-root {background:#090a12!important}
+html.vr-star-root body.vr-refinement-stars {isolation:isolate;background:transparent!important}
+body.vr-refinement-stars #vr-stars {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block;background:radial-gradient(ellipse at 74% 36%,#1c1632 0%,transparent 60%),radial-gradient(ellipse at 15% 75%,#101d30 0%,transparent 60%),#090a12}
+html[data-vr-theme] body.vr-refinement-stars main,html[data-vr-theme] body.vr-refinement-stars main>.section,body.vr-refinement-stars main,body.vr-refinement-stars main>.section{background-color:transparent!important}
+body.vr-refinement .vr-discover,body.vr-refinement #skills{padding-block:clamp(55px,7vw,110px)}
+body.vr-refinement .vr-discover h2,body.vr-refinement #skills h2{font-size:clamp(34px,5.8vw,80px);letter-spacing:-.055em;line-height:1.06;margin:0 0 18px;max-width:none}
+body.vr-refinement .vr-discover>p.muted{margin-bottom:30px;max-width:66ch;line-height:1.65}
+body.vr-refinement .vr-discover-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+html[data-vr-theme] body.vr-refinement .vr-discover-grid>a,body.vr-refinement .vr-discover-grid>a,html[data-vr-theme] body.vr-refinement #skillsGrid>.skill,body.vr-refinement #skillsGrid>.skill{--tint:#c1a5ff;--glow:161,124,242;position:relative;isolation:isolate;overflow:hidden;min-width:0;border-radius:18px;border:1px solid rgba(var(--glow),.38);background:radial-gradient(ellipse at 92% 8%,rgba(var(--glow),.16),transparent 62%),linear-gradient(145deg,#191827ed,#0a0c16f7);box-shadow:inset 0 1px 0 #ffffff0d,0 8px 24px #05050a40;transition:border-color .3s,box-shadow .3s;}
+body.vr-refinement .vr-discover-grid>a{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;grid-column:span 7;min-height:260px;padding:clamp(24px,3vw,36px);text-decoration:none}
+html[data-vr-theme] body.vr-refinement .vr-discover-grid>a:nth-child(2),body.vr-refinement .vr-discover-grid>a:nth-child(2){--tint:#98caff;--glow:100,166,242;grid-column:span 5}
+html[data-vr-theme] body.vr-refinement .vr-discover-grid>a:nth-child(3),body.vr-refinement .vr-discover-grid>a:nth-child(3){--tint:#9fdfd5;--glow:100,189,181;grid-column:span 5}
+html[data-vr-theme] body.vr-refinement .vr-discover-grid>a:nth-child(4),body.vr-refinement .vr-discover-grid>a:nth-child(4){--tint:#e4bbff;--glow:184,128,230;grid-column:span 7}
+body.vr-refinement .vr-discover-grid>a::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--px,85%) var(--py,20%),rgba(var(--glow),.21),transparent 48%);opacity:.28;transition:opacity .35s;pointer-events:none}
+body.vr-refinement .vr-discover-grid>a::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0c16f0 0%,#0a0c16c9 31%,transparent 83%);pointer-events:none}
+html[data-vr-theme] body.vr-refinement .vr-discover-grid>a:is(:hover,:focus-visible),body.vr-refinement .vr-discover-grid>a:is(:hover,:focus-visible),html[data-vr-theme] body.vr-refinement #skillsGrid>.skill:hover,body.vr-refinement #skillsGrid>.skill:hover{border-color:var(--tint);box-shadow:0 0 30px rgba(var(--glow),.14),inset 0 1px 0 rgba(var(--glow),.24)}
+body.vr-refinement .vr-discover-grid>a:hover::before{opacity:1}
+body.vr-refinement .vr-discover-grid>a>strong{position:relative;z-index:1;color:#f5f2ff;font-size:clamp(24px,3vw,36px);line-height:1.12;letter-spacing:-.035em;max-width:80%}
+body.vr-refinement .vr-discover-grid>a>span:not(.vr-refine-index):not(.vr-link){position:relative;z-index:1;color:#c8c7d9;font-size:15px;max-width:30ch;line-height:1.5}
+body.vr-refinement .vr-discover-grid>a>.vr-link{position:relative;z-index:1;color:var(--tint);font-size:14px;font-weight:600;margin-top:10px;padding:0;width:fit-content}
+body.vr-refinement .vr-refine-index{position:absolute;display:block;top:22px;left:clamp(24px,3vw,36px);font:500 11px/1.3 ui-monospace,monospace;letter-spacing:.14em;color:var(--tint);z-index:1}
+body.vr-refinement .vr-refine-art{display:block;position:absolute;z-index:-1;right:-3%;top:-6%;height:112%;width:62%;color:var(--tint);opacity:1;pointer-events:none;filter:drop-shadow(0 0 8px rgba(var(--glow),.32))}
+body.vr-refinement #skillsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+html[data-vr-theme] body.vr-refinement #skillsGrid>.skill,body.vr-refinement #skillsGrid>.skill{min-height:230px;padding:64px 24px 26px;}
+html[data-vr-theme] body.vr-refinement #skillsGrid>.skill:nth-child(2),html[data-vr-theme] body.vr-refinement #skillsGrid>.skill:nth-child(6),body.vr-refinement #skillsGrid>.skill:nth-child(2),body.vr-refinement #skillsGrid>.skill:nth-child(6){--tint:#9ecbff;--glow:102,165,232}
+html[data-vr-theme] body.vr-refinement #skillsGrid>.skill:nth-child(3),html[data-vr-theme] body.vr-refinement #skillsGrid>.skill:nth-child(4),body.vr-refinement #skillsGrid>.skill:nth-child(3),body.vr-refinement #skillsGrid>.skill:nth-child(4){--tint:#a5e0ce;--glow:103,183,165}
+body.vr-refinement #skillsGrid>.skill .vr-refine-index{left:24px;top:23px}
+body.vr-refinement #skillsGrid>.skill .vr-refine-art{width:124px;height:106px;top:-8px;right:6px;opacity:.5}
+body.vr-refinement #skillsGrid>.skill h3{position:relative;font-size:clamp(17px,1.9vw,23px);font-weight:650;line-height:1.25;letter-spacing:-.025em;color:#f4efff;margin:0 0 20px}
+body.vr-refinement #skillsGrid>.skill .tags{position:relative;display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
+body.vr-refinement #skillsGrid>.skill .tags>*{border:1px solid rgba(var(--glow),.25);background:#101321df;color:#e0deec;border-radius:7px;font-size:12px;padding:6px 9px;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+/* Only artwork animates on entry; existing page-level reveal remains untouched. */
+@media (max-width:920px){body.vr-refinement .vr-discover-grid>a{grid-column:span 6!important;min-height:235px}body.vr-refinement #skillsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:590px){body.vr-refinement .vr-discover-grid,body.vr-refinement #skillsGrid{grid-template-columns:1fr;gap:12px}body.vr-refinement .vr-discover-grid>a{grid-column:1!important;min-height:226px;padding:24px}body.vr-refinement .vr-refine-art{width:68%;right:-7%}body.vr-refinement #skillsGrid>.skill{min-height:190px;padding:60px 22px 24px}}
+@media(prefers-reduced-motion:reduce){body.vr-refinement .vr-discover-grid>a,body.vr-refinement #skillsGrid>.skill,body.vr-refinement .vr-discover-grid>a::before{transition:none!important}}
+html.reduce-motion body.vr-refinement .vr-discover-grid>a,html.reduce-motion body.vr-refinement #skillsGrid>.skill{transition:none!important}
+@media print{#vr-stars,.vr-refine-art,.vr-refine-index{display:none!important}}
+
+@media(max-width:590px){body.vr-refinement .vr-discover-grid>a .vr-refine-art{opacity:.65}body.vr-refinement .vr-discover-grid>a::after{background:linear-gradient(90deg,#0a0c16ed 0%,#0a0c16cc 45%,transparent 100%)}}
