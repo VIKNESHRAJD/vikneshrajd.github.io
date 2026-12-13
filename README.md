@@ -1,3 +1,33 @@
+<!-- VR-SHOWCASE-640 -->
+# Beyond the Known · V6.4.0
+
+**Vikneshraj Durairaj — AI, data science, research and intelligent systems.**
+
+- [Professional showcase](https://vikneshrajd.github.io/showcase.html): fast evidence-first profile, research cards, browser-based educational experiments, engineering journal, résumé and collaboration links.
+- [Cinematic portfolio](https://vikneshrajd.github.io/): original interactive neural universe, cinematic narration and portfolio assistant.
+- [Projects](https://vikneshrajd.github.io/projects/) and [research](https://vikneshrajd.github.io/research/): full existing archives.
+
+## Public evidence and privacy
+
+The showcase distinguishes proposed research, source availability and portfolio-listed conference records from independently validated numerical results. Its interactive experiments are synthetic/reference calculations, not trained research models. The public career assistant is deterministic evidence lookup. The original public AI assistant is separate. The owner-only VR workspace remains localhost-only, with its existing authentication, encryption, synchronization and approvals. No private records or keys belong in Git or the published site.
+
+## Local validation
+
+```bash
+python3 tools/check_release.py
+python3 tools/test_showcase.py
+node --test tools/test_showcase.mjs
+python3 tools/build_pages.py
+python3 -m http.server 8043 --bind 127.0.0.1 --directory _site
+```
+
+Open `/showcase.html` for the lightweight experience and `/` for the original cinematic experience. Use the existing owner Studio instructions below for private workspaces. The résumé is a one-page downloadable PDF, editable text and a résumé-only print view. The existing contact form is unchanged.
+
+**Research evidence:** CERT is synthetic ([CMU SEI](https://www.sei.cmu.edu/library/insider-threat-test-dataset/)); the other project and conference statements follow existing portfolio records. The VR engineering modules are documented in the repository. Do not add scores or acceptance claims without evidence. Review unpublished research content with collaborators before deployment.
+
+
+---
+
 # Beyond the Known — V3.5.0 | Multilingual Assistant
 
 Extract into the existing Git-connected portfolio after backing up edits. Existing generated audio is not included or overwritten. The full archive contains the original V3.4 content; custom edits to overwritten source files must be merged or restored from Git.

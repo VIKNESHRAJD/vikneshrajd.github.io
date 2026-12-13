@@ -1,0 +1,29 @@
+VIKNESHRAJ DURAIRAJ
+AI & Data Science | Research | Intelligent Systems
+
+EDUCATION
+M.Sc. Data Science — SASTRA University (pursuing)
+MBA Systems (pursuing)
+B.Sc. Artificial Intelligence
+
+TECHNICAL AREAS
+Python, machine learning, deep learning, probabilistic state models, data science, RAG, Ollama, Git, intelligent automation.
+
+SELECTED WORK
+VR Personal AI OS — local-first intelligent workspace, encrypted exchange and owner-controlled memory.
+SSL-Mamba-LNN — proposed insider threat forecasting research.
+AQUATIC AI — CNN-GRU and Wav2Vec 2.0 bioacoustics research.
+DNA Variant HMM — ongoing probabilistic and neural sequence research.
+DataPilot AI — agent-assisted research workflows in development.
+
+CONFERENCE RECORDS (as listed in portfolio)
+ICRTEM 2025 — aquatic mammal classification.
+NCRACE 2024 — IoT wearable safety.
+
+LINKS
+https://vikneshrajd.github.io/showcase.html
+https://github.com/VIKNESHRAJD
+https://www.linkedin.com/in/vikneshraj-durairaj-80143a2b4/
+Email: vikneshrajd@proton.me
+
+Public professional summary; no unverified scores, employment or publication claims.
