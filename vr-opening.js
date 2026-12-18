@@ -26,10 +26,11 @@
   window.addEventListener('scroll',()=>{pointer=null;near(null)},{passive:true});
   window.addEventListener('blur',()=>{pointer=null;near(null)});
   if(!document.getElementById('heroCanvas')||reduce()||(location.hash&&location.hash!=='#home'))return;
+  try { if (sessionStorage.getItem('vr.opened')) return; } catch {}
   // A short first-entry animation, independent of the existing Three.js hero.
   // Dialog is removed even if graphics are unavailable; no input is blocked indefinitely.
   const d=document.createElement('dialog');d.id='vrOpening';d.setAttribute('aria-label','Welcome to Vikneshraj Durairaj’s portfolio');
-  d.innerHTML='<canvas aria-hidden="true"></canvas><div class="vr-opening-brand"><b>VR</b><span>VIKNESHRAJ DURAIRAJ</span></div><button type="button" class="vr-opening-skip">Skip intro ↗</button><div class="vr-opening-info"><p>FROM CURIOSITY TO CREATION</p><h2>Beyond the known.</h2></div><div class="vr-opening-meter" aria-hidden="true"><output>000</output><span class="vr-opening-track"><i></i></span></div>';
+  d.innerHTML='<canvas aria-hidden="true"></canvas><div class="vr-opening-brand"><b>VR</b><span>VIKNESHRAJ DURAIRAJ</span></div><button type="button" class="vr-opening-skip">Skip intro</button><div class="vr-opening-info"><p>FROM CURIOSITY TO CREATION</p><h2>Beyond the known.</h2></div><div class="vr-opening-meter" aria-hidden="true"><output>000</output><span class="vr-opening-track"><i></i></span></div>';
   if(typeof d.showModal!=='function')return;
   const canvas=d.querySelector('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;
   document.body.append(d);
@@ -102,7 +103,7 @@
     'P(y|x)','Q(s,a)','∇θ J(θ)','∫ f(x)dx','π · σ · λ · ∇','p(x) ∼ N(μ,σ²)'
   ];
   const field=Array.from({length:66},(_,i)=>({p:rnd()*6.283,phase:rnd()*2500,scale:range(.83,1.25),x:range(-.05,.05),y:range(-.18,.18),alpha:range(.075,.17),id:i}));
-  const start=performance.now(),duration=5300;
+  const start=performance.now(),duration=2350;
   const font=size=>`italic ${size}px Georgia, 'Times New Roman', serif`;
   function mathText(str,x,y,size,alpha,max){ctx.save();ctx.font=font(size);const w=ctx.measureText(str).width;if(w>max)ctx.font=font(size*max/w);ctx.globalAlpha=alpha;ctx.fillStyle='#9dc4da';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(str,x,y);ctx.restore();}
   function backgroundMath(t){const mobile=W<650,cols=mobile?3:6,rows=mobile?10:9,cellW=W/cols,cellH=H/rows;
@@ -118,7 +119,7 @@
       if(blend>0)mathText(formulas[next],x,y,size,alpha*smooth(blend*2-1),cellW*.86);
     }
   }
-  function draw(now){if(ended)return;const t=Math.max(0,now-start),p=clamp(t/duration),mix=smooth((t-300)/2000),rot=Math.sin(t*.00032)*.10;
+  function draw(now){if(ended)return;const t=Math.max(0,now-start),p=clamp(t/duration),mix=smooth((t-120)/1140),rot=Math.sin(t*.00032)*.10;
     const floor=H*(W<650?.60:.74),cx=W*.5,scale=Math.min(H*.59/maxY,W*.43/maxX),cs=Math.cos(rot),sn=Math.sin(rot);
     const project=(xx,yy,zz)=>{const px=xx*cs-zz*sn,pz=xx*sn+zz*cs,d=3.5/(3.5-pz);return [cx+px*scale*d,floor-yy*scale*d,d]};
     ctx.fillStyle='#02060e';ctx.fillRect(0,0,W,H);
@@ -143,5 +144,5 @@
     d.querySelector('output').textContent=String(Math.floor(p*100)).padStart(3,'0');d.querySelector('.vr-opening-track i').style.transform=`scaleX(${p})`;
     if(p>=1){finish();return;}raf=requestAnimationFrame(draw);
   }
-  try{d.showModal();document.documentElement.style.overflow='hidden';resize();window.addEventListener('resize',resize,{passive:true});motion.addEventListener?.('change',motionChange);timer=setTimeout(()=>finish(true),7200);raf=requestAnimationFrame(draw);}catch{finish(true)}
+  try{d.showModal();try{sessionStorage.setItem('vr.opened','1')}catch{}document.documentElement.style.overflow='hidden';resize();window.addEventListener('resize',resize,{passive:true});motion.addEventListener?.('change',motionChange);timer=setTimeout(()=>finish(true),7200);raf=requestAnimationFrame(draw);}catch{finish(true)}
 })();

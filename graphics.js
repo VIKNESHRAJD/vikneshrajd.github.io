@@ -50,7 +50,7 @@ function nativeBackend(canvas){
 // Load the library asynchronously without blocking the offline WebGL experience.
 let T=null;const params=new URLSearchParams(location.search);const nativeOnly=params.get('renderer')==='native';const canvasOnly=params.get('renderer')==='canvas';
 const active=new Set();let libraryStatus='pending';
-if(!nativeOnly&&!canvasOnly){(async()=>{try{T=await import(params.get('three')==='local'?'./vendor/three.module.js':'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js')}catch{libraryStatus='unavailable';return}libraryStatus='ready';for(const g of active)g.upgrade()})()}else libraryStatus='disabled';
+if(!nativeOnly&&!canvasOnly){(async()=>{try{T=await import('./vendor/three.module.js')}catch{libraryStatus='unavailable';return}libraryStatus='ready';for(const g of active)g.upgrade()})()}else libraryStatus='disabled';
 function newCanvas(old){const c=old.cloneNode(false);old.replaceWith(c);return c}
 export function makeGPU(canvas){if(canvasOnly)return null;let backend;
  try{backend=T?threeBackend(T,canvas):nativeBackend(canvas)}catch(e){console.warn('Graphics fallback:',e.message);return {failed:true,canvas:newCanvas(canvas)}}

@@ -1,7 +1,7 @@
 import {initGitHub} from './github-sync.js?v=3.3.0';
 import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=3.1.1';
 import {initAssistant} from './assistant.js?v=4.3.0';
-import {makeGPU,getLibraryStatus} from './graphics.js?v=3.1.1';
+import {makeGPU,getLibraryStatus} from './graphics.js?v=7.0.0';
 import {portraitPoints} from './portrait.js?v=3.1.1';
 import {createUniverse} from './universe.js?v=3.1.1';
 'use strict';
@@ -213,20 +213,29 @@ function shape(name,n){if(name==='portrait')return portraitPoints(n);if(['brain'
  out.push([x,y,z,.35+rand()*.65,1])}return out}
 function setup(canvas){const ctx=canvas.getContext('2d');let w=0,h=0,d=1;return {ctx,resize(){const nw=canvas.clientWidth,nh=canvas.clientHeight,nd=Math.min(devicePixelRatio||1,2);if(nw!==w||nh!==h||nd!==d){w=nw;h=nh;d=nd;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}return [w,h]}}}
 function project(v,ang,tilt,scale,cx,cy){const co=Math.cos(ang),si=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt),x=v[0]*co-v[2]*si,z=v[0]*si+v[2]*co,y=v[1]*ct-z*st,zz=v[1]*st+z*ct;const perspective=3.5/(3.5-zz);return [cx+x*scale*perspective,cy+y*scale*perspective,zz,perspective]}
-function drawCloud(engine,points,angle,tilt=.12,offset=.5,zoom=1,portrait=false,tint=null){const [w,h]=engine.resize();if(!w||!h)return;const c=engine.ctx,scale=Math.min(w*.35,h*.41)*zoom;c.clearRect(0,0,w,h);const cx=w*.53,cy=h*offset,front=tint?tint.map(v=>Math.round(255*(v*.45+.55))).join(','):'210,228,255',back=tint?tint.map(v=>Math.round(255*(v*.78+.22))).join(','):'111,156,228';for(const v of points){const [x,y,z,p]=project(v,angle,tilt,scale,cx,cy);const alpha=portrait?Math.min(1,(v[4]??1)*(.85+v[3]*.25)):Math.max(.09,Math.min(.95,(z+1.35)/2.5*v[3]*(tint?1.65:1)))*(v[4]??1);const rgb=z>0?front:back;c.fillStyle=`rgba(${portrait?'215,233,255':rgb},${alpha})`;const s=(portrait?(1.25+v[3]*.95):(.65+v[3]*.9))*p;c.fillRect(x,y,s,s)}}
+function drawCloud(engine,points,angle,tilt=.12,offset=.5,zoom=1,portrait=false,tint=null){const [w,h]=engine.resize();if(!w||!h)return;const c=engine.ctx,scale=Math.min(w*.35,h*.41)*zoom;c.clearRect(0,0,w,h);const cx=w*.53,cy=h*offset,front=tint?tint.map(v=>Math.round(255*(v*.45+.55))).join(','):'210,228,255',back=tint?tint.map(v=>Math.round(255*(v*.78+.22))).join(','):'111,156,228';let lastRgb;for(const v of points){const [x,y,z,p]=project(v,angle,tilt,scale,cx,cy);const alpha=portrait?Math.min(1,(v[4]??1)*(.85+v[3]*.25)):Math.max(.09,Math.min(.95,(z+1.35)/2.5*v[3]*(tint?1.65:1)))*(v[4]??1);const rgb=z>0?front:back;const colour=portrait?'174,208,255':rgb;if(colour!==lastRgb){c.fillStyle='rgb('+colour+')';lastRgb=colour}c.globalAlpha=alpha;const s=(portrait?(1.25+v[3]*.95):(.65+v[3]*.9))*p;c.fillRect(x,y,s,s)}c.globalAlpha=1}
 function engine(id){const gpu=makeGPU($(id));return gpu&&!gpu.failed?{gpu}:setup($(id))}
-const heroEngine=engine('heroCanvas'),heroShapes=['portrait','brain','dna','mac','galaxy','mainframe'],heroLabels=['IDENTITY','INTELLIGENCE','GENOMICS','SYSTEMS','DISCOVERY'],count=prefs.quality==='eco'?5000:prefs.quality==='high'?24000:innerWidth<600?9000:24000;
+const heroEngine=engine('heroCanvas'),heroShapes=['portrait','brain','dna','mac','galaxy','mainframe'],heroLabels=['IDENTITY','INTELLIGENCE','GENOMICS','SYSTEMS','DISCOVERY'],count=prefs.quality==='eco'?5000:prefs.quality==='high'?24000:innerWidth<600?10500:24000;
 const clouds=heroShapes.map(s=>shape(s,count)),heroTints=sceneTints;
 let heroPoints=clouds[0].map(v=>v.slice()),lastShape=0,selectedShape=null,paused=reduced,px=0,py=0,sx=0,sy=0,clock=0,heroClock=0,autoStart=0,autoOrigin=0,rebuildUntil=0;
 const shapeControls=$('shapeControls');
 function autoUI(){const enabled=selectedShape===null;$('autoMorph').setAttribute('aria-pressed',String(enabled));$('autoMorph').textContent=enabled?'Auto morph: on':'Auto morph: off'}
-function syncShape(i){const group=sceneGroups[i];$('shapeLabel').textContent=` / 0${group+1} — ${heroLabels[group]} · ${sceneNames[i]}`; $('sceneName').textContent=sceneNames[i];$('systemVariant').hidden=group!==3;$('systemVariant').textContent=i===3?'Show vintage data centre →':'Show Macintosh →';[...shapeControls.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===group)));document.documentElement.dataset.heroScene=heroShapes[i]}
+function syncShape(i){const group=sceneGroups[i];$('shapeLabel').textContent=` / 0${group+1} — ${heroLabels[group]} · ${sceneNames[i]}`; $('sceneName').textContent=sceneNames[i];$('systemVariant').hidden=group!==3;$('systemVariant').textContent=i===3?'Vintage':'Macintosh';[...shapeControls.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===group)));document.documentElement.dataset.heroScene=heroShapes[i]}
 function selectShape(i){selectedShape=i;lastShape=i;rebuildUntil=0;syncShape(i);autoUI()}
-heroLabels.forEach((label,i)=>{const b=el('button','shape-button',label.toLowerCase());b.type='button';b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>selectShape(i);shapeControls.append(b)});
+heroLabels.forEach((label,i)=>{const b=el('button','shape-button','');b.type='button';b.setAttribute('aria-pressed',String(i===0));b.title=sceneNames[i];b.setAttribute('aria-label',sceneNames[i]);b.onclick=()=>selectShape(i);shapeControls.append(b)});
+function moveScene(step){
+ const idx=(sceneOrder.indexOf(lastShape)+step+sceneOrder.length)%sceneOrder.length;
+ selectShape(sceneOrder[idx]);
+}
+$('previousShape').onclick=()=>moveScene(-1);
+$('nextShape').onclick=()=>moveScene(1);
+document.querySelector('.shape-dock').addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$(e.key==='ArrowRight'?'nextShape':'previousShape').click()}
+});
 $('systemVariant').onclick=()=>selectShape(lastShape===3?5:3);
 $('motionToggle').onclick=()=>{paused=!paused;if(!paused)heroPoints=heroPoints.map(v=>v.slice());$('motionToggle').textContent=paused?'Resume motion ▶':'Pause motion Ⅱ';$('motionToggle').setAttribute('aria-pressed',String(paused))};$('motionToggle').textContent=paused?'Resume motion ▶':'Pause motion Ⅱ';$('motionToggle').setAttribute('aria-pressed',String(paused));
 $('autoMorph').onclick=()=>{if(selectedShape===null){selectedShape=lastShape}else{autoOrigin=lastShape;autoStart=heroClock;selectedShape=null;rebuildUntil=0}autoUI()};
-$('reconstruct').onclick=()=>{lastShape=0;autoOrigin=0;autoStart=heroClock;syncShape(0);if(selectedShape!==null)selectedShape=0;autoUI();if(paused){heroPoints=clouds[0].map(v=>v.slice());return}rebuildUntil=heroClock+1.1;};
+$('reconstruct').onclick=()=>{if($('experienceSettings').open)$('experienceSettings').close();lastShape=0;autoOrigin=0;autoStart=heroClock;syncShape(0);if(selectedShape!==null)selectedShape=0;autoUI();if(paused){heroPoints=clouds[0].map(v=>v.slice());return}rebuildUntil=heroClock+1.1;};
 const scatter=shape('sphere',count).map(p=>[p[0]*1.6,p[1]*1.35,p[2]*.65,p[3],.65]);autoUI();syncShape(0);
 $('home').addEventListener('pointermove',e=>{const r=$('home').getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5});$('home').addEventListener('pointerleave',()=>{px=py=0});
 // V2.3.1: cinematic chapter director with pre-rendered neural audio.
@@ -261,10 +270,32 @@ if(storyPlaying&&storyAuto&&finished){if(storyIndex===storySlides.length-1){stor
 document.addEventListener('visibilitychange',()=>{if(!track||!storyPlaying||!$('storyDialog').open||voiceState==='ended')return;if(document.hidden)track.pause();else resumeTrack()});
 // V2.4.0: dedicated universe explorer; portfolio content remains the source of truth.
 const universe=createUniverse({topics,engine,setup,project,el,tags,link,showDetails,reduced});
-let projectObservers=[];function renderProjects(filter='All'){projectObservers.forEach(o=>o.disconnect());projectObservers=[];const root=$('projects');root.replaceChildren();for(const p of projects.filter(p=>filter==='All'||p.category===filter)){const b=el('button','project');b.type='button';const canvas=el('canvas');canvas.setAttribute('aria-hidden','true');b.append(canvas,el('span','arrow','↗'),el('span','eyebrow',p.category+' / '+p.status),el('h3','',p.title),el('p','',p.desc));b.onclick=()=>showDetails(p);root.append(b);const eng=setup(canvas),pts=shape(p.shape,1000);requestAnimationFrame(()=>drawCloud(eng,pts,.7,.2,.45));const observer=new ResizeObserver(()=>drawCloud(eng,pts,.7,.2,.45));observer.observe(canvas);projectObservers.push(observer)}}
+const photoMap={
+ 'DataPilot AI':['data','Intelligent automation'],
+ 'Aquatic AI':['aqua','Bioacoustics'],
+ 'DNA Variant Effect Prediction':['dna','Computational biology'],
+ 'Deepfake Detection':['film','Computer vision'],
+ 'NeuroMath':['blackboard','Neural networks'],
+ 'Web Applications':['code','Web development'],
+ 'IoT Wearable Safety':['chip','Embedded systems']
+};
+function renderProjects(filter='All'){
+ const root=$('projects');
+ root.replaceChildren();
+ for(const title of Object.keys(photoMap)){
+  const p=projects.find(item=>item.title===title);
+  if(!p||(filter!=='All'&&p.category!==filter))continue;
+  const b=el('button','project'); b.type='button';
+  const [src,topic]=photoMap[title],img=el('img','project-photo');
+  img.alt='';img.loading='lazy';img.decoding='async';img.src='projects/orbit/'+src+'.webp';
+  const more=el('span','project-plus','+');more.setAttribute('aria-hidden','true');
+  b.append(img,more,el('span','eyebrow',topic),el('h3','',p.title));
+  b.onclick=()=>showDetails(p);root.append(b);
+ }
+}
 const filterNames=['All',...new Set(projects.map(p=>p.category))];filterNames.forEach(f=>{const b=el('button','pill small',f);b.type='button';b.setAttribute('aria-pressed',String(f==='All'));b.onclick=()=>{[...$('filters').children].forEach(k=>k.setAttribute('aria-pressed',String(k===b)));renderProjects(f)};$('filters').append(b)});renderProjects();
 initAssistant();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 initGitHub();
 let heroVisible=true,mindVisible=false;const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.target.id==='home')heroVisible=e.isIntersecting;if(e.target.id==='mind')mindVisible=e.isIntersecting}));io.observe($('home'));io.observe($('mind'));
-let last=0;function frame(ms){requestAnimationFrame(frame);if(document.hidden){last=ms;return}if(ms-last<(paused?100:prefs.quality==='eco'?40:24))return;const dt=Math.min(.08,(ms-last)/1000||0);last=ms;if(!paused)clock+=dt;const t=clock;if(heroVisible&&!document.querySelector('dialog[open]')){if(!paused)heroClock+=dt;const ht=heroClock;const index=selectedShape??nextScene(autoOrigin,ht-autoStart);if(index!==lastShape){lastShape=index;syncShape(index)}sx+=(px-sx)*.065;sy+=(py-sy)*.065;const isPortrait=index===0,goal=ht<rebuildUntil?scatter:clouds[index],{angle,tilt,scale:zoom}=pose(index,ht,sx,sy,!paused);const progress=selectedShape===null?((ht-autoStart)%SCENE_SECONDS)/SCENE_SECONDS:1;$('sceneProgress').style.transform=`scaleX(${progress})`;if(heroEngine.gpu)heroEngine.gpu.cloud(goal,{angle,tilt,t:ht,motion:!paused,tint:heroTints[index],size:isPortrait?(innerWidth<600?3.0:3.8):(innerWidth<600?2.7:3.1),scale:zoom,duration:ht<rebuildUntil?.8:1.65});else{if(paused)heroPoints=goal.map(v=>v.slice());else for(let i=0;i<count;i++)for(const j of [0,1,2,4])heroPoints[i][j]+=(goal[i][j]-heroPoints[i][j])*(1-Math.exp(-dt*3.5));drawCloud(heroEngine,heroPoints,angle,tilt,.5,zoom,isPortrait,heroTints[index])}}if(mindVisible&&!$('storyDialog').open){universe.draw(dt,t,paused)}if($('storyDialog').open)drawStory(dt);const mode=heroEngine.gpu?.mode||'Canvas 2D fallback';const status=mode+' · '+count.toLocaleString()+' points';if($('rendererStatus').textContent!==status)$('rendererStatus').textContent=status;$('rendererStatus').title=getLibraryStatus()==='unavailable'?'Three.js CDN unavailable; using native WebGL.':mode;document.documentElement.dataset.graphics=mode}requestAnimationFrame(frame);window.addEventListener('resize',()=>universe.draw(0,clock,paused));universe.draw(0,clock,paused);
+let last=0;function frame(ms){requestAnimationFrame(frame);if(document.hidden||(!heroVisible&&!mindVisible&&!$('storyDialog').open)){last=ms;return}if(ms-last<(paused?100:prefs.quality==='eco'?40:heroEngine.gpu?15:30))return;const dt=Math.min(.08,(ms-last)/1000||0);last=ms;if(!paused)clock+=dt;const t=clock;if(heroVisible&&!document.querySelector('dialog[open]')){if(!paused)heroClock+=dt;const ht=heroClock;const index=selectedShape??nextScene(autoOrigin,ht-autoStart);if(index!==lastShape){lastShape=index;syncShape(index)}sx+=(px-sx)*.065;sy+=(py-sy)*.065;const isPortrait=index===0,goal=ht<rebuildUntil?scatter:clouds[index],{angle,tilt,scale:zoom}=pose(index,ht,sx,sy,!paused);const progress=selectedShape===null?((ht-autoStart)%SCENE_SECONDS)/SCENE_SECONDS:1;$('sceneProgress').style.transform=`scaleX(${progress})`;if(heroEngine.gpu)heroEngine.gpu.cloud(goal,{angle,tilt,t:ht,motion:!paused,tint:heroTints[index],size:isPortrait?(innerWidth<600?3.0:3.8):(innerWidth<600?2.7:3.1),scale:zoom,duration:ht<rebuildUntil?.8:1.65});else{if(paused){heroPoints=goal;}else for(let i=0;i<count;i++)for(const j of [0,1,2,4])heroPoints[i][j]+=(goal[i][j]-heroPoints[i][j])*(1-Math.exp(-dt*3.5));drawCloud(heroEngine,heroPoints,angle,tilt,.5,zoom,isPortrait,heroTints[index])}}if(mindVisible&&!$('storyDialog').open){universe.draw(dt,t,paused)}if($('storyDialog').open)drawStory(dt);const mode=heroEngine.gpu?.mode||'Canvas 2D fallback';const status=mode+' · '+count.toLocaleString()+' points';if($('rendererStatus').textContent!==status)$('rendererStatus').textContent=status;$('rendererStatus').title=getLibraryStatus()==='unavailable'?'Three.js unavailable; using native WebGL.':mode;document.documentElement.dataset.graphics=mode}requestAnimationFrame(frame);window.addEventListener('resize',()=>universe.draw(0,clock,paused));universe.draw(0,clock,paused);
