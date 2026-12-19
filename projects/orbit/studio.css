@@ -277,3 +277,142 @@ html[data-flux-motion=off] .fx-bars i{animation:none!important}
  #resMixer{background:#101522;backdrop-filter:none;-webkit-backdrop-filter:none}
  #resMixer::backdrop{background:#03060bf0;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* V7.4.0 SPECTRUM | Dark surfaces and photographic lighting */
+:root {
+  color-scheme: only dark;
+  --sp-base:#060912;
+  --sp-ink:#f5f8ff;
+  --sp-sky:#99d9ff;
+  --sp-iris:#b4abff;
+  --sp-bloom:#e4baff;
+  --sp-stroke:rgba(193,214,255,.2);
+  --sp-heading:OrbitDisplay,system-ui,sans-serif;
+}
+@supports (color:oklch(80% .1 250)) {
+  :root {
+    --sp-sky:oklch(86% .095 229);
+    --sp-iris:oklch(79% .115 285);
+    --sp-bloom:oklch(86% .1 319);
+  }
+}
+html[data-vr-theme] body:is(.cosmic,.case-page,.vr-contact-page,.im-page) {
+  --vr-bg:var(--sp-base); --vr-text:var(--sp-ink); --vr-muted:#b8c5dc;
+  --vr-card:#101625; --vr-accent:var(--sp-iris); --vr-line:var(--sp-stroke);
+  font-kerning:normal;
+}
+html.vr-star-root body.cosmic #vr-stars {
+  background:radial-gradient(ellipse at 76% 26%,#151b38,transparent 52%),
+    radial-gradient(ellipse at 9% 85%,#0b1829,transparent 46%),var(--sp-base);
+}
+.cosmic #home .hero-art {
+  background:radial-gradient(ellipse 40% 49% at 56% 46%,#5188df35,transparent 100%),
+    radial-gradient(ellipse 44% 39% at 63% 65%,#8657fa29,transparent 100%);
+}
+.cosmic .orbit-track {
+  border-color:#9dd9ff38;
+  box-shadow:inset 0 0 52px #657fff0d,0 0 60px #728bff0c;
+}
+.cosmic .orbit-track:after {
+  border-color:#a6b4ff1c;
+  border-top-color:#b4e8ff55;
+  border-right-color:#bfabff3d;
+  rotate:-32deg;
+}
+.cosmic #home h1 {font-weight:680;letter-spacing:-.057em;line-height:1.04;color:var(--sp-ink)}
+.cosmic #home h1 span {
+  background-image:linear-gradient(108deg,var(--sp-sky) 5%,var(--sp-iris) 57%,var(--sp-bloom) 98%);
+}
+.cosmic #home .hero-copy>.eyebrow {letter-spacing:.145em;color:#d7e5ff}
+.cosmic #home .hero-identity {color:#c4cfe3;line-height:1.6}
+.cosmic #home .lead {color:#e2e9f7;font-weight:380;line-height:1.48}
+.cosmic :is(.section,.launch) h2,.case-page :is(.case-hero,.directory-hero,.article-hero) h1,
+.vr-contact-intro h1,.im-intro h1 {
+  font-family:var(--sp-heading);font-weight:650;letter-spacing:-.049em;
+  line-height:1.08;text-wrap:balance;overflow-wrap:break-word;
+}
+.cosmic .section h2 span,.case-page .dot {color:var(--sp-sky)}
+.case-page :is(.case-section,.article-section) p {max-width:68ch;line-height:1.72;text-wrap:pretty}
+.case-page :is(.case-section,.article-section) h2 {font-family:var(--sp-heading);letter-spacing:-.032em;line-height:1.16}
+.cosmic #work h2 {font-weight:680;letter-spacing:-.053em}
+.cosmic #work .all-cases {color:#d1eaff;border-color:#9cdaff}
+.cosmic #work .all-cases:is(:hover,:focus-visible) {color:white;border-color:var(--sp-bloom)}
+/* Image-specific focal points travel with their source when filtering. */
+.cosmic #projects .project {
+  --sp-tint:#c8e6ff;
+  border-color:var(--sp-stroke);
+  box-shadow:inset 0 1px 0 #ffffff12,0 14px 36px #0003;
+  padding:clamp(20px,2.65vw,46px);
+}
+.project-photo[src$="/data.webp"] {object-position:48% 44%}
+.project-photo[src$="/aqua.webp"] {object-position:56% 43%}
+.project-photo[src$="/dna.webp"] {object-position:50% 42%}
+.project-photo[src$="/film.webp"] {object-position:54% 45%}
+.project-photo[src$="/blackboard.webp"] {object-position:50% 39%}
+.project-photo[src$="/chip.webp"] {object-position:53% 46%}
+.project-photo[src$="/code.webp"] {object-position:49% 42%}
+.cosmic #projects .project:has([src$="/aqua.webp"]) {--sp-tint:#b4f3ff}
+.cosmic #projects .project:has([src$="/dna.webp"]) {--sp-tint:#f4cdff}
+.cosmic #projects .project:has([src$="/data.webp"]) {--sp-tint:#ffe0ba}
+.cosmic #projects .project:has([src$="/chip.webp"]) {--sp-tint:#c1f6e2}
+.cosmic #projects .project:has([src$="/film.webp"]) {--sp-tint:#d9d6ff}
+.cosmic #projects .project:has([src$="/code.webp"]) {--sp-tint:#c9e0ff}
+.cosmic #projects .project:has([src$="/blackboard.webp"]) {--sp-tint:#e7e3ca}
+.cosmic #projects .project:after {
+  background:linear-gradient(0deg,#030711fa 0%,#030815d9 25%,#040a1680 47%,transparent 76%),
+    linear-gradient(45deg,#02071170,transparent 55%);
+  pointer-events:none;
+}
+.cosmic #projects .project .eyebrow {
+  color:var(--sp-tint);letter-spacing:.14em;font-weight:550;line-height:1.4;
+  text-shadow:0 1px 4px #000;
+}
+.cosmic #projects .project h3 {
+  color:#fafcff;text-wrap:balance;line-height:1.1;letter-spacing:-.04em;
+  text-shadow:0 2px 12px #0008;overflow-wrap:anywhere;
+}
+.cosmic #projects .project:is(:hover,:focus-visible) {border-color:var(--sp-tint)}
+.cosmic #projects .project-plus {
+  color:white;background-color:#071124a8;
+  box-shadow:inset 0 1px 1px #ffffff45,0 4px 16px #0003;
+}
+@media(max-width:650px) {
+  .cosmic #projects .project {min-height:245px}
+  .cosmic #projects .project h3 {font-size:clamp(1.5rem,6.6vw,2.1rem)}
+  .cosmic #projects .project:after {
+    background:linear-gradient(0deg,#030711fa,#030815e0 34%,#040a1666 65%,transparent 90%);
+  }
+  .cosmic #home h1 {font-size:clamp(2.7rem,min(15vw,10.8svh),6.6rem)}
+}
+@media(min-width:651px) and (max-width:1000px) {
+  .cosmic #projects .project {min-height:270px}
+}
+/* RESONANCE supplies the pointer coordinates. FLUX supplies the depth and motion gates. */
+@media (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) {
+  html[data-vr-theme] body.cosmic>header {
+    background:linear-gradient(100deg,#8ddcff0c,transparent 38%,#b592ff0d),rgba(9,14,28,.82);
+    border-bottom-color:#c6d9ff2b;
+  }
+  html[data-vr-theme] body.cosmic>header.compact {background-color:rgba(8,13,26,.93)}
+}
+@media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html[data-flux-glass=on][data-flux-motion=on] .cosmic :is(.pill:not(.primary),.orb-btn,.res-options).res-illuminated:not([aria-pressed=true]),
+  html[data-flux-glass=on][data-flux-motion=on] .cosmic #home .pill:not(.primary).res-illuminated {
+    background-image:radial-gradient(ellipse 75% 140% at var(--res-x,50%) var(--res-y,50%),#b8e6ff40,transparent 68%),
+      linear-gradient(135deg,#a8ccff1f,transparent 42%,#ba8bff1f);
+    border-color:#d6eaff80;
+  }
+  html[data-flux-depth=on][data-flux-glass=on] .cosmic #projects .project:hover .project-plus {
+    background-image:radial-gradient(circle at calc(50% + var(--flux-mx,0px)) calc(35% + var(--flux-my,0px)),#daedff42,transparent 72%);
+    border-color:var(--sp-tint);
+  }
+}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+  .cosmic #projects .project-plus {background:#101522;border-color:white}
+  .cosmic #projects .project :is(h3,.eyebrow) {color:white;background:#050912;box-decoration-break:clone;padding:2px 5px}
+  .cosmic #home h1 span {background:none;color:#d4e5ff}
+}
+@media(forced-colors:active) {
+  .cosmic #home h1 span {background:none;color:CanvasText}
+  .cosmic #projects .project :is(h3,.eyebrow) {background:ButtonFace;color:ButtonText;text-shadow:none}
+}
