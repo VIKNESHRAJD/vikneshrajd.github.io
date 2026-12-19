@@ -259,7 +259,7 @@ const allowed=()=>!disabled()&&!document.hidden&&!document.querySelector('dialog
 const active=new Map(),seen=new WeakSet(),visiblePhotos=new Set();
 const nav=body.classList.contains('cosmic')?document.querySelector('body > header nav'):null;
 const projects=document.getElementById('projects');
-const revealSelector='.cosmic main .section h2,.cosmic .launch-card,.cosmic .vr-discover-grid > a,.cosmic #projects .project,.cosmic #research .paper,.cosmic #skillsGrid > .skill,.case-page .case-section h2,.case-page .directory-card';
+const revealSelector='.cosmic .launch-card,.cosmic .vr-discover-grid > a,.cosmic #skillsGrid > .skill,.case-page .case-section h2,.case-page .directory-card';
 let frame=0,hovered=null,pointer=null;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function play(el,frames,options){

@@ -1,8 +1,9 @@
-import {MORPH_SECONDS,morphPoint,brainCloud} from './projects/orbit/metamorph.js?v=7.6.4';
+import {cortexCloud} from './projects/orbit/cortex.js?v=7.6.5';
+import {MORPH_SECONDS,morphPoint} from './projects/orbit/metamorph.js?v=7.6.5';
 import {initGitHub} from './github-sync.js?v=7.4.2';
 import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=7.6.3';
 import {initAssistant} from './assistant.js?v=7.5.1';
-import {makeGPU,getLibraryStatus} from './graphics.js?v=7.6.4';
+import {makeGPU,getLibraryStatus} from './graphics.js?v=7.6.5';
 import {portraitPoints} from './portrait.js?v=3.1.1';
 import {createUniverse} from './universe.js?v=7.5.0';
 'use strict';
@@ -247,13 +248,12 @@ function adaptResolution(elapsed){
  if(slowFrames>=32){dprCap=1.2;slowFrames=0}
 }
 const heroEngine=engine('heroCanvas'),heroShapes=['portrait','brain','dna','mac','blackhole','mainframe'],heroLabels=['IDENTITY','INTELLIGENCE','GENOMICS','SYSTEMS','DISCOVERY'],count=efficient?5000:prefs.quality==='high'?24000:constrained?8000:innerWidth<600?10500:24000;
-const clouds=heroShapes.map(s=>shape(s,count)),heroTints=sceneTints;
+const clouds=heroShapes.map(s=>s==='brain'?cortexCloud(count):shape(s,count)),heroTints=sceneTints;
 // Surface models are loaded separately so the existing particle engine stays usable.
-const surfaceCanvas=$('dimensionCanvas'),brainImage=$('brainReference');
-let surface=null,surfaceIndex=-1,surfaceStart=0,previousSurface=-1,lastParticleGoal=null,brainReady=false,visibleSurface=-1,visibleBlend=0,departBlend=0;
-if(brainImage)brainImage.decode().then(()=>{brainReady=true;try{clouds[1]=brainCloud(brainImage,count)}catch{}}).catch(()=>{});
+const surfaceCanvas=$('dimensionCanvas');
+let surface=null,surfaceIndex=-1,surfaceStart=0,previousSurface=-1,lastParticleGoal=null,visibleSurface=-1,visibleBlend=0,departBlend=0;
 if(surfaceCanvas&&!new URLSearchParams(location.search).has('renderer')){
- import('./projects/orbit/dimension.js?v=7.6.4').then(({createDimension})=>{
+ import('./projects/orbit/dimension.js?v=7.6.5').then(({createDimension})=>{
   surface=createDimension(surfaceCanvas,portraitPoints(24000));
   surfaceCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();surface=null;surfaceCanvas.style.opacity='0';$('heroCanvas').style.opacity='1'});
  }).catch(()=>{surface=null});
@@ -261,15 +261,12 @@ if(surfaceCanvas&&!new URLSearchParams(location.search).has('renderer')){
 function renderSurface(index,time,angle,tilt,scale,paused,rebuilding){
  if(index!==surfaceIndex||rebuilding){previousSurface=visibleSurface;departBlend=visibleBlend;surfaceIndex=index;surfaceStart=time}
  const elapsed=time-surfaceStart,departing=!paused&&!rebuilding&&previousSurface>0&&elapsed<.30;
- const active=departing?previousSurface:index,available=active>0&&(active===1&&brainReady||surface);
+ const active=departing?previousSurface:index,available=active>0&&surface;
  let blend=!available||rebuilding?0:departing?departBlend*Math.max(0,1-elapsed/.30):paused?1:Math.min(1,Math.max(0,(elapsed-1.65)/.70));
  try{
-  const image=active===1&&brainReady;
-  brainImage.style.opacity=String(image?blend:0);
-  brainImage.style.transform=paused?'none':`perspective(900px) rotateY(${angle*5}deg) rotateX(${tilt*5}deg) scale(${1+.012*Math.sin(time*.6)})`;
-  if(blend>0&&!image&&surface)surface.draw(active,{angle,tilt,scale,time,dpr:dprCap});
-  surfaceCanvas.style.opacity=String(image?0:blend);
- }catch(e){console.warn('Surface fallback:',e.message);surface=null;blend=0;surfaceCanvas.style.opacity='0';brainImage.style.opacity='0'}
+  if(blend>0&&surface)surface.draw(active,{angle,tilt,scale,time,dpr:dprCap});
+  surfaceCanvas.style.opacity=String(blend);
+ }catch(e){console.warn('Surface fallback:',e.message);surface=null;blend=0;surfaceCanvas.style.opacity='0'}
  visibleSurface=blend>0?active:-1;visibleBlend=blend;
  $('heroCanvas').style.opacity=String(1-blend);
  return departing?0:blend;

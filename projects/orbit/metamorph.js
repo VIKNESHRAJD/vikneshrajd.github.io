@@ -3,8 +3,12 @@
 export const MORPH_SECONDS=2.35;
 const clamp=x=>Math.max(0,Math.min(1,x));
 export const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+export function waveMix(f,x,y,seed){
+ const delay=.23*clamp(.5+x*.22+y*.16+(seed-.5)*.30);
+ return smooth((f-delay)/.77);
+}
 export function morphPoint(a,b,f,kind){
- const m=smooth(f),e=Math.sin(Math.PI*m),seed=b[3]??.7;
+ const m=waveMix(f,b[0],b[1],b[3]??.7),e=Math.sin(Math.PI*m),seed=b[3]??.7;
  let x=a[0]+(b[0]-a[0])*m,y=a[1]+(b[1]-a[1])*m,z=a[2]+(b[2]-a[2])*m;
  let q;
  switch(kind){
@@ -18,6 +22,10 @@ export function morphPoint(a,b,f,kind){
  return [x,y,z,seed,(a[4]??1)+((b[4]??1)-(a[4]??1))*m];
 }
 export const MORPH_GLSL=`
+float waveMix(float f,vec3 target,float seed){
+ float delay=.23*clamp(.5+target.x*.22+target.y*.16+(seed-.5)*.30,0.,1.);
+ return smoothstep(0.,1.,(f-delay)/.77);
+}
 vec3 metamorph(vec3 p,float m,float seed,float kind){
  float e=sin(m*3.14159265),q;
  if(kind<.5)return p;
@@ -29,19 +37,3 @@ vec3 metamorph(vec3 p,float m,float seed,float kind){
  else{p.x+=e*.48*(mod(floor(seed*6.),2.)<.5?-1.:1.);p.y+=e*.16*sin(floor(seed*6.));p.z+=e*.25*seed;}
  return p;
 }`;
-export function brainCloud(image,count){
- // Sample the exact supplied image, preserving its lateral silhouette and bright folds.
- const c=document.createElement('canvas');c.width=400;c.height=Math.round(400*image.naturalHeight/image.naturalWidth);
- const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,c.width,c.height);
- const rgba=ctx.getImageData(0,0,c.width,c.height).data, candidates=[];
- for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
-  const o=(y*c.width+x)*4,r=rgba[o],g=rgba[o+1],b=rgba[o+2],v=Math.max(r,g,b)/255;
-  if(v>.10&&rgba[o+3]>0)candidates.push([x,y,Math.min(1,(g*.65+b*.35)/255)]);
- }
- if(!candidates.length)throw Error('Empty brain reference');
- let seed=7624;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- return Array.from({length:count},()=>{
-  const [x,y,v]=candidates[Math.floor(rand()*candidates.length)];
-  return [(x/c.width-.5)*2.45,(y/c.height-.5)*2.45*c.height/c.width,(v-.5)*.13,rand(),.22+.78*v];
- });
-}

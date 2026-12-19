@@ -1,5 +1,6 @@
 // Original procedural geometry. No external models, textures or network requests.
 import * as T from '../../vendor/three.module.js';
+import {cortexParts,cortexVertex} from './cortex.js?v=7.6.5';
 const TAU=Math.PI*2;
 const mat=(color,roughness=.62,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 function mesh(group,geometry,material,x=0,y=0,z=0){
@@ -30,24 +31,51 @@ function face(points){
  mesh(g,geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.87,side:T.DoubleSide}));
  return g;
 }
+// View-dependent blue/cyan optical material. The folds are actual displaced
+// geometry, not a texture; specular light and transmission-like rim respond
+// to mesh rotation. This is an artistic material, not a tissue simulation.
+export const CORTEX_VERT=`
+ attribute float aFold;
+ varying vec3 vNormal,vView,vLocal;
+ varying float vFold;
+ void main(){
+  vec4 view=modelViewMatrix*vec4(position,1.);
+  vNormal=normalize(normalMatrix*normal);vView=-view.xyz;
+  vLocal=position;vFold=aFold;gl_Position=projectionMatrix*view;
+ }`;
+export const CORTEX_FRAG=`
+ varying vec3 vNormal,vView,vLocal;
+ varying float vFold;
+ void main(){
+  vec3 n=normalize(vNormal),v=normalize(vView);
+  vec3 light=normalize(vec3(-.65,.8,1.));
+  float diffuse=max(dot(n,light),0.);
+  float rim=pow(1.-max(dot(n,v),0.),2.8);
+  float spec=pow(max(dot(n,normalize(light+v)),0.),26.);
+  float fine=.022*sin(vLocal.x*143.+sin(vLocal.y*98.))*sin(vLocal.z*117.+vLocal.y*91.);
+  vec3 blue=mix(vec3(.012,.13,.48),vec3(.015,.48,.94),diffuse);
+  vec3 cyan=vec3(.13,.83,1.);
+  vec3 col=mix(blue,cyan,clamp(vFold*.80+rim*.65,0.,1.));
+  col=mix(col,vec3(.67,.95,1.),clamp(pow(vFold,3.)*.57+rim*.25,0.,1.));
+  col+=vec3(.33,.79,1.)*spec*.44+vec3(.36,.80,1.)*rim*.30+fine;
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+ }`;
 function brain(){
- const g=new T.Group(),light=new T.Color('#167df4'),groove=new T.Color('#8ceeff');
- for(const side of [-1,1]){
-  const geo=new T.SphereGeometry(1,112,80),p=geo.attributes.position,col=[];
+ const g=new T.Group(),material=new T.ShaderMaterial({vertexShader:CORTEX_VERT,fragmentShader:CORTEX_FRAG,toneMapped:false,side:T.DoubleSide});
+ for(const part of cortexParts){
+  const cerebral=part==='left'||part==='right',geo=new T.SphereGeometry(1,cerebral?192:104,cerebral?128:72),p=geo.attributes.position,fold=[];
   for(let i=0;i<p.count;i++){
-   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-   const f=Math.sin(19*x+4*Math.sin(5*y)+2*z)+.72*Math.sin(21*y+4*Math.sin(5*x)+3*z)+.22*Math.sin(20*z+7*x);
-   const crease=Math.exp(-Math.pow(f/.35,2)),r=1-.085*crease+.016*Math.sin(24*x+9*y);
-   p.setXYZ(i,x*.52*r+side*.53,y*.75*r+.13,z*.69*r);
-   const c=light.clone().lerp(groove,crease*.74);col.push(c.r,c.g,c.b);
+   const [x,y,z,f]=cortexVertex(part,p.getX(i),p.getY(i),p.getZ(i));
+   p.setXYZ(i,x,y,z);fold.push(f);
   }
-  geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.computeVertexNormals();
-  mesh(g,geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.52,emissive:0x003b9e,emissiveIntensity:.30}));
+  // Reflection of the left hemisphere reverses winding; restore outward normals.
+  if(part==='left'){
+   const ix=geo.index.array;for(let i=0;i<ix.length;i+=3)[ix[i+1],ix[i+2]]=[ix[i+2],ix[i+1]];
+  }
+  geo.setAttribute('aFold',new T.Float32BufferAttribute(fold,1));geo.computeVertexNormals();
+  const m=mesh(g,geo,material);m.name=part;
  }
- const folia=new T.SphereGeometry(.38,64,40),p=folia.attributes.position;
- for(let i=0;i<p.count;i++){const y=p.getY(i),r=1-.055*Math.pow(Math.sin(y*100),8);p.setXYZ(i,p.getX(i)*r,y*.64,p.getZ(i)*r)}
- folia.computeVertexNormals();mesh(g,folia,mat('#2879bd'),.12,-.56,-.35);
- ball(g,.20,.05,-.70,-.12,mat('#62b5ed'),.55,1.65,.72);g.rotation.z=-.08;return g;
+ return g;
 }
 function dna(){
  const g=new T.Group(),back=mat('#d6d3bb'),bases=['#d27842','#489b92','#728bc7','#c9b04c'].map(c=>mat(c,.42));

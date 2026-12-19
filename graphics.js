@@ -1,4 +1,4 @@
-import {MORPH_GLSL,morphPoint} from './projects/orbit/metamorph.js?v=7.6.4';
+import {MORPH_GLSL,morphPoint,waveMix} from './projects/orbit/metamorph.js?v=7.6.5';
 // V2.2.0 — Shared GLSL, Three.js renderer, and native WebGL fallback.
 // Three.js r160 is pinned for reproducibility; local copy optional.
 const VERT = `precision highp float;
@@ -9,7 +9,7 @@ uniform vec2 uViewport,uCenter;
 varying mediump vec3 vPosition; varying mediump float vLight; varying mediump float vSeed; varying mediump float vTone;
 ${MORPH_GLSL}
 void main(){
- float m=smoothstep(0.0,1.0,uMix); vec3 p=mix(position,aTarget,m);
+ float m=uTransition>0.0&&uMotion>0.0?waveMix(uMix,aTarget,aSeed):smoothstep(0.0,1.0,uMix); vec3 p=mix(position,aTarget,m);
  float arc=sin(m*3.14159265)*uMotion*(1.0-uLine);
  if(uTransition>0.0&&uMotion>0.0){p=metamorph(p,m,aSeed,uTransition);arc=0.;}
  else if(uNebula>0.0){
@@ -84,7 +84,7 @@ export function makeGPU(canvas){if(canvasOnly)return null;let backend;
  upgrade(){if(!T||mode.startsWith('Three'))return;let next;try{next=threeBackend(T,canvas,backend.context)}catch{return}backend.dispose();backend=next;backend.reset();mode=backend.name;canvas.dataset.renderer=mode;},
  cloud(points,{transition=0,material=0,nebula=false,dprCap=1.75,angle=0,tilt=.12,offset=.5,motion=true,t=0,scale=1,size=3.8,tint=[.32,.58,1],duration=1.65,centerX=.53}={}){
   if(gpu.lost)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  if(target!==points){const next=flatten(points);if(!base||base.s.length!==next.seeds.length){base={a:next.pos,b:next.pos,s:next.seeds,ta:next.tones,tb:next.tones};start=t-duration}else{const m=Math.max(0,Math.min(1,(t-start)/priorDuration));const ease=m*m*(3-2*m);const a=new Float32Array(base.a.length);for(let i=0;i<a.length;i++)a[i]=base.a[i]+(base.b[i]-base.a[i])*ease;if(priorTransition>0&&motion){for(let i=0;i<base.s.length;i++){const j=i*3,v=morphPoint([base.a[j],base.a[j+1],base.a[j+2],base.s[i]],[base.b[j],base.b[j+1],base.b[j+2],base.s[i]],m,priorTransition-1);a.set(v.slice(0,3),j)}}const ta=base.ta.map((v,i)=>v+(base.tb[i]-v)*ease);base={a,b:next.pos,s:next.seeds,ta,tb:next.tones};start=t}target=points;priorTransition=transition;priorDuration=duration;serial++}
+  if(target!==points){const next=flatten(points);if(!base||base.s.length!==next.seeds.length){base={a:next.pos,b:next.pos,s:next.seeds,ta:next.tones,tb:next.tones};start=t-duration}else{const m=Math.max(0,Math.min(1,(t-start)/priorDuration));const ease=m*m*(3-2*m);const a=new Float32Array(base.a.length);for(let i=0;i<a.length;i++)a[i]=base.a[i]+(base.b[i]-base.a[i])*ease;if(priorTransition>0&&motion){for(let i=0;i<base.s.length;i++){const j=i*3,v=morphPoint([base.a[j],base.a[j+1],base.a[j+2],base.s[i]],[base.b[j],base.b[j+1],base.b[j+2],base.s[i]],m,priorTransition-1);a.set(v.slice(0,3),j)}}const ta=base.ta.map((v,i)=>v+(base.tb[i]-v)*(priorTransition>0&&motion?waveMix(m,base.b[i*3],base.b[i*3+1],base.s[i]):ease));base={a,b:next.pos,s:next.seeds,ta,tb:next.tones};start=t}target=points;priorTransition=transition;priorDuration=duration;serial++}
   const d=Math.min(devicePixelRatio||1,innerWidth<650?1.35:1.75,dprCap),u={...uniforms(),uNebula:nebula?1:0,uTransition:transition,uMaterial:material,uMix:motion?Math.min(1,Math.max(0,(t-start)/duration)):1,uTime:t,uAngle:angle,uTilt:tilt,uMotion:motion?1:0,uScale:Math.min(w*.35,h*.41)*scale,uDpr:d,uSize:size,uViewport:[w,h],uCenter:[w*centerX,h*offset],uTint:tint};backend.resize(w,h,d);const layers=[{...base,key:serial,u}];backend.draw(layers);lastLayers=layers;
  },
  constellation(stars,nodes,edges,{angle,tilt,t,motion=true,zoom=1,centerX=.5,centerY=.47}){if(gpu.lost)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.6);if(current!==stars){current=stars;extra=[edges,stars,nodes].map((p,i)=>{const f=flatten(p);return {a:f.pos,b:f.pos,s:f.seeds,ta:f.tones,tb:f.tones,key:'mind'+i}})}const u={...uniforms(),uTime:t,uAngle:angle,uTilt:tilt,uMotion:0,uScale:Math.min(w*.34,h*.35)*zoom,uDpr:d,uViewport:[w,h],uCenter:[w*centerX,h*centerY],uTint:[.32,.59,.95]};backend.resize(w,h,d);backend.draw(extra.map((l,i)=>({...l,u:{...u,uLine:i===0?1:0,uSize:i===2?12:2.2,uMotion:motion&&i===1?1:0,uTint:i===2?[.66,.81,1]:u.uTint}})));},dispose(){active.delete(gpu);backend.dispose()}};active.add(gpu);return gpu;
