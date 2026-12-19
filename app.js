@@ -1,4 +1,4 @@
-import {initGitHub} from './github-sync.js?v=3.3.0';
+import {initGitHub} from './github-sync.js?v=7.4.2';
 import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=3.1.1';
 import {initAssistant} from './assistant.js?v=4.3.0';
 import {makeGPU,getLibraryStatus} from './graphics.js?v=7.0.0';

@@ -416,3 +416,168 @@ html.vr-star-root body.cosmic #vr-stars {
   .cosmic #home h1 span {background:none;color:CanvasText}
   .cosmic #projects .project :is(h3,.eyebrow) {background:ButtonFace;color:ButtonText;text-shadow:none}
 }
+
+/* 7.4.1 | Repository explorer */
+#github .repo-heading,#github .repo-count,#github .repo-views,#github .repo-meta,#github .repo-stat,#github .repo-lang,#github .repo-topics,#github .repo-info h4 {
+ display:flex;align-items:center;gap:10px
+}
+#github .repo-heading,#github .repo-count {justify-content:space-between}
+#github .repo-heading {margin:clamp(32px,4vw,70px) 0 22px}
+#github .repo-heading h3 {margin:0;font:650 clamp(1.7rem,3vw,3rem)/1.1 var(--sp-heading);letter-spacing:-.045em}
+#github .repo-views {background:#101728;border:1px solid var(--sp-stroke);border-radius:15px;padding:4px;gap:3px}
+#github .repo-views button {display:grid;place-items:center;padding:0;width:42px;height:38px;border:0;border-radius:11px;background:transparent;color:#b7c3de}
+#github .repo-views button[aria-pressed=true] {background:#29395b;color:#ccedff;box-shadow:inset 0 1px #ffffff30}
+#github .sync-toolbar {display:grid;grid-template-columns:minmax(0,1fr) 205px 185px auto;align-items:center;gap:12px;margin:0}
+#github .sync-toolbar label {margin:0;position:relative;min-width:0}
+#github .sync-toolbar :is(#gitSearch,select) {
+ appearance:none;display:block;width:100%;height:50px;box-sizing:border-box;padding:0 36px 0 16px;
+ border:1px solid #abbfff38;border-radius:15px;background:#101727ec;color:#eef4ff;
+ font:430 1rem var(--vr-font);text-overflow:ellipsis;margin:0
+}
+#github .sync-toolbar #gitSearch {padding:0 14px 0 46px}
+#github #gitSearch::placeholder {color:#a6b3cc;opacity:1}
+#github #gitQuery svg {position:absolute;top:16px;left:16px;color:#adc6e7;pointer-events:none}
+#github .sync-toolbar label:has(select):after {content:'';position:absolute;right:17px;top:19px;width:7px;height:7px;border:solid #a9c6ed;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+#github .sync-check {font:430 .96rem var(--vr-font);gap:9px;color:#d6e0f3;white-space:nowrap;padding:0 4px;min-height:44px}
+#github #gitForks {appearance:none;position:relative;width:38px;height:22px;min-height:0;margin:0;border:1px solid #b5c8ea70;background:#263044;border-radius:18px;padding:0}
+#github #gitForks:before {content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;background:white;border-radius:50%}
+#github #gitForks:checked {background:#516dc9}
+#github #gitForks:checked:before {transform:translateX(16px)}
+#github .repo-count {min-height:54px}
+#github #gitCount {margin:0;font-size:.9rem;color:#b2c1dd;font-variant-numeric:tabular-nums}
+#github #gitReset,#github .repo-topics button {color:#a9d8ff;padding:5px 0;border:0;background:none;font:inherit;font-size:.9rem}
+#github #gitReset:hover,#github .repo-topics button:hover {text-decoration:underline}
+#github #gitRepos {grid-template-columns:minmax(0,1fr);gap:0;border-block:1px solid var(--sp-stroke)}
+#github #gitRepos .repo {
+ display:grid;grid-template-columns:42px minmax(0,1fr) minmax(130px,15%) 94px 114px 26px;
+ gap:clamp(12px,1.6vw,28px);align-items:center;background:transparent;color:#f3f6ff;
+ border:0;border-radius:0;padding:24px 12px;box-shadow:none;min-width:0;
+}
+#github #gitRepos .repo+.repo {border-top:1px solid #b0c5ea24}
+#github .repo-mark,#github .repo-arrow {display:grid;place-items:center;color:var(--language)}
+#github .repo-mark {width:42px;height:42px;border-radius:13px;background:#151e31;background:color-mix(in srgb,var(--language) 12%,#080f1d);border:1px solid #cfddff1a}
+#github .repo-mark svg {width:22px;height:22px}
+#github .repo-info {min-width:0}
+#github .repo-info h4 {margin:0;flex-wrap:wrap;font:650 clamp(1.02rem,1.35vw,1.24rem)/1.35 var(--sp-heading);letter-spacing:-.025em}
+#github .repo-info a {color:#f2f6ff;text-decoration:none;overflow-wrap:anywhere}
+#github .repo-info a:hover {color:var(--sp-sky);text-decoration:underline;text-underline-offset:4px}
+#github .repo-info .repo-desc {font:400 .97rem/1.5 var(--vr-font);color:#becae0;margin:6px 0 0;max-width:72ch}
+#github .repo-topics {flex-wrap:wrap;gap:0 13px;margin-top:5px}
+#github .repo-topics button {font-size:.84rem;overflow-wrap:anywhere}
+#github .repo-topics button:before {content:'#';opacity:.65}
+#github .repo-state {font:450 .79rem var(--vr-font);color:#e3d4ff;letter-spacing:0}
+#github .repo-lang,#github .repo-meta,#github .repo-date {font:420 .9rem/1.4 var(--vr-font);font-variant-numeric:tabular-nums;color:#c5d1e7}
+#github .repo-lang:before {content:'';width:9px;height:9px;border-radius:50%;background:var(--language);flex:none}
+#github .repo-meta {gap:15px}
+#github .repo-stat {gap:5px}
+#github .repo-stat svg {width:16px;height:16px;color:#a8b9da}
+#github .repo-arrow {color:#95a7c7}
+#github #gitRepos .repo:is(:hover,:focus-within) {background:linear-gradient(100deg,#749cff12,#ac8bff09)}
+#github .repo:is(:hover,:focus-within) .repo-arrow {color:var(--language)}
+#github #gitMore:not([hidden]) {display:flex;margin:24px auto;min-height:44px;padding:10px 24px}
+#github :is(#gitMore,#gitReset)[hidden] {display:none!important}
+#github .repo-empty {padding:24px 0;color:#cfdbed;grid-column:1/-1}
+#github #gitRepos[data-layout=grid] {grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;border:0}
+#github #gitRepos[data-layout=grid] .repo {grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto;gap:14px;padding:22px;border:1px solid var(--sp-stroke);border-radius:22px;background-color:#0e1524}
+#github #gitRepos[data-layout=grid] .repo-info {grid-area:2/1/3/-1;align-self:start}
+#github #gitRepos[data-layout=grid] .repo-lang {grid-area:3/1/4/-1}
+#github #gitRepos[data-layout=grid] .repo-arrow {grid-area:1/2}
+#github #gitRepos[data-layout=grid] .repo-date {justify-self:end}
+@media(max-width:1100px){
+ #github .sync-toolbar {grid-template-columns:1fr 1fr auto}
+ #github #gitQuery {grid-column:1/-1}
+ #github #gitRepos[data-layout=list] .repo {grid-template-columns:42px minmax(0,1fr) auto auto 22px;gap:12px}
+ #github #gitRepos[data-layout=list] .repo-info {grid-area:1/2/2/5}
+ #github #gitRepos[data-layout=list] .repo-arrow {grid-area:1/5}
+ #github #gitRepos[data-layout=list] .repo-lang {grid-column:2}
+}
+@media(max-width:650px){
+ #github .sync-toolbar {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #github .sync-toolbar select {padding:0 27px 0 10px;font-size:.9rem}
+ #github .sync-toolbar label:has(select):after {right:12px}
+ #github .sync-check {grid-column:1/-1}
+ #github #gitRepos[data-layout=list] .repo {grid-template-columns:1fr auto auto;padding:20px 0;gap:12px 10px}
+ #github #gitRepos[data-layout=list] .repo-mark {display:none}
+ #github #gitRepos[data-layout=list] .repo-info {grid-area:1/1/2/3}
+ #github #gitRepos[data-layout=list] .repo-arrow {grid-area:1/3;align-self:start}
+ #github #gitRepos[data-layout=list] .repo-lang {grid-area:2/1/3/3}
+ #github #gitRepos[data-layout=list] .repo-meta {grid-area:3/1}
+ #github #gitRepos[data-layout=list] .repo-date {grid-area:3/2/4/4}
+}
+@media(forced-colors:active){#github #gitForks {appearance:auto}#github #gitForks:before {display:none}#github .repo-views button[aria-pressed=true] {outline:2px solid Highlight}}
+#github .repo-arrow {min-width:26px;min-height:32px;text-decoration:none}
+#github #gitRepos[data-layout=grid] .repo-arrow {justify-self:end}
+#github #gitRepos[data-layout=grid] .repo-meta {grid-area:4/1}
+#github #gitRepos[data-layout=grid] .repo-date {grid-area:4/2}
+
+/* 7.4.2 | Stacked repository browser */
+#github .repo-count {flex-wrap:wrap;gap:8px;padding-block:12px}
+#github #gitCount {flex:1;min-width:0;overflow-wrap:anywhere}
+#github #deckNav:not([hidden]) {display:flex;gap:8px}
+#github #deckNav button {
+ width:44px;height:44px;padding:0;border:1px solid #bfdcff42;border-radius:50%;
+ background:linear-gradient(155deg,#b9ddff22,#47548815),#0f1524;color:#e8f4ff;font-size:21px
+}
+#github #deckNav button:hover {border-color:#a8d7ff;background-color:#222f4c}
+#github #gitRepos[data-layout=stack] {border:0;touch-action:pan-y pinch-zoom}
+#github .deck-shell {position:relative;isolation:isolate;min-width:0;padding-bottom:12px}
+#github .deck-shell:before {
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 75% 38%,#6a50e947,transparent 63%),radial-gradient(ellipse at 18% 60%,#167ed138,transparent 60%)
+}
+#github #gitRepos .deck-shell .repo {
+ position:relative;z-index:5;display:grid;grid-template-columns:auto 1fr auto;gap:18px;
+ grid-template-areas:'mark lang stats' 'info info info' 'stamp stamp action';
+ min-height:300px;align-content:space-between;padding:clamp(22px,3.5vw,52px);
+ border:1px solid #d0e5ff57;border-top-color:#e8f6ff99;border-radius:30px;
+ background:radial-gradient(ellipse at 98% 0,#7b89cc33,transparent 60%),linear-gradient(127deg,#24334bee,#10182aeb 58%,#1b1a35ed);
+ box-shadow:inset 0 1px 1px #ffffff26,0 16px 30px #02051366;
+}
+#github .deck-shell .repo-mark {grid-area:mark}
+#github .deck-shell .repo-lang {grid-area:lang;min-width:0}
+#github .deck-shell .repo-meta {grid-area:stats}
+#github .deck-shell .repo-info {grid-area:info}
+#github .deck-shell h4 {font-size:clamp(1.55rem,3.1vw,3.3rem);letter-spacing:-.045em;line-height:1.15}
+#github .deck-shell .repo-desc {font-size:clamp(1rem,1.25vw,1.2rem);max-width:72ch;margin-top:12px;color:#d0dbee}
+#github .deck-shell .repo-date {grid-area:stamp}
+#github .deck-shell .repo-date .cosmic-sr {position:static;clip-path:none;width:auto;height:auto;margin-right:.32em}
+#github .deck-shell .repo-arrow {
+ grid-area:action;display:flex;align-items:center;justify-content:center;gap:9px;
+ justify-self:end;border-radius:30px;background:#e4efff;color:#111c32;
+ padding:12px 19px;min-height:46px;font:550 1rem var(--vr-font)
+}
+#github .deck-shell .repo-arrow:empty {display:none}
+#github .deck-shell .repo-arrow:hover {background:white}
+#github .deck-tab {
+ display:flex;align-items:center;gap:14px;position:relative;z-index:calc(5 - var(--step));
+ width:calc(100% - var(--step)*6%);margin:-32px auto 0;padding:48px clamp(18px,3vw,42px) 16px;
+ border-radius:0 0 25px 25px;border:1px solid #c5dcff42;
+ color:#e7f0ff;background:linear-gradient(108deg,#526f9747,#56609220),#111a30e6;
+ box-shadow:inset 0 -1px 1px #badeff21,0 10px 24px #0004;
+ font:520 1.03rem/1.4 var(--vr-font);text-align:left;
+}
+#github .deck-tab:before {content:'';width:9px;height:9px;border-radius:50%;background:var(--language);flex:none}
+#github .deck-tab .deck-name {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#github .deck-code {font-size:.88rem;color:#c7d6ed}
+#github .deck-tab svg {flex:none;transform:rotate(-45deg)}
+#github .deck-tab:is(:hover,:focus-visible) {background-color:#293758;border-color:#a6ceff}
+#github .deck-tab:focus-visible {outline-offset:-3px}
+@media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){
+ #github .deck-tab,#github #gitRepos .deck-shell .repo {backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-flux-motion=on] #github .deck-shell .repo {animation:repo-open .34s var(--flux-cinema)}
+ html[data-flux-motion=on] #github .deck-tab {transition:background-color .24s,border-color .24s}
+ @keyframes repo-open {from{opacity:.76;transform:translateY(9px) scale(.993)}to{opacity:1;transform:none}}
+}
+@media(max-width:650px){
+ #github #gitRepos .deck-shell .repo {grid-template-columns:1fr auto;grid-template-areas:'lang stats' 'info info' 'stamp stamp' 'action action';border-radius:22px;gap:16px;padding:20px}
+ #github .deck-shell .repo-mark,#github .deck-code {display:none}
+ #github .deck-shell .repo-arrow {width:100%;box-sizing:border-box}
+ #github .deck-tab {width:calc(100% - var(--step)*4%);padding-inline:16px;gap:10px;font-size:.94rem}
+ #github .repo-heading {flex-wrap:wrap}
+ #github #gitReset:not([hidden]) {flex-basis:100%;text-align:left}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #github #gitRepos .deck-shell .repo,#github .deck-tab {background:#131e32;border-color:#adc6eb}
+}
