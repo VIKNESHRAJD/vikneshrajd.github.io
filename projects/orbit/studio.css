@@ -190,3 +190,47 @@ html[data-vr-theme] body.cosmic>header,html[data-vr-theme] body.cosmic>header.co
  html[data-vr-theme] body.cosmic>header,html[data-vr-theme] body.cosmic>header.compact,.cosmic #mobileNav,.cosmic #experienceSettings,.cosmic #chatDialog,.project-plus,.fx-secondary{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(prefers-reduced-motion:reduce){.cosmic :is(.pill,.orb-btn,.quiet),.project-plus,.fx-secondary{transition:none!important}}
+
+/* V7.2.0 FLUX — compositor-friendly motion, native scrolling and LUCENT intact. */
+:root{--flux-spring:cubic-bezier(.2,.85,.24,1);--flux-cinema:cubic-bezier(.22,1,.36,1)}
+.cosmic header nav{position:relative}
+.cosmic header nav.flux-nav-active a[aria-current=location]:after{opacity:0}
+.cosmic header nav.flux-nav-active:after{
+ content:"";position:absolute;left:0;bottom:0;width:var(--flux-nav-w,0px);height:2px;
+ transform:translateX(var(--flux-nav-x,0px));border-radius:2px;pointer-events:none;
+ background:linear-gradient(90deg,#80c9ff,#c4a8ff);box-shadow:0 0 9px #a2a5ff85
+}
+html[data-flux-motion=on] .cosmic header nav:after{transition:transform .38s var(--flux-spring),width .38s var(--flux-spring)}
+html[data-flux-motion=on] .cosmic #readingProgress{transition:transform .12s linear}
+html[data-flux-depth=on] .cosmic #projects .project-photo{
+ transform:scale(1.085);translate:0 var(--flux-depth,0px);
+ transition:transform .85s var(--flux-cinema)
+}
+html[data-flux-depth=on] .cosmic #projects .project:is(:hover,:focus-visible) .project-photo{transform:scale(1.13)}
+html[data-flux-depth=on] .cosmic #projects .project-plus{
+ translate:var(--flux-mx,0px) var(--flux-my,0px);
+ transition:translate .25s var(--flux-spring),rotate .35s var(--flux-spring),background .25s,border-color .25s,box-shadow .25s
+}
+@media(hover:hover) and (pointer:fine){
+ html[data-flux-glass=on] .cosmic #projects .project:hover .project-plus{
+  box-shadow:inset 0 1px 2px #e9f5ff77,0 0 18px #89beff32
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ /* Existing same-origin View Transitions remain native; no link interceptions. */
+ ::view-transition-old(root){animation:flux-depart .24s ease-in both}
+ ::view-transition-new(root){animation:flux-arrive .44s var(--flux-cinema) both}
+ @keyframes flux-depart{to{opacity:0;transform:translateY(-5px) scale(.995)}}
+ @keyframes flux-arrive{from{opacity:.45;transform:translateY(12px) scale(1.005)}to{opacity:1;transform:none}}
+}
+html[data-flux-motion=off] .cosmic #projects .project-photo,
+html[data-flux-motion=off] .cosmic #projects .project-plus{transform:none;translate:none;rotate:none;transition:none!important}
+html[data-flux-motion=off] .cosmic header nav:after,
+html[data-flux-motion=off] .cosmic #readingProgress{transition:none!important}
+html[data-flux-motion=off]::view-transition-group(*),
+html[data-flux-motion=off]::view-transition-old(*),
+html[data-flux-motion=off]::view-transition-new(*){animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ .cosmic #projects .project-photo,.cosmic #projects .project-plus{transform:none!important;translate:none!important;rotate:none!important;transition:none!important}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
