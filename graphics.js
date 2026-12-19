@@ -44,7 +44,7 @@ void main(){
  else if(uMaterial<2.5){material=mix(vec3(.53,.25,.24),vec3(.91,.70,.63),vTone);if(p.y>.30)material=mix(material,vec3(.83,.66,.54),.5);}
  else if(uMaterial<3.5){float radial=length(p.xz);material=radial>.24?vec3(.77,.79,.72):mix(vec3(.24,.64,.57),vec3(.88,.48,.25),step(.5,fract(p.y*5.5+.5)));}
  else if(uMaterial<4.5){material=vec3(.79,.73,.60);if(abs(p.x)<.40&&p.y<-.02&&p.y>-.62&&p.z>.38)material=mix(vec3(.10,.20,.17),vec3(.52,.79,.56),vTone);}
- else if(uMaterial<5.5){material=mix(vec3(.95,.68,.36),vec3(.48,.70,.98),smoothstep(.12,.85,length(p)));}
+ else if(uMaterial<5.5){material=mix(vec3(1.,.89,.61),vec3(.85,.32,.075),smoothstep(.12,.85,length(p)));}
  else {material=mix(vec3(.28,.34,.40),vec3(.75,.77,.72),vTone);if(p.y>.05&&p.y<.13)material=vec3(.83,.54,.24);}
  col=material*(.45+.55*vLight);float coverage=(1.0-smoothstep(.38,1.0,r))*(.25+.70*vTone);gl_FragColor=vec4(col,coverage);return;
  }

@@ -588,7 +588,7 @@ html.vr-star-root body.cosmic #vr-stars {
 [data-hero-scene=dna] #home .hero-art {--rim:203,143,255;--halo:124,82,243}
 [data-hero-scene=mac] #home .hero-art {--rim:255,207,148;--halo:173,110,74}
 [data-hero-scene=mainframe] #home .hero-art {--rim:95,244,217;--halo:31,142,161}
-[data-hero-scene=galaxy] #home .hero-art {--rim:156,186,255;--halo:154,83,242}
+[data-hero-scene=blackhole] #home .hero-art {--rim:156,186,255;--halo:154,83,242}
 .cosmic #home .hero-art {
  background:radial-gradient(ellipse 43% 49% at 53% 46%,rgba(var(--rim),.14),transparent),
  radial-gradient(ellipse 40% 40% at 64% 66%,rgba(var(--halo),.18),transparent)
@@ -653,3 +653,9 @@ body.cosmic main :is(h1,h2) {font-family:"New York", "Iowan Old Style", Georgia,
 body.cosmic main h1 em {font-style:italic;font-weight:400}
 body.cosmic main :is(h3,h4) {font-family:OrbitDisplay,system-ui,sans-serif!important;font-weight:650;letter-spacing:-.035em}
 body.cosmic :is(.eyebrow,.kicker,.shape-label) {font-family:ui-monospace,SFMono-Regular,monospace!important;letter-spacing:.12em}
+
+/* DIMENSION — original procedural surfaces layered over the morph engine. */
+.cosmic #dimensionCanvas {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0}
+.cosmic #home .hero-art {background:radial-gradient(ellipse at 55% 50%,rgba(var(--rim),.085),transparent 69%)}
+[data-hero-scene=blackhole] #home .hero-art {--rim:255,166,79;--halo:153,74,25}
+[data-hero-scene=blackhole] #home #heroCanvas {filter:brightness(1.18)}

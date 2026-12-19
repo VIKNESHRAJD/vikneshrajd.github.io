@@ -1,7 +1,7 @@
 import {initGitHub} from './github-sync.js?v=7.4.2';
-import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=3.1.1';
+import {buildScene,sceneOrder,sceneGroups,sceneNames,sceneTints,SCENE_SECONDS,nextScene,pose} from './scene-geometry.js?v=7.6.3';
 import {initAssistant} from './assistant.js?v=7.5.1';
-import {makeGPU,getLibraryStatus} from './graphics.js?v=7.6.2';
+import {makeGPU,getLibraryStatus} from './graphics.js?v=7.6.3';
 import {portraitPoints} from './portrait.js?v=3.1.1';
 import {createUniverse} from './universe.js?v=7.5.0';
 'use strict';
@@ -205,7 +205,7 @@ function showDetails(p){const c=$('detailContent');c.replaceChildren(el('p','eye
 for(const [name,list] of skills){const b=el('article','skill');b.append(el('h3','',name),tags(list));$('skillsGrid').append(b)}
 // Seeded geometry: original point clouds, no external graphics dependencies.
 let seed=123456;function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}const tau=Math.PI*2;
-function shape(name,n){if(name==='portrait')return portraitPoints(n);if(['brain','dna','mac','mainframe','galaxy'].includes(name))return buildScene(name,n);const out=[];for(let i=0;i<n;i++){let x,y,z;const a=rand()*tau,b=Math.acos(2*rand()-1),r=.8+rand()*.2;
+function shape(name,n){if(name==='portrait')return portraitPoints(n);if(['brain','dna','mac','mainframe','blackhole'].includes(name))return buildScene(name,n);const out=[];for(let i=0;i<n;i++){let x,y,z;const a=rand()*tau,b=Math.acos(2*rand()-1),r=.8+rand()*.2;
  if(name==='wave'){x=(rand()-.5)*2.1;z=(rand()-.5)*1.2;y=Math.sin(x*10+z*6)*(.12+.36*Math.exp(-x*x*2))+(rand()-.5)*.12}
  else if(name==='grid'){x=(Math.floor(rand()*19)/18-.5)*1.8;y=(Math.floor(rand()*15)/14-.5)*1.5;z=Math.sin(x*6+y*5)*.25+(rand()-.5)*.1}
  else if(name==='network'){const hubs=[[0,0,0],[-.65,.35,.4],[.7,.4,-.2],[-.5,-.6,-.2],[.45,-.55,.5],[0,.6,.4]];const h=hubs[i%hubs.length];x=h[0]+Math.sin(b)*Math.cos(a)*r*.32;y=h[1]+Math.cos(b)*r*.32;z=h[2]+Math.sin(b)*Math.sin(a)*r*.32}
@@ -213,7 +213,7 @@ function shape(name,n){if(name==='portrait')return portraitPoints(n);if(['brain'
  out.push([x,y,z,.35+rand()*.65,1])}return out}
 function setup(canvas){const ctx=canvas.getContext('2d');let w=0,h=0,d=1;return {ctx,resize(){const nw=canvas.clientWidth,nh=canvas.clientHeight,nd=Math.min(devicePixelRatio||1,2);if(nw!==w||nh!==h||nd!==d){w=nw;h=nh;d=nd;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}return [w,h]}}}
 function project(v,ang,tilt,scale,cx,cy){const co=Math.cos(ang),si=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt),x=v[0]*co-v[2]*si,z=v[0]*si+v[2]*co,y=v[1]*ct-z*st,zz=v[1]*st+z*ct;const perspective=3.5/(3.5-zz);return [cx+x*scale*perspective,cy+y*scale*perspective,zz,perspective]}
-function materiaColor(v,m){const [x,y,z,,tone=1]=v;let c;const mix=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);if(m===1)c=mix([51,36,31],[232,176,140],Math.max(0,Math.min(1,(tone-.12)/.73)));else if(m===2)c=mix([135,64,61],[232,179,161],tone);else if(m===3)c=Math.hypot(x,z)>.24?[196,201,184]:Math.sin(y*34)>0?[61,163,145]:[224,122,64];else if(m===4)c=Math.abs(x)<.4&&y<-.02&&y>-.62&&z>.38?[60,105,80]:[201,186,153];else if(m===5)c=mix([242,173,92],[122,179,250],Math.min(1,Math.hypot(x,y,z)));else c=mix([71,87,102],[191,196,184],tone);return c.map(n=>Math.round(n)).join(',')}
+function materiaColor(v,m){const [x,y,z,,tone=1]=v;let c;const mix=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);if(m===1)c=mix([51,36,31],[232,176,140],Math.max(0,Math.min(1,(tone-.12)/.73)));else if(m===2)c=mix([135,64,61],[232,179,161],tone);else if(m===3)c=Math.hypot(x,z)>.24?[196,201,184]:Math.sin(y*34)>0?[61,163,145]:[224,122,64];else if(m===4)c=Math.abs(x)<.4&&y<-.02&&y>-.62&&z>.38?[60,105,80]:[201,186,153];else if(m===5)c=mix([255,227,156],[217,82,19],Math.min(1,Math.hypot(x,y,z)));else c=mix([71,87,102],[191,196,184],tone);return c.map(n=>Math.round(n)).join(',')}
 function drawCloud(engine,points,angle,tilt=.12,offset=.5,zoom=1,portrait=false,tint=null,material=0){const [w,h]=engine.resize();if(!w||!h)return;const c=engine.ctx,scale=Math.min(w*.35,h*.41)*zoom;c.clearRect(0,0,w,h);const cx=w*.53,cy=h*offset,front=tint?tint.map(v=>Math.round(255*(v*.45+.55))).join(','):'210,228,255',back=tint?tint.map(v=>Math.round(255*(v*.78+.22))).join(','):'111,156,228';let lastRgb;for(const v of points){const [x,y,z,p]=project(v,angle,tilt,scale,cx,cy);const alpha=portrait?Math.min(1,(v[4]??1)*(.85+v[3]*.25)):Math.max(.09,Math.min(.95,(z+1.35)/2.5*v[3]*(tint?1.65:1)))*(v[4]??1);const rgb=z>0?front:back;const colour=material?materiaColor(v,material):portrait?(engine.ctx.canvas.id==='heroCanvas'?(x<cx&&y<cy?'213,235,255':x>cx?'178,191,255':'156,207,255'):'174,208,255'):rgb;if(colour!==lastRgb){c.fillStyle='rgb('+colour+')';lastRgb=colour}c.globalAlpha=alpha;const s=(portrait?(1.25+v[3]*.95):(.65+v[3]*.9))*p;c.fillRect(x,y,s,s)}c.globalAlpha=1}
 function engine(id){const gpu=makeGPU($(id));return gpu&&!gpu.failed?{gpu}:setup($(id))}
 // NEBULA shares the existing frame clock. No extra animation loop.
@@ -245,8 +245,28 @@ function adaptResolution(elapsed){
  slowFrames=Math.max(0,slowFrames+(elapsed>29?1:-1));
  if(slowFrames>=32){dprCap=1.2;slowFrames=0}
 }
-const heroEngine=engine('heroCanvas'),heroShapes=['portrait','brain','dna','mac','galaxy','mainframe'],heroLabels=['IDENTITY','INTELLIGENCE','GENOMICS','SYSTEMS','DISCOVERY'],count=efficient?5000:prefs.quality==='high'?24000:constrained?8000:innerWidth<600?10500:24000;
+const heroEngine=engine('heroCanvas'),heroShapes=['portrait','brain','dna','mac','blackhole','mainframe'],heroLabels=['IDENTITY','INTELLIGENCE','GENOMICS','SYSTEMS','DISCOVERY'],count=efficient?5000:prefs.quality==='high'?24000:constrained?8000:innerWidth<600?10500:24000;
 const clouds=heroShapes.map(s=>shape(s,count)),heroTints=sceneTints;
+// Surface models are loaded separately so the existing particle engine stays usable.
+const surfaceCanvas=$('dimensionCanvas');
+let surface=null,surfaceIndex=-1,surfaceStart=0,previousSurface=-1,lastParticleGoal=null;
+if(surfaceCanvas&&!new URLSearchParams(location.search).has('renderer')){
+ import('./projects/orbit/dimension.js?v=7.6.3').then(({createDimension})=>{
+  surface=createDimension(surfaceCanvas,portraitPoints(24000));
+  surfaceCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();surface=null;surfaceCanvas.style.opacity='0';$('heroCanvas').style.opacity='1'});
+ }).catch(()=>{surface=null});
+}
+function renderSurface(index,time,angle,tilt,scale,paused,rebuilding){
+ if(!surface)return 0;
+ if(index!==surfaceIndex||rebuilding){previousSurface=surfaceIndex;surfaceIndex=index;surfaceStart=time}
+ const elapsed=time-surfaceStart,departing=!paused&&!rebuilding&&previousSurface>=0&&elapsed<.22;
+ const blend=departing?Math.max(0,1-elapsed/.22):rebuilding?0:paused?1:Math.min(1,Math.max(0,(elapsed-1.35)/.6));
+ try{
+  if(blend>0)surface.draw(departing?previousSurface:index,{angle,tilt,scale,time,dpr:dprCap});
+  surfaceCanvas.style.opacity=String(blend);$('heroCanvas').style.opacity=String(1-blend);return departing?0:blend;
+ }catch(e){console.warn('Surface fallback:',e.message);surface=null;surfaceCanvas.style.opacity='0';$('heroCanvas').style.opacity='1';return 0}
+}
+
 let heroPoints=clouds[0].map(v=>v.slice()),lastShape=0,selectedShape=null,paused=reduced,px=0,py=0,sx=0,sy=0,clock=0,heroClock=0,autoStart=0,autoOrigin=0,rebuildUntil=0;
 const shapeControls=$('shapeControls');
 function autoUI(){const enabled=selectedShape===null;$('autoMorph').setAttribute('aria-pressed',String(enabled));$('autoMorph').textContent=enabled?'Auto morph: on':'Auto morph: off'}
@@ -328,4 +348,4 @@ initAssistant();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 initGitHub();
 let heroVisible=true,mindVisible=false;const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.target.id==='home')heroVisible=e.isIntersecting;if(e.target.id==='mind')mindVisible=e.isIntersecting}));io.observe($('home'));io.observe($('mind'));
-let last=0;function frame(ms){requestAnimationFrame(frame);if(document.hidden||(!heroVisible&&!mindVisible&&!$('storyDialog').open)){last=ms;return}if(ms-last<(paused?100:efficient?40:constrained?30:heroEngine.gpu?15:30))return;if(heroVisible&&heroEngine.gpu&&!paused&&!document.querySelector('dialog[open]'))adaptResolution(ms-last);const dt=Math.min(.08,(ms-last)/1000||0);last=ms;if(!paused)clock+=dt;const t=clock;if(heroVisible&&!document.querySelector('dialog[open]')){if(!paused)heroClock+=dt;const ht=heroClock;const index=selectedShape??nextScene(autoOrigin,ht-autoStart);if(index!==lastShape){lastShape=index;syncShape(index)}const ease=1-Math.exp(-dt*4.1);sx+=(px-sx)*ease;sy+=(py-sy)*ease;atmosphere(ht);const isPortrait=index===0,goal=ht<rebuildUntil?scatter:clouds[index],{angle,tilt,scale:zoom}=pose(index,ht,sx,sy,!paused);const progress=selectedShape===null?((ht-autoStart)%SCENE_SECONDS)/SCENE_SECONDS:1;$('sceneProgress').style.transform=`scaleX(${progress})`;if(heroEngine.gpu)heroEngine.gpu.cloud(goal,{material:index+1,nebula:true,dprCap,angle,tilt,t:ht,motion:!paused,tint:heroTints[index],size:isPortrait?(innerWidth<600?2.7:3.2):(innerWidth<600?2.5:3.0),scale:zoom,duration:ht<rebuildUntil?.8:1.65});else{if(paused){heroPoints=goal.map(v=>v.slice());}else for(let i=0;i<count;i++)for(const j of [0,1,2,4])heroPoints[i][j]+=(goal[i][j]-heroPoints[i][j])*(1-Math.exp(-dt*3.5));drawCloud(heroEngine,heroPoints,angle,tilt,.5,zoom,isPortrait,heroTints[index],index+1)}}if(mindVisible&&!$('storyDialog').open){universe.draw(dt,t,paused)}if($('storyDialog').open)drawStory(dt);const mode=heroEngine.gpu?.mode||'Canvas 2D fallback';const status=mode+' · '+count.toLocaleString()+' points';if($('rendererStatus').textContent!==status)$('rendererStatus').textContent=status;$('rendererStatus').title=getLibraryStatus()==='unavailable'?'Three.js unavailable; using native WebGL.':mode;document.documentElement.dataset.graphics=mode}requestAnimationFrame(frame);window.addEventListener('resize',()=>universe.draw(0,clock,paused));universe.draw(0,clock,paused);
+let last=0;function frame(ms){requestAnimationFrame(frame);if(document.hidden||(!heroVisible&&!mindVisible&&!$('storyDialog').open)){last=ms;return}if(ms-last<(paused?100:efficient?40:constrained?30:heroEngine.gpu?15:30))return;if(heroVisible&&heroEngine.gpu&&!paused&&!document.querySelector('dialog[open]'))adaptResolution(ms-last);const dt=Math.min(.08,(ms-last)/1000||0);last=ms;if(!paused)clock+=dt;const t=clock;if(heroVisible&&!document.querySelector('dialog[open]')){if(!paused)heroClock+=dt;const ht=heroClock;const index=selectedShape??nextScene(autoOrigin,ht-autoStart);if(index!==lastShape){lastShape=index;syncShape(index)}const ease=1-Math.exp(-dt*4.1);sx+=(px-sx)*ease;sy+=(py-sy)*ease;atmosphere(ht);const isPortrait=index===0,goal=ht<rebuildUntil?scatter:clouds[index],{angle,tilt,scale:zoom}=pose(index,ht,sx,sy,!paused);const progress=selectedShape===null?((ht-autoStart)%SCENE_SECONDS)/SCENE_SECONDS:1;$('sceneProgress').style.transform=`scaleX(${progress})`;const coverage=renderSurface(index,ht,angle,tilt,zoom,paused,ht<rebuildUntil);if(heroEngine.gpu){if(coverage<1||lastParticleGoal!==goal){lastParticleGoal=goal;heroEngine.gpu.cloud(goal,{material:index+1,nebula:true,dprCap,angle,tilt,t:ht,motion:!paused,tint:heroTints[index],size:isPortrait?(innerWidth<600?2.7:3.2):(innerWidth<600?2.5:3.0),scale:zoom,duration:ht<rebuildUntil?.8:1.65})}}else{if(paused){heroPoints=goal.map(v=>v.slice());}else for(let i=0;i<count;i++)for(const j of [0,1,2,4])heroPoints[i][j]+=(goal[i][j]-heroPoints[i][j])*(1-Math.exp(-dt*3.5));drawCloud(heroEngine,heroPoints,angle,tilt,.5,zoom,isPortrait,heroTints[index],index+1)}}if(mindVisible&&!$('storyDialog').open){universe.draw(dt,t,paused)}if($('storyDialog').open)drawStory(dt);const mode=surface?'DIMENSION / Three.js':heroEngine.gpu?.mode||'Canvas 2D fallback';const status=mode+' · '+count.toLocaleString()+' points';if($('rendererStatus').textContent!==status)$('rendererStatus').textContent=status;$('rendererStatus').title=getLibraryStatus()==='unavailable'?'Three.js unavailable; using native WebGL.':mode;document.documentElement.dataset.graphics=mode}requestAnimationFrame(frame);window.addEventListener('resize',()=>universe.draw(0,clock,paused));universe.draw(0,clock,paused);

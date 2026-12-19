@@ -7,7 +7,7 @@ assert.deepEqual(sceneOrder.map(i=>sceneGroups[i]),[0,1,2,3,3,4]);
 for(const start of sceneOrder)for(let j=0;j<12;j++){
  const i=sceneOrder[(sceneOrder.indexOf(start)+j)%6];assert.equal(nextScene(start,j*SCENE_SECONDS),i);assert.equal(nextScene(start,(j+1)*SCENE_SECONDS-.001),i);
 }
-for(const n of [1000,5000,9000,24000])for(const name of ['brain','dna','mac','mainframe','galaxy']){
+for(const n of [1000,5000,9000,24000])for(const name of ['brain','dna','mac','mainframe','blackhole']){
  const cloud=buildScene(name,n);assert.equal(cloud.length,n);
  assert(cloud.every(p=>p.length===5&&p.every(Number.isFinite)&&p[3]>=0&&p[3]<=1&&p[4]>=0&&p[4]<=1&&Math.max(...p.slice(0,3).map(Math.abs))<1.5));
 }

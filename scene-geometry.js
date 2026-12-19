@@ -3,16 +3,16 @@ const TAU=2*Math.PI;
 function rng(s){return ()=>((s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296)}
 export const sceneOrder=[0,1,2,3,5,4];
 export const sceneGroups=[0,1,2,3,4,3];
-export const sceneNames=['Personal portrait','Human brain','B-form DNA · 23 base pairs','1984-inspired Macintosh','Spiral galaxy','Vintage mainframe data centre'];
-export const sceneTints=[[.64,.79,1],[.46,.66,1],[.62,.45,1],[.83,.73,.51],[.42,.66,1],[.32,.83,.78]];
+export const sceneNames=['Personal portrait','Human brain','B-form DNA · 23 base pairs','1984-inspired Macintosh','Gargantua · Black hole','Vintage mainframe data centre'];
+export const sceneTints=[[.64,.79,1],[.46,.66,1],[.62,.45,1],[.83,.73,.51],[1,.61,.24],[.32,.83,.78]];
 export const SCENE_SECONDS=9;
 export function nextScene(start,elapsed){return sceneOrder[(sceneOrder.indexOf(start)+Math.floor(Math.max(0,elapsed)/SCENE_SECONDS))%sceneOrder.length]}
 export function pose(index,t,px=0,py=0,motion=true){
- const a=[0,.12,.24,.24,.12,.23][index], tilt=[0,.03,-.06,-.10,-.40,-.07][index];
- return {angle:a+(motion?Math.sin(t*.39)*[.085,.24,.6,.19,.55,.18][index]+px*.37:0),tilt:tilt+(motion?py*.23:0),scale:[.95,.89,.97,.96,.90,.88][index]};
+ const a=[0,.12,.24,.24,.12,.23][index], tilt=[0,.03,-.06,-.10,0,-.07][index];
+ return {angle:a+(motion?Math.sin(t*.39)*[.085,.24,.6,.19,.08,.18][index]+px*.37:0),tilt:tilt+(motion?py*.23:0),scale:[.95,.89,.97,.96,.90,.88][index]};
 }
 export function buildScene(name,n){
- const rand=rng(({brain:18,dna:21,mac:84,mainframe:64,galaxy:42})[name]||1), out=[];
+ const rand=rng(({brain:18,dna:21,mac:84,mainframe:64,blackhole:42})[name]||1), out=[];
  const range=(a,b)=>a+(b-a)*rand(), pick=()=>rand()<.5?-1:1, gaussian=()=>Math.sqrt(-2*Math.log(Math.max(1e-9,rand())))*Math.cos(TAU*rand());
  const point=(x,y,z,tone=1)=>out.push([x,y,z,.35+.65*rand(),Math.max(.025,Math.min(1,tone))]);
  const count=(p)=>Math.floor(n*p);
@@ -75,8 +75,13 @@ export function buildScene(name,n){
   box(-.65,.82,.59,.95,.13,.54,count(.045),.56);box(-.99,.96,.55,.09,.28,.35,count(.018),.55);box(-.31,.96,.55,.09,.28,.35,count(.018),.55);
   box(-.72,.53,.54,.43,.42,.39,count(.034),.49,false);frame(-.72,.53,.75,.43,.42,count(.014),.93);frame(-.72,.51,.77,.32,.25,count(.013),.92);rect(-.72,.51,.765,.30,.23,count(.008),.17);
   for(let i=0;i<16;i++)rect(-.99+(i%8)*.081,.77,.70+Math.floor(i/8)*.025,.035,.017,count(.0017),.86);
- }else if(name==='galaxy'){
-  for(let i=0;i<n;i++){let x,y,z,tone;const r=rand();if(r<.23){const a=rand()*TAU,rr=Math.abs(gaussian())*.20;x=rr*Math.cos(a);z=rr*Math.sin(a);y=gaussian()*.085;tone=range(.8,1)}else{let rad=.10+Math.pow(rand(),.72)*1.14;let a=(i%3)*TAU/3+rad*5.2+gaussian()*(.14+.13*rad);x=rad*Math.cos(a);z=rad*Math.sin(a);y=gaussian()*(.038+.035*(1-rad/1.24));tone=range(.24,.93)*(1-.25*rad)}point(x,y*.84+z*.53,z*.84-y*.53,tone)}
+ }else if(name==='blackhole'){
+  for(let i=0;i<n;i++){
+   const a=rand()*TAU;
+   if(i%3===0){const r=.48+range(-.012,.035);point(r*Math.cos(a),r*Math.sin(a),.04+range(-.01,.01),range(.75,1))}
+   else if(i%3===1){const r=range(.58,.83);point(r*Math.cos(a),r*Math.sin(a)*.91,range(-.09,.09),range(.45,.86))}
+   else{const r=range(.51,1.28);point(r*Math.cos(a),r*Math.sin(a)*.13,range(-.08,.08)+r*Math.sin(a)*.35,range(.38,1))}
+  }
  }else return null;
  // Exact equal point counts for GPU morph attributes. Shuffle to avoid spatial-order streaks.
  const original=out.length;if(!original)throw Error('Empty geometry');while(out.length<n){let p=out[Math.floor(rand()*original)];point(p[0]+range(-.004,.004),p[1]+range(-.004,.004),p[2]+range(-.004,.004),p[4])}
