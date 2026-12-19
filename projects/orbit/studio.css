@@ -646,3 +646,10 @@ body.cosmic :is(header,main,footer,#mobileNav) :is(h1,h2) {
  text-shadow:0 1px 0 #ffffff38,0 4px 20px #a9c8ee24;
 }
 @media(prefers-contrast:more){body.cosmic :is(header,main,footer,#mobileNav) :is(h1,h2){text-shadow:none}}
+
+/* MATERIA: editorial serif display, existing locally hosted interface font. */
+body.cosmic {font-family:OrbitDisplay,system-ui,sans-serif!important}
+body.cosmic main :is(h1,h2) {font-family:"New York", "Iowan Old Style", Georgia,serif!important;font-weight:500!important;letter-spacing:-.045em!important;line-height:1.06;text-shadow:none!important}
+body.cosmic main h1 em {font-style:italic;font-weight:400}
+body.cosmic main :is(h3,h4) {font-family:OrbitDisplay,system-ui,sans-serif!important;font-weight:650;letter-spacing:-.035em}
+body.cosmic :is(.eyebrow,.kicker,.shape-label) {font-family:ui-monospace,SFMono-Regular,monospace!important;letter-spacing:.12em}
