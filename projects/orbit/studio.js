@@ -9,51 +9,114 @@ toggle.innerHTML='<span class="fx-bars" aria-hidden="true"><i></i><i></i><i></i>
 const slot=$('#fxSlot');
 if(slot)slot.append(toggle);
 else{toggle.classList.add('fx-secondary');document.body.append(toggle)}
-let enabled=true,ctx,output,previous=0;
-try{enabled=localStorage.getItem('vr.sound')!=='off'}catch{}
-try{previous=Number(sessionStorage.getItem('vr.lastPitch'))||0}catch{}
+// V7.3.0 RESONANCE — original procedural signals, no audio downloads.
+const read=(store,name,fallback)=>{try{return store().getItem(name)??fallback}catch{return fallback}};
+const local=()=>localStorage,session=()=>sessionStorage;
+const write=(store,name,value)=>{try{store().setItem(name,String(value))}catch{}};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const level=value=>value!==''&&value!=null&&Number.isFinite(Number(value))?clamp(Number(value),0,1):.72;
+let enabled=read(local,'vr.sound','on')!=='off',volume=level(read(local,'vr.soundVolume','.72'));
+let spatial=read(local,'vr.soundSpatial','on')!=='off',ctx,output;
+let previous=Number(read(session,'vr.lastPitch','0'))||0;
+const voices=new Set();
+const options=document.createElement('button');
+options.type='button';options.className='res-options'+(slot?'':' res-options-secondary');
+options.setAttribute('aria-label','Sound settings');options.setAttribute('aria-haspopup','dialog');
+options.title='Sound settings';
+options.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#151a2b"/><circle cx="15" cy="12" r="2" fill="#151a2b"/><circle cx="10" cy="18" r="2" fill="#151a2b"/></svg>';
+(slot||document.body).append(options);
+const mixer=document.createElement('dialog');
+mixer.id='resMixer';mixer.setAttribute('aria-labelledby','resMixerTitle');
+mixer.innerHTML='<div class="res-mixer-head"><h2 id="resMixerTitle">Sound settings</h2><button type="button" class="res-done" aria-label="Close sound settings">×</button></div><p>Interaction sounds only. Narration and voice settings stay separate.</p><label class="res-row"><span>Click sounds</span><input id="resEnabled" type="checkbox"></label><label class="res-volume" for="resVolume"><span>Volume <output id="resLevel"></output></span><input type="range" id="resVolume" min="0" max="100" step="1"></label><label class="res-row"><span>Stereo positioning</span><input id="resSpatial" type="checkbox"></label><div class="res-mixer-foot"><button type="button" id="resPreview">Play test sound</button></div>';
+document.body.append(mixer);
+const volumeInput=$('#resVolume'),enabledInput=$('#resEnabled'),spatialInput=$('#resSpatial'),preview=$('#resPreview');
 const sync=()=>{
  toggle.setAttribute('aria-pressed',String(enabled));
  toggle.title=enabled?'Mute click sounds':'Enable click sounds';
  toggle.lastElementChild.textContent=enabled?'Sound on':'Sound off';
+ enabledInput.checked=enabled;spatialInput.checked=spatial;
+ volumeInput.value=String(Math.round(volume*100));$('#resLevel').textContent=volumeInput.value+'%';
+ preview.disabled=!enabled||volume===0;
+ if(output&&ctx){output.gain.cancelScheduledValues(ctx.currentTime);output.gain.setValueAtTime(enabled?volume:0,ctx.currentTime)}
 };
+function silence(){for(const voice of [...voices])voice.stop()}
+function setEnabled(value){enabled=value;write(local,'vr.sound',enabled?'on':'off');if(!enabled)silence();sync()}
 sync();
-// Each control has a motif, each physical click gets a new first note.
+options.addEventListener('click',()=>{if(!mixer.open)mixer.showModal()});
+mixer.querySelector('.res-done').addEventListener('click',()=>mixer.close());
+mixer.addEventListener('close',()=>options.focus({preventScroll:true}));
+enabledInput.addEventListener('change',()=>{setEnabled(enabledInput.checked);if(enabled)sound('toggle')});
+volumeInput.addEventListener('input',()=>{volume=level(Number(volumeInput.value)/100);write(local,'vr.soundVolume',volume);if(volume===0)silence();sync()});
+spatialInput.addEventListener('change',()=>{spatial=spatialInput.checked;write(local,'vr.soundSpatial',spatial?'on':'off');sync()});
+// Notes, waveform, envelope length, note spacing, level: 26 recognisable families.
 const motifs={
- nav:[440,659],play:[392,587,784],work:[523,659,784],out:[659,988],
- next:[523,784,1046],prev:[784,523,392],open:[330,494,659],close:[494,330],
- contact:[494,740,988],tap:[360],toggle:[523,659,784],form:[466,699],
- filter:[554,740],chat:[392,523,880],settings:[330,440],pause:[587,392],
- send:[440,880,1108],copy:[784,1175],star:[587,880,1174]
+ nav:[[440,659],'triangle',.115,.039,.062],play:[[392,587,784],'sine',.155,.045,.070],
+ work:[[523,659,784],'triangle',.135,.042,.065],out:[[659,988],'sine',.125,.058,.063],
+ next:[[523,784,1046],'sine',.12,.035,.065],prev:[[784,523,392],'sine',.12,.039,.065],
+ open:[[330,494,659],'sine',.145,.037,.072],close:[[494,330],'triangle',.105,.048,.063],
+ contact:[[494,740,988],'sine',.145,.045,.065],tap:[[360],'triangle',.072,.032,.040],
+ toggle:[[523,659,880],'sine',.105,.030,.065],form:[[466,699],'triangle',.082,.033,.044],
+ filter:[[554,740],'triangle',.102,.045,.055],chat:[[392,523,880],'sine',.13,.05,.065],
+ settings:[[330,440],'triangle',.11,.05,.06],pause:[[587,392],'sine',.105,.05,.065],
+ send:[[440,880,1108],'sine',.145,.044,.070],copy:[[784,1175],'triangle',.092,.033,.052],
+ star:[[587,880,1174],'sine',.145,.040,.065],gift:[[330,440,660,880],'sine',.13,.04,.065],
+ rating:[[698,880,1046],'sine',.10,.03,.058],search:[[420,560],'triangle',.095,.035,.050],
+ zoom:[[294,587],'triangle',.10,.035,.052],language:[[349,523,698],'sine',.11,.04,.055],
+ download:[[659,494,330],'sine',.12,.043,.062],preview:[[440,660,880],'sine',.145,.052,.065]
 };
-function sound(cue,key=0){
- if(!enabled)return;
+function pitch(base,key=0,prior=0,random=Math.random){
+ const steps=[-6,-4,-2,0,2,4,6,8];
+ const choices=steps.map(v=>Math.round(base*2**((v+Math.abs(key)%3)/12))).filter(f=>Math.abs(f-prior)>18);
+ return choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
+}
+function panAt(x,width){return Number.isFinite(x)&&width>0?clamp((x/width*2-1)*.72,-.72,.72):0}
+function sound(cue,key=0,pan=0){
+ if(!enabled||volume===0||document.hidden)return;
  try{
   if(!ctx){
-   ctx=new (window.AudioContext||window.webkitAudioContext)();
-   output=ctx.createGain();output.gain.value=.78;output.connect(ctx.destination);
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   ctx=new Audio();output=ctx.createGain();output.gain.value=volume;
+   if(typeof ctx.createDynamicsCompressor==='function'){
+    const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-18;limiter.knee.value=12;limiter.ratio.value=8;
+    output.connect(limiter);limiter.connect(ctx.destination);
+   }else output.connect(ctx.destination);
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
-  const notes=motifs[cue],pitchSteps=[-5,-3,0,2,4,7];
-  const options=pitchSteps.map(v=>Math.round(notes[0]*Math.pow(2,(v+key%3)/12))).filter(f=>Math.abs(f-previous)>18);
-  previous=options[Math.floor(Math.random()*options.length)];
-  try{sessionStorage.setItem('vr.lastPitch',String(previous))}catch{}
-  const time=ctx.currentTime+.005;
-  notes.forEach((note,i)=>{
-   const osc=ctx.createOscillator(),amp=ctx.createGain(),at=time+.038*i,hz=note/notes[0]*previous;
-   const end=at+(cue==='tap'?.082:.159);
-   osc.type=['nav','tap','filter'].includes(cue)?'triangle':'sine';
-   osc.frequency.setValueAtTime(hz*1.07,at);osc.frequency.exponentialRampToValueAtTime(hz,at+.026);
-   amp.gain.setValueAtTime(.0001,at);
-   amp.gain.exponentialRampToValueAtTime(cue==='tap'?.042:.077/(1+i*.3),at+.004);
-   amp.gain.exponentialRampToValueAtTime(.0001,end);
-   osc.connect(amp).connect(output);osc.start(at);osc.stop(end+.012);
-  });
+  const [notes,wave,length,gap,gain]=motifs[cue]||motifs.tap;
+  previous=pitch(notes[0],key,previous);
+  write(session,'vr.lastPitch',previous);
+  const time=ctx.currentTime+.006,bus=ctx.createGain();
+  const panner=spatial&&typeof ctx.createStereoPanner==='function'?ctx.createStereoPanner():null;
+  if(panner){panner.pan.value=clamp(pan,-.72,.72);bus.connect(panner);panner.connect(output)}else bus.connect(output);
+  // Bound rapid-fire clicks and disconnect all completed audio nodes.
+  while(voices.size>=8)voices.values().next().value.stop();
+  const nodes=[];let remaining=notes.length;
+  const cleanup=()=>{if(!voices.delete(voice))return;for(const [osc,amp] of nodes){try{osc.disconnect();amp.disconnect()}catch{}}try{bus.disconnect();panner?.disconnect()}catch{}};
+  const voice={stop(){for(const [osc] of nodes){try{osc.stop()}catch{}}cleanup()}};
+  voices.add(voice);
+  try{
+   notes.forEach((note,i)=>{
+    const osc=ctx.createOscillator(),amp=ctx.createGain(),at=time+gap*i,hz=note/notes[0]*previous,end=at+length;
+    nodes.push([osc,amp]);osc.type=wave;
+    osc.frequency.setValueAtTime(hz*(wave==='triangle'?1.09:1.035),at);osc.frequency.exponentialRampToValueAtTime(hz,at+.024);
+    amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(gain/(1+i*.36),at+.005);
+    amp.gain.exponentialRampToValueAtTime(.0001,end);
+    osc.connect(amp);amp.connect(bus);osc.onended=()=>{if(--remaining===0)cleanup()};
+    osc.start(at);osc.stop(end+.009);
+   });
+  }catch{voice.stop()}
  }catch{}
 }
 function motif(el){
  if(!el)return 'tap';
  const match=rule=>el.matches(rule);
+ if(match('#vrOpenGift'))return 'gift';
+ if(match('[id^="rating"],#clearRating'))return 'rating';
+ if(match('[type=search],#gitSearch,#universeSearch,#countrySearch'))return 'search';
+ if(match('#universeZoomIn,#universeZoomOut,#im-left,#im-right,#im-reset'))return 'zoom';
+ if(match('#aiLanguage,[lang]'))return 'language';
+ if(match('a[download]'))return 'download';
+ if(match('.res-done'))return 'close';
  if(match('#previousShape,#storyPrev'))return 'prev';
  if(match('#nextShape,#storyNext'))return 'next';
  if(match('.shape-button,#systemVariant,#reconstruct,#mind canvas,.universe-related button'))return 'star';
@@ -63,7 +126,8 @@ function motif(el){
  if(match('#askTop,#askMobile,#askBottom,#launchChat,#suggestions button'))return 'chat';
  if(match('#aiSend,#vrSend,[type=submit]'))return 'send';
  if(match('#settingsOpen,#menuToggle'))return 'settings';
- if(match('[aria-pressed],input[type=checkbox]'))return match('#filters button')?'filter':'toggle';
+ if(match('#filters button,.filters button'))return 'filter';
+ if(match('[aria-pressed],input[type=checkbox]'))return 'toggle';
  if(match('.project,.directory-card,summary'))return 'open';
  if(match('a[href="#work"],.all-cases'))return 'work';
  if(match('a[href*="contact.html"],a[href^="mailto:"]'))return 'contact';
@@ -73,37 +137,75 @@ function motif(el){
  return 'nav';
 }
 const control='button,a,summary,input,textarea,select,[role=button],#mind canvas';
+const pulseColors={tap:'#8bbdff',open:'#bda6ff',contact:'#a6e5fa',send:'#99e9cc',close:'#c4c8df',star:'#c4abff',rating:'#ffe2a1',gift:'#dfbcff',filter:'#8ad7ff'};
+const pulses=new Set();
+function motion(){
+ const root=document.documentElement;
+ return !reduce.matches&&!root.classList.contains('reduce-motion')&&root.dataset.fluxMotion!=='off';
+}
+function clearPulses(){for(const el of pulses)el.remove();pulses.clear()}
+function pulse(e,cue){
+ if(!motion()||document.hidden||e.detail===0||document.querySelector('dialog[open]')||!Number.isFinite(e.clientX))return;
+ if(e.target.closest('input,textarea,select,[contenteditable]'))return;
+ while(pulses.size>=5){const oldest=pulses.values().next().value;oldest.remove();pulses.delete(oldest)}
+ const el=document.createElement('span');el.className='res-pulse';el.setAttribute('aria-hidden','true');el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';
+ el.style.setProperty('--res-tone',pulseColors[cue]||'#9cc4ff');document.body.append(el);pulses.add(el);
+ const finish=()=>{el.remove();pulses.delete(el)};el.addEventListener('animationend',finish,{once:true});setTimeout(finish,550);
+}
 document.addEventListener('click',e=>{
- // Ignore script-forwarded actions and the extra activation produced by labels.
- if(!e.isTrusted||e.target.closest('label')&&!e.target.closest(control))return;
+ if(!e.isTrusted||!(e.target instanceof Element)||e.target.closest('label')&&!e.target.closest(control))return;
  const el=e.target.closest(control);
- if(el===toggle){
-  enabled=!enabled;sync();
-  try{localStorage.setItem('vr.sound',enabled?'on':'off')}catch{}
-  if(enabled)sound('toggle');else if(ctx)ctx.suspend().catch(()=>{});
-  return;
- }
+ const pan=e.detail===0?0:panAt(e.clientX,innerWidth);
+ if(el===toggle){setEnabled(!enabled);if(enabled)sound('toggle',0,pan);pulse(e,'toggle');return}
+ if(el===enabledInput||el===volumeInput)return;
+ const cue=el===preview?'preview':el===options?'settings':motif(el);
  const key=el?(el.id||el.textContent||'').trim().length:0;
- sound(motif(el),key);
+ sound(cue,key,pan);pulse(e,cue);
 },true);
-window.addEventListener('storage',e=>{if(e.key==='vr.sound'){enabled=e.newValue!=='off';sync()}});
-document.addEventListener('cancel',()=>sound('close'),true);
+window.addEventListener('storage',e=>{
+ if(e.key==='vr.sound')enabled=e.newValue!=='off';
+ else if(e.key==='vr.soundVolume')volume=level(e.newValue??'.72');
+ else if(e.key==='vr.soundSpatial')spatial=e.newValue!=='off';
+ else return;
+ if(!enabled||volume===0)silence();sync();
+});
+document.addEventListener('cancel',()=>sound('close',0,0),true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();clearPulses()}});
+window.addEventListener('pagehide',()=>{silence();clearPulses()});
 const fine=matchMedia('(pointer:fine) and (hover:hover)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
-const motion=()=>!reduce.matches&&!document.documentElement.classList.contains('reduce-motion');
+const contrast=matchMedia('(prefers-contrast:more)'),transparency=matchMedia('(prefers-reduced-transparency:reduce)');
 const cursor=document.createElement('div');
-cursor.id='vr-reticle';cursor.setAttribute('aria-hidden','true');cursor.innerHTML='<i></i><b></b>';document.body.append(cursor);
-let active=false,frame=0,x,y;
-function leave(){active=false;document.body.classList.remove('vr-pointer')}
-function position(){frame=0;cursor.style.transform='translate3d('+x+'px,'+y+'px,0)'}
+cursor.id='vr-reticle';cursor.setAttribute('aria-hidden','true');cursor.innerHTML='<i></i><b></b><em></em>';document.body.append(cursor);
+let active=false,frame=0,x=0,y=0,glass=null;
+function clearGlass(){if(glass){glass.classList.remove('res-illuminated');glass.style.removeProperty('--res-x');glass.style.removeProperty('--res-y');glass=null}}
+function leave(){active=false;document.body.classList.remove('vr-pointer');clearGlass();if(frame)cancelAnimationFrame(frame);frame=0}
+function position(){
+ frame=0;if(!active)return;
+ cursor.style.transform='translate3d('+x+'px,'+y+'px,0)';
+ if(glass&&motion()&&!contrast.matches&&!transparency.matches){
+  const r=glass.getBoundingClientRect();
+  glass.style.setProperty('--res-x',clamp(100*(x-r.left)/Math.max(1,r.width),0,100)+'%');
+  glass.style.setProperty('--res-y',clamp(100*(y-r.top)/Math.max(1,r.height),0,100)+'%');
+  glass.classList.add('res-illuminated');
+ }
+}
 document.addEventListener('pointermove',e=>{
- if(!fine.matches||e.pointerType!=='mouse'||e.target.closest('input,textarea,select,[contenteditable=true]')){if(active)leave();return}
+ if(!fine.matches||e.pointerType!=='mouse'||!(e.target instanceof Element)||e.target.closest('input,textarea,select,[contenteditable]')){if(active)leave();return}
  if(!active){active=true;document.body.classList.add('vr-pointer')}
  x=e.clientX;y=e.clientY;
- cursor.classList.toggle('hot',!!e.target.closest(control));
+ const target=e.target.closest(control);
+ cursor.classList.toggle('hot',!!target);
+ cursor.classList.toggle('link',!!target?.matches('a,button.project'));
+ const next=motion()&&!contrast.matches&&!transparency.matches?e.target.closest('.cosmic .pill:not(.primary),.cosmic .orb-btn,.cosmic .project-plus,.res-options'):null;
+ if(next!==glass){clearGlass();glass=next}
  if(!frame)frame=requestAnimationFrame(position);
 },{passive:true});
 window.addEventListener('blur',leave);document.documentElement.addEventListener('pointerleave',leave);
-document.addEventListener('pointerdown',()=>{if(active&&motion())cursor.animate([{scale:'1'},{scale:'.55',offset:.35},{scale:'1'}],{duration:250})});
+function motionChanged(){if(!motion()){clearPulses();clearGlass();cursor.getAnimations?.().forEach(a=>a.cancel())}if(!fine.matches)leave()}
+for(const mq of [fine,reduce,contrast,transparency])mq.addEventListener?.('change',()=>{clearGlass();motionChanged()});
+if('MutationObserver'in window)new MutationObserver(motionChanged).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-flux-motion']});
+let cursorPulse;
+document.addEventListener('pointerdown',()=>{if(active&&motion()&&typeof cursor.animate==='function'){cursorPulse?.cancel();cursorPulse=cursor.animate([{scale:'1'},{scale:'.65',offset:.35},{scale:'1'}],{duration:240})}});
 if(slot){
  const hero=$('#home'),top=$('body > header'),intro=$('#vrOpening');
  const reveal=()=>hero.classList.add('arrived');
@@ -116,7 +218,7 @@ if(slot){
  $('.hero-art').addEventListener('touchend',e=>{
   if(!touch)return;
   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2){sound(dx<0?'next':'prev');$(dx<0?'#nextShape':'#previousShape').click()}
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2){sound(dx<0?'next':'prev',0,panAt(e.changedTouches[0].clientX,innerWidth));$(dx<0?'#nextShape':'#previousShape').click()}
   touch=null;
  },{passive:true});
  const dialog=$('#detailDialog');
