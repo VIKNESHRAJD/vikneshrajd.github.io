@@ -90,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
         path='index.html' if path=='/' else path.lstrip('/')
         if path in ('projects','projects/','research','research/'):path=path.rstrip('/')+'/index.html'
         allowed={'vr-refinement.css','vr-refinement-stars.js','vr-refinement.js','showcase.html','showcase.css','showcase.mjs','showcase-models.mjs','showcase-resume.txt','showcase-resume.pdf','vr-design-public.css','vr-appearance.js','contact-premium.css','contact-validation.mjs','vendor/contact-phone.mjs','public-refine.css','thank-you.html','gift.js','gift.css','gift-messages.mjs','contact.html','contact.js','visitor.js','visitor.css','visitor-config.js','immersive.html','immersive.css','immersive.js','immersive-model.mjs','intelligence.html','intelligence.css','intelligence.js','intelligence-data.json','index.html','style.css','public-ai-config.js','twin-context.mjs','vr-opening.js','vr-opening.css','scroll-story.js','scroll-story.css','app.js','graphics.js','universe.js','portrait.js','assistant.js','multilingual.js','tamil-data.js','knowledge.js','voice.js','experience.js','favicon.svg','social-card.png','robots.txt','sitemap.xml','vendor/three.module.js','vendor/LICENSE','scene-geometry.js','github-sync.js','github-data.json','showcases.js','showcases.css','research.js','research.css'} | {f'audio/chapter-{i:02d}.wav' for i in range(1,6)}
-        if path not in allowed and not re.fullmatch(r'(?:audio/assistant/(?:manifest\.json|[a-z0-9-]+\.wav)|projects/[a-z0-9-]+\.(?:html|svg)|research/[a-z0-9-]+\.(?:html|txt))',path): return self.reply(404,{'error':'Not found'})
+        if path not in allowed and not re.fullmatch(r'(?:projects/orbit/(?:studio\.(?:css|js)|bella(?:-worker)?\.js)|audio/assistant/(?:manifest\.json|[a-z0-9-]+\.wav)|projects/[a-z0-9-]+\.(?:html|svg)|research/[a-z0-9-]+\.(?:html|txt))',path): return self.reply(404,{'error':'Not found'})
         file=(ROOT/path).resolve()
         if not file.is_relative_to(ROOT) or not file.is_file(): return self.reply(404,{'error':'Not found'})
         raw=file.read_bytes(); total=len(raw); code=200; content_range=None
@@ -136,12 +136,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(503,{'error':'Neural voice unavailable; check cached model and dependencies'})
         finally: VOICE_SLOTS.release()
         try:
-            self.send_response(200);self.send_header('Content-Type','audio/wav');self.send_header('Content-Length',str(len(raw)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(raw)
+            self.send_response(200);self.send_header('Content-Type','audio/wav');self.send_header('X-Voice',self.server.voice.voice);self.send_header('Content-Length',str(len(raw)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError): pass
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=8027);parser.add_argument('--model',default='qwen2.5:3b');parser.add_argument('--voice',default=None,help='Enable local Kokoro male voice, e.g. am_puck');parser.add_argument('--speed',type=float,default=.92);args=parser.parse_args()
-    if args.voice and (not args.voice.startswith(('am_','bm_')) or not .6<=args.speed<=1.3): parser.error('Choose a male voice and speed .6–1.3')
+    parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=8027);parser.add_argument('--model',default='qwen2.5:3b');parser.add_argument('--voice',default=None,help='Enable local Kokoro af_bella voice, e.g. af_bella');parser.add_argument('--speed',type=float,default=.92);args=parser.parse_args()
+    if args.voice and (args.voice!='af_bella' or not .6<=args.speed<=1.3): parser.error('Choose af_bella and speed .6–1.3')
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.model=args.model;server.voice=None
     if args.voice:
         from voice_engine import NeuralVoice

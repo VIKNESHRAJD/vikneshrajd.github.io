@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "voice": "bm_lewis",
+  "voice": "af_bella",
   "speed": 0.92,
   "clips": [
     {
@@ -50,6 +50,142 @@
     {
       "text": "Public GitHub\nPublic repositories and account activity are available on GitHub. The portfolio shows live public GitHub activity when its API is reachable. No current repository counts are stored in this knowledge base.",
       "file": "g1.wav"
+    },
+    {
+      "text": "Aquatic mammal sound classification using CNN-GRU with Wav2Vec 2.0 for bioacoustic monitoring.",
+      "file": "projects-aquatic-ai.wav"
+    },
+    {
+      "text": "An AI-powered research and data science platform integrating dataset discovery, automated preprocessing, LLM reasoning, multi-agent orchestration and research memory.",
+      "file": "projects-datapilot-ai.wav"
+    },
+    {
+      "text": "Xception CNN-LSTM architecture for manipulated video detection using FaceForensics++.",
+      "file": "projects-deepfake-detection.wav"
+    },
+    {
+      "text": "Hybrid CNN and Hidden Markov Model architecture for genetic variant pathogenicity prediction using ClinVar and GRCh38.",
+      "file": "projects-dna-variant-hmm.wav"
+    },
+    {
+      "text": "Seven explorations across artificial intelligence, computational science and engineering. Go deeper into the question, the architecture and the research approach.",
+      "file": "projects-index.wav"
+    },
+    {
+      "text": "An IoT-integrated wearable device concept for enhanced fire detection and navigation assistance.",
+      "file": "projects-iot-wearable-safety.wav"
+    },
+    {
+      "text": "Exploring the mathematical foundations of neural networks through practical implementations.",
+      "file": "projects-neuromath.wav"
+    },
+    {
+      "text": "Interactive AI-driven web applications and data visualization platforms.",
+      "file": "projects-web-applications.wav"
+    },
+    {
+      "text": "A conference record on aquatic mammal sound classification using deep learning.",
+      "file": "research-aquatic-bioacoustics.wav"
+    },
+    {
+      "text": "A methodological note on preventing recording leakage in aquatic mammal classification.",
+      "file": "research-audio-recording-splits.wav"
+    },
+    {
+      "text": "Designing an evaluation protocol for genetic variant prediction that tests generalization beyond familiar genes.",
+      "file": "research-gene-disjoint-evaluation.wav"
+    },
+    {
+      "text": "A living archive of conference contributions, methodological explorations and the ideas behind my research.",
+      "file": "research-index.wav"
+    },
+    {
+      "text": "How provenance, validation and explicit execution boundaries can strengthen agent-assisted data science.",
+      "file": "research-reproducible-agent-workflows.wav"
+    },
+    {
+      "text": "A conference record connecting wearable technology, fire detection and navigation assistance.",
+      "file": "research-wearable-fire-safety.wav"
+    },
+    {
+      "text": "Danke! Thank you for reaching out. Let’s turn curiosity into something meaningful.",
+      "file": "danke-0.wav"
+    },
+    {
+      "text": "Danke! Great ideas begin with a conversation. Thank you for starting one.",
+      "file": "danke-1.wav"
+    },
+    {
+      "text": "Danke! Thank you for making the first move toward something extraordinary.",
+      "file": "danke-2.wav"
+    },
+    {
+      "text": "Danke! Every meaningful collaboration begins with a simple hello.",
+      "file": "danke-3.wav"
+    },
+    {
+      "text": "Danke! Curiosity connects us. Thank you for sharing yours.",
+      "file": "danke-4.wav"
+    },
+    {
+      "text": "Danke! Your message is the beginning of a new possibility.",
+      "file": "danke-5.wav"
+    },
+    {
+      "text": "Danke! Thank you for taking the time to connect. Ideas grow when we share them.",
+      "file": "danke-6.wav"
+    },
+    {
+      "text": "Danke! Here’s to new ideas, fresh perspectives and meaningful connections.",
+      "file": "danke-7.wav"
+    },
+    {
+      "text": "Danke! Every question opens a door. Thank you for opening this one.",
+      "file": "danke-8.wav"
+    },
+    {
+      "text": "Danke! Thank you for being part of the journey beyond the known.",
+      "file": "danke-9.wav"
+    },
+    {
+      "text": "Danke! The future is built through conversations like this one.",
+      "file": "danke-10.wav"
+    },
+    {
+      "text": "Danke! A small connection today can lead to something remarkable tomorrow.",
+      "file": "danke-11.wav"
+    },
+    {
+      "text": "Danke! Thank you for bringing your perspective into this space.",
+      "file": "danke-12.wav"
+    },
+    {
+      "text": "Danke! Good things begin when curious minds come together.",
+      "file": "danke-13.wav"
+    },
+    {
+      "text": "Danke! Your time and ideas are appreciated. Thank you for reaching out.",
+      "file": "danke-14.wav"
+    },
+    {
+      "text": "Danke! Here’s to exploring the unknown, one idea at a time.",
+      "file": "danke-15.wav"
+    },
+    {
+      "text": "Danke! Thank you for sharing a moment of your curiosity with me.",
+      "file": "danke-16.wav"
+    },
+    {
+      "text": "Danke! The best ideas are rarely built alone. Thank you for connecting.",
+      "file": "danke-17.wav"
+    },
+    {
+      "text": "Danke! Possibility begins with a question. Thank you for yours.",
+      "file": "danke-18.wav"
+    },
+    {
+      "text": "Danke! May this be the start of an inspiring exchange of ideas.",
+      "file": "danke-19.wav"
     },
     {
       "text": "Selected projects:\n• DataPilot AI — In development\n• DNA Variant Effect Prediction — Ongoing research\n• Aquatic AI — Academic project · ICRTEM 2025\n• Deepfake Detection — Academic project\n• NeuroMath — Experiments\n• Web Applications — Selected development work\n• IoT Wearable Safety — Conference · NCRACE 2024",

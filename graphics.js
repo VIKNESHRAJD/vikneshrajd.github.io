@@ -2,13 +2,18 @@
 // Three.js r160 is pinned for reproducibility; local copy optional.
 const VERT = `precision highp float;
 attribute vec3 position; attribute vec3 aTarget; attribute float aSeed; attribute float aTone; attribute float aTargetTone;
-uniform float uMix,uAngle,uTilt,uScale,uDpr,uSize;
+uniform float uNebula; uniform float uMix,uAngle,uTilt,uScale,uDpr,uSize;
 uniform mediump float uTime,uMotion,uLine;
 uniform vec2 uViewport,uCenter;
 varying mediump float vLight; varying mediump float vSeed; varying mediump float vTone;
 void main(){
  float m=smoothstep(0.0,1.0,uMix); vec3 p=mix(position,aTarget,m);
  float arc=sin(m*3.14159265)*uMotion*(1.0-uLine);
+ if(uNebula>0.0){
+  float twist=arc*(aSeed-0.5)*0.72;
+  p.xy=mat2(cos(twist),sin(twist),-sin(twist),cos(twist))*p.xy;
+  arc*=0.48;
+ }
  p+=vec3(sin(aSeed*42.0),cos(aSeed*31.0),sin(aSeed*72.0))*arc*0.18;
  p+=normalize(p+vec3(0.001))*sin(uTime*1.6+aSeed*21.0)*0.012*uMotion*(1.0-uLine);
  float co=cos(uAngle),si=sin(uAngle),ct=cos(uTilt),st=sin(uTilt);
@@ -17,7 +22,12 @@ void main(){
  float d=3.5/(3.5-zz); vec2 screen=uCenter+vec2(x,y)*uScale*d;
  gl_Position=vec4(screen.x/uViewport.x*2.0-1.0,1.0-screen.y/uViewport.y*2.0,0.0,1.0);
  gl_PointSize=clamp(uSize*uDpr*d*(0.65+aSeed*0.8),1.0,20.0);
- vLight=clamp((zz+1.4)/2.8,0.0,1.0);vSeed=aSeed;vTone=mix(aTone,aTargetTone,m);
+ vLight=clamp((zz+1.4)/2.8,0.0,1.0);
+ if(uNebula>0.0){
+  float key=clamp(0.5-0.38*x-0.31*y,0.0,1.0);
+  vLight=clamp(vLight*0.78+key*0.39,0.0,1.0);
+  gl_PointSize*=0.91+0.18*vLight;
+ }vSeed=aSeed;vTone=mix(aTone,aTargetTone,m);
 }`;
 const FRAG = `precision mediump float;
 uniform mediump float uTime,uMotion,uLine; uniform vec3 uTint;
@@ -30,7 +40,7 @@ void main(){
  vec3 col=mix(uTint,vec3(0.88,0.96,1.0),vLight*0.75+core*0.25);
  gl_FragColor=vec4(col,(core*0.75+halo*0.27)*(0.45+0.55*vLight)*pulse*vTone);
 }`;
-const uniforms=()=>({uMix:1,uTime:0,uAngle:0,uTilt:0,uScale:1,uDpr:1,uMotion:1,uSize:3.6,uLine:0,uViewport:[1,1],uCenter:[0,0],uTint:[0.34,0.62,1]});
+const uniforms=()=>({uNebula:0,uMix:1,uTime:0,uAngle:0,uTilt:0,uScale:1,uDpr:1,uMotion:1,uSize:3.6,uLine:0,uViewport:[1,1],uCenter:[0,0],uTint:[0.34,0.62,1]});
 function flatten(points){return {pos:new Float32Array(points.flatMap(p=>p.slice(0,3))),seeds:new Float32Array(points.map(p=>p[3]??0.7)),tones:new Float32Array(points.map(p=>p[4]??1))}}
 function threeBackend(T,canvas,context){
  const renderer=new T.WebGLRenderer({canvas,...(context?{context}:{}),alpha:true,antialias:false,powerPreference:'high-performance'});renderer.setClearColor(0x000000,0);renderer.autoClear=true;
@@ -59,10 +69,10 @@ export function makeGPU(canvas){if(canvasOnly)return null;let backend;
  function attach(){canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestore);canvas.dataset.renderer=mode}attach();
  gpu={get canvas(){return canvas},get mode(){return mode},lost:false,
  upgrade(){if(!T||mode.startsWith('Three'))return;let next;try{next=threeBackend(T,canvas,backend.context)}catch{return}backend.dispose();backend=next;backend.reset();mode=backend.name;canvas.dataset.renderer=mode;},
- cloud(points,{angle=0,tilt=.12,offset=.5,motion=true,t=0,scale=1,size=3.8,tint=[.32,.58,1],duration=1.65,centerX=.53}={}){
+ cloud(points,{nebula=false,dprCap=1.75,angle=0,tilt=.12,offset=.5,motion=true,t=0,scale=1,size=3.8,tint=[.32,.58,1],duration=1.65,centerX=.53}={}){
   if(gpu.lost)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   if(target!==points){const next=flatten(points);if(!base||base.s.length!==next.seeds.length){base={a:next.pos,b:next.pos,s:next.seeds,ta:next.tones,tb:next.tones};start=t-duration}else{const m=Math.max(0,Math.min(1,(t-start)/duration));const ease=m*m*(3-2*m);const a=new Float32Array(base.a.length);for(let i=0;i<a.length;i++)a[i]=base.a[i]+(base.b[i]-base.a[i])*ease;const ta=base.ta.map((v,i)=>v+(base.tb[i]-v)*ease);base={a,b:next.pos,s:next.seeds,ta,tb:next.tones};start=t}target=points;serial++}
-  const d=Math.min(devicePixelRatio||1,innerWidth<650?1.35:1.75),u={...uniforms(),uMix:motion?Math.min(1,Math.max(0,(t-start)/duration)):1,uTime:t,uAngle:angle,uTilt:tilt,uMotion:motion?1:0,uScale:Math.min(w*.35,h*.41)*scale,uDpr:d,uSize:size,uViewport:[w,h],uCenter:[w*centerX,h*offset],uTint:tint};backend.resize(w,h,d);const layers=[{...base,key:serial,u}];backend.draw(layers);lastLayers=layers;
+  const d=Math.min(devicePixelRatio||1,innerWidth<650?1.35:1.75,dprCap),u={...uniforms(),uNebula:nebula?1:0,uMix:motion?Math.min(1,Math.max(0,(t-start)/duration)):1,uTime:t,uAngle:angle,uTilt:tilt,uMotion:motion?1:0,uScale:Math.min(w*.35,h*.41)*scale,uDpr:d,uSize:size,uViewport:[w,h],uCenter:[w*centerX,h*offset],uTint:tint};backend.resize(w,h,d);const layers=[{...base,key:serial,u}];backend.draw(layers);lastLayers=layers;
  },
  constellation(stars,nodes,edges,{angle,tilt,t,motion=true,zoom=1,centerX=.5,centerY=.47}){if(gpu.lost)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.6);if(current!==stars){current=stars;extra=[edges,stars,nodes].map((p,i)=>{const f=flatten(p);return {a:f.pos,b:f.pos,s:f.seeds,ta:f.tones,tb:f.tones,key:'mind'+i}})}const u={...uniforms(),uTime:t,uAngle:angle,uTilt:tilt,uMotion:0,uScale:Math.min(w*.34,h*.35)*zoom,uDpr:d,uViewport:[w,h],uCenter:[w*centerX,h*centerY],uTint:[.32,.59,.95]};backend.resize(w,h,d);backend.draw(extra.map((l,i)=>({...l,u:{...u,uLine:i===0?1:0,uSize:i===2?12:2.2,uMotion:motion&&i===1?1:0,uTint:i===2?[.66,.81,1]:u.uTint}})));},dispose(){active.delete(gpu);backend.dispose()}};active.add(gpu);return gpu;
 }

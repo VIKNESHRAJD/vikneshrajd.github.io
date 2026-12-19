@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepare public-site narration clips for all knowledge records and standard replies."""
-import argparse
+import argparse, ast, html, re
 import json
 import tempfile
 from pathlib import Path
@@ -15,11 +15,19 @@ def records():
     clips=[{'text':d['title']+'\n'+d['text'],'file':d['id'].lower()+'.wav'} for d in docs]
     projects=[d for d in docs if d['id'].startswith('P')]
     overview='Selected projects:\n'+'\n'.join('• '+d['title']+' — '+(d['text'].split(' Status:',1)[1].split('. Technologies:',1)[0].strip() if ' Status:' in d['text'] else 'undefined') for d in projects)
+    for folder in ('projects','research'):
+        for path in sorted((ROOT/folder).glob('*.html')):
+            match=re.search(r'<p class="case-description">(.*?)</p>',path.read_text(),re.S)
+            if match:
+                text=html.unescape(re.sub('<[^>]+>','',match[1])).strip()
+                clips.append({'text':text,'file':f'{folder}-{path.stem}.wav'})
+    phrases=ast.literal_eval((ROOT/'gift-messages.mjs').read_text().split('Object.freeze(',1)[1].split(');',1)[0])
+    clips.extend({'text':'Danke! '+phrase,'file':f'danke-{i}.wav'} for i,phrase in enumerate(phrases))
     return clips+[{'text':overview,'file':'projects.wav'},{'text':UNKNOWN,'file':'unknown.wav'},{'text':UNVERIFIED,'file':'unverified.wav'}]
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--voice',default='am_puck');p.add_argument('--speed',type=float,default=.92);a=p.parse_args()
-    if not a.voice.startswith(('am_','bm_')) or not .6<=a.speed<=1.3:p.error('Choose a supported male Kokoro voice and speed .6–1.3')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--voice',default='af_bella');p.add_argument('--speed',type=float,default=.92);a=p.parse_args()
+    if a.voice!='af_bella' or not .6<=a.speed<=1.3:p.error('Choose af_bella and speed .6–1.3')
     download('kokoro-v1.0.onnx');download('voices-v1.0.bin')
     engine=NeuralVoice(a.voice,a.speed);clips=records();dest=ROOT/'audio'/'assistant';dest.mkdir(parents=True,exist_ok=True)
     # Preserve existing files until every new clip has been generated.

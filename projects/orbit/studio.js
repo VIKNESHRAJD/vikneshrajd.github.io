@@ -1,6 +1,11 @@
 (() => {
 'use strict';
 const $=s=>document.querySelector(s);
+const summary=$('#giftMessage')||$('.case-description');
+if(summary && document.currentScript){
+ const moduleURL=new URL('bella.js?v=7.5.1',document.currentScript.src);
+ import(moduleURL.href).then(({addReader})=>addReader(summary)).catch(()=>{});
+}
 const toggle=document.createElement('button');
 toggle.type='button';
 toggle.className='vr-fx';
@@ -50,16 +55,18 @@ volumeInput.addEventListener('input',()=>{volume=level(Number(volumeInput.value)
 spatialInput.addEventListener('change',()=>{spatial=spatialInput.checked;write(local,'vr.soundSpatial',spatial?'on':'off');sync()});
 // Notes, waveform, envelope length, note spacing, level: 26 recognisable families.
 const motifs={
- nav:[[440,659],'triangle',.115,.039,.062],play:[[392,587,784],'sine',.155,.045,.070],
+ research:[[784,1175,1568],'sine',.164,.04,.05],
+ success:[[523,659,784,1046],'sine',.108,.054,.062],
+ nav:[[880,1320],'sine',.108,.025,.05],play:[[392,587,784],'sine',.155,.045,.070],
  work:[[523,659,784],'triangle',.135,.042,.065],out:[[659,988],'sine',.125,.058,.063],
  next:[[523,784,1046],'sine',.12,.035,.065],prev:[[784,523,392],'sine',.12,.039,.065],
- open:[[330,494,659],'sine',.145,.037,.072],close:[[494,330],'triangle',.105,.048,.063],
- contact:[[494,740,988],'sine',.145,.045,.065],tap:[[360],'triangle',.072,.032,.040],
+ open:[[165,330,165],'sine',.167,.038,.092],close:[[659,494,330],'sine',.115,.05,.052],
+ contact:[[294,370,440],'triangle',.17,.025,.048],tap:[[360],'triangle',.072,.032,.040],
  toggle:[[523,659,880],'sine',.105,.030,.065],form:[[466,699],'triangle',.082,.033,.044],
- filter:[[554,740],'triangle',.102,.045,.055],chat:[[392,523,880],'sine',.13,.05,.065],
+ filter:[[554,740],'triangle',.102,.045,.055],chat:[[277,554,831],'sine',.164,.023,.066],
  settings:[[330,440],'triangle',.11,.05,.06],pause:[[587,392],'sine',.105,.05,.065],
  send:[[440,880,1108],'sine',.145,.044,.070],copy:[[784,1175],'triangle',.092,.033,.052],
- star:[[587,880,1174],'sine',.145,.040,.065],gift:[[330,440,660,880],'sine',.13,.04,.065],
+ star:[[587,880,1174],'sine',.145,.040,.065],gift:[[196,294,392,494,784],'sine',.17,.025,.082],
  rating:[[698,880,1046],'sine',.10,.03,.058],search:[[420,560],'triangle',.095,.035,.050],
  zoom:[[294,587],'triangle',.10,.035,.052],language:[[349,523,698],'sine',.11,.04,.055],
  download:[[659,494,330],'sine',.12,.043,.062],preview:[[440,660,880],'sine',.145,.052,.065]
@@ -124,7 +131,13 @@ function motif(el){
  if(match('#storyPlay,#motionToggle'))return 'pause';
  if(match('.close,[data-close],#skipStory,.vr-opening-skip,[aria-label^="Close"]'))return 'close';
  if(match('#askTop,#askMobile,#askBottom,#launchChat,#suggestions button'))return 'chat';
- if(match('#aiSend,#vrSend,[type=submit]'))return 'send';
+ if(match('.back-link,[aria-label^="Back"]'))return 'close';
+ if(match('#aiSend,#chatDialog .voice-read,#voiceMic,#voiceToggle,.bella-listen'))return 'chat';
+ if(match('#voiceStop'))return 'close';
+ if(match('#vrSend,a[href="#contact"]'))return 'contact';
+ if(match('.research-card,a[href*="research/"],a[href="#research"]')||el.closest('.research-card'))return 'research';
+ if(match('a[href*="projects/"],.static-project a'))return 'open';
+ if(match('[type=submit]'))return 'send';
  if(match('#settingsOpen,#menuToggle'))return 'settings';
  if(match('#filters button,.filters button'))return 'filter';
  if(match('[aria-pressed],input[type=checkbox]'))return 'toggle';
@@ -137,7 +150,7 @@ function motif(el){
  return 'nav';
 }
 const control='button,a,summary,input,textarea,select,[role=button],#mind canvas';
-const pulseColors={tap:'#8bbdff',open:'#bda6ff',contact:'#a6e5fa',send:'#99e9cc',close:'#c4c8df',star:'#c4abff',rating:'#ffe2a1',gift:'#dfbcff',filter:'#8ad7ff'};
+const pulseColors={research:'#97eeff',chat:'#caacff',nav:'#d8f2ff',tap:'#8bbdff',open:'#bda6ff',contact:'#a6e5fa',send:'#99e9cc',close:'#c4c8df',star:'#c4abff',rating:'#ffe2a1',gift:'#dfbcff',filter:'#8ad7ff'};
 const pulses=new Set();
 function motion(){
  const root=document.documentElement;
@@ -168,6 +181,11 @@ window.addEventListener('storage',e=>{
  else if(e.key==='vr.soundSpatial')spatial=e.newValue!=='off';
  else return;
  if(!enabled||volume===0)silence();sync();
+});
+document.addEventListener('vr:success',()=>{
+ sound('success');
+ const status=$('#vrSend');
+ if(status&&motion())status.animate?.([{boxShadow:'0 0 24px #77f5ce88'},{boxShadow:'0 0 0 transparent'}],{duration:420,easing:'ease-out'});
 });
 document.addEventListener('cancel',()=>sound('close',0,0),true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();clearPulses()}});

@@ -4,7 +4,7 @@ import re
 from generate_narration import CACHE
 
 class NeuralVoice:
-    def __init__(self, voice='am_puck', speed=.92):
+    def __init__(self, voice='af_bella', speed=.92):
         self.voice=voice
         self.speed=speed
         self.model=None
