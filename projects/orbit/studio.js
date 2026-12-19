@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=s=>document.querySelector(s);
-const summary=$('#giftMessage')||$('.case-description');
+const summary=$('.case-description');
 if(summary && document.currentScript){
  const moduleURL=new URL('bella.js?v=7.5.1',document.currentScript.src);
  import(moduleURL.href).then(({addReader})=>addReader(summary)).catch(()=>{});
@@ -19,40 +19,19 @@ const read=(store,name,fallback)=>{try{return store().getItem(name)??fallback}ca
 const local=()=>localStorage,session=()=>sessionStorage;
 const write=(store,name,value)=>{try{store().setItem(name,String(value))}catch{}};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-const level=value=>value!==''&&value!=null&&Number.isFinite(Number(value))?clamp(Number(value),0,1):.72;
-let enabled=read(local,'vr.sound','on')!=='off',volume=level(read(local,'vr.soundVolume','.72'));
-let spatial=read(local,'vr.soundSpatial','on')!=='off',ctx,output;
+let enabled=read(local,'vr.sound','on')!=='off',volume=1;
+let spatial=true,ctx,output;
 let previous=Number(read(session,'vr.lastPitch','0'))||0;
 const voices=new Set();
-const options=document.createElement('button');
-options.type='button';options.className='res-options'+(slot?'':' res-options-secondary');
-options.setAttribute('aria-label','Sound settings');options.setAttribute('aria-haspopup','dialog');
-options.title='Sound settings';
-options.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#151a2b"/><circle cx="15" cy="12" r="2" fill="#151a2b"/><circle cx="10" cy="18" r="2" fill="#151a2b"/></svg>';
-(slot||document.body).append(options);
-const mixer=document.createElement('dialog');
-mixer.id='resMixer';mixer.setAttribute('aria-labelledby','resMixerTitle');
-mixer.innerHTML='<div class="res-mixer-head"><h2 id="resMixerTitle">Sound settings</h2><button type="button" class="res-done" aria-label="Close sound settings">×</button></div><p>Interaction sounds only. Narration and voice settings stay separate.</p><label class="res-row"><span>Click sounds</span><input id="resEnabled" type="checkbox"></label><label class="res-volume" for="resVolume"><span>Volume <output id="resLevel"></output></span><input type="range" id="resVolume" min="0" max="100" step="1"></label><label class="res-row"><span>Stereo positioning</span><input id="resSpatial" type="checkbox"></label><div class="res-mixer-foot"><button type="button" id="resPreview">Play test sound</button></div>';
-document.body.append(mixer);
-const volumeInput=$('#resVolume'),enabledInput=$('#resEnabled'),spatialInput=$('#resSpatial'),preview=$('#resPreview');
 const sync=()=>{
  toggle.setAttribute('aria-pressed',String(enabled));
  toggle.title=enabled?'Mute click sounds':'Enable click sounds';
  toggle.lastElementChild.textContent=enabled?'Sound on':'Sound off';
- enabledInput.checked=enabled;spatialInput.checked=spatial;
- volumeInput.value=String(Math.round(volume*100));$('#resLevel').textContent=volumeInput.value+'%';
- preview.disabled=!enabled||volume===0;
  if(output&&ctx){output.gain.cancelScheduledValues(ctx.currentTime);output.gain.setValueAtTime(enabled?volume:0,ctx.currentTime)}
 };
 function silence(){for(const voice of [...voices])voice.stop()}
 function setEnabled(value){enabled=value;write(local,'vr.sound',enabled?'on':'off');if(!enabled)silence();sync()}
 sync();
-options.addEventListener('click',()=>{if(!mixer.open)mixer.showModal()});
-mixer.querySelector('.res-done').addEventListener('click',()=>mixer.close());
-mixer.addEventListener('close',()=>options.focus({preventScroll:true}));
-enabledInput.addEventListener('change',()=>{setEnabled(enabledInput.checked);if(enabled)sound('toggle')});
-volumeInput.addEventListener('input',()=>{volume=level(Number(volumeInput.value)/100);write(local,'vr.soundVolume',volume);if(volume===0)silence();sync()});
-spatialInput.addEventListener('change',()=>{spatial=spatialInput.checked;write(local,'vr.soundSpatial',spatial?'on':'off');sync()});
 // Notes, waveform, envelope length, note spacing, level: 26 recognisable families.
 const motifs={
  research:[[784,1175,1568],'sine',.164,.04,.05],
@@ -170,15 +149,12 @@ document.addEventListener('click',e=>{
  const el=e.target.closest(control);
  const pan=e.detail===0?0:panAt(e.clientX,innerWidth);
  if(el===toggle){setEnabled(!enabled);if(enabled)sound('toggle',0,pan);pulse(e,'toggle');return}
- if(el===enabledInput||el===volumeInput)return;
- const cue=el===preview?'preview':el===options?'settings':motif(el);
+ const cue=motif(el);
  const key=el?(el.id||el.textContent||'').trim().length:0;
  sound(cue,key,pan);pulse(e,cue);
 },true);
 window.addEventListener('storage',e=>{
  if(e.key==='vr.sound')enabled=e.newValue!=='off';
- else if(e.key==='vr.soundVolume')volume=level(e.newValue??'.72');
- else if(e.key==='vr.soundSpatial')spatial=e.newValue!=='off';
  else return;
  if(!enabled||volume===0)silence();sync();
 });

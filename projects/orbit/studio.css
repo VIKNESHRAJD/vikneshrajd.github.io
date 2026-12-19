@@ -615,3 +615,7 @@ button.bella-listen:is(:hover,[aria-pressed=true]) {
   border-color:#91d9ff;background-color:#1b355b;box-shadow:0 0 24px #68befe24;
 }
 button.bella-listen:focus-visible {outline:2px solid #aff1ff;outline-offset:4px}
+/* PRISM — photographic glass project presentation, scoped to existing cards. */
+.cosmic #projects .project{border-color:#c5e5ff60;box-shadow:inset 0 1px 2px #fff5,0 16px 40px #0005;overflow:hidden}.cosmic #projects .project-plus{background:linear-gradient(145deg,#e2f3ff40,#547d9d25 55%,#b6d8ed30);border:1px solid #e4f6ff88;box-shadow:inset 0 1px 2px #fff8,inset 0 -2px 5px #a9d7f34d;backdrop-filter:blur(10px) saturate(170%);-webkit-backdrop-filter:blur(10px) saturate(170%)}
+#detailDialog.prism-project{width:min(860px,92vw);max-height:88svh;overflow:auto;border-radius:30px;border:1px solid #b9d9ef66;background:linear-gradient(145deg,#24394ce8,#0b1220f5);box-shadow:inset 0 1px 2px #fff5,0 24px 90px #0009}.prism-detail-photo{display:block;width:100%;max-height:34svh;object-fit:cover;border-radius:18px;margin-bottom:24px}.prism-project .close{z-index:2}
+@media(prefers-reduced-motion:no-preference){html:not([data-flux-motion=off]) #detailDialog.prism-project[open] .prism-detail-photo{animation:prism-photo .55s cubic-bezier(.2,.7,.2,1) both}@keyframes prism-photo{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}}
