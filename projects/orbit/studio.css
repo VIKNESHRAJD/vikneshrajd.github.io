@@ -619,3 +619,30 @@ button.bella-listen:focus-visible {outline:2px solid #aff1ff;outline-offset:4px}
 .cosmic #projects .project{border-color:#c5e5ff60;box-shadow:inset 0 1px 2px #fff5,0 16px 40px #0005;overflow:hidden}.cosmic #projects .project-plus{background:linear-gradient(145deg,#e2f3ff40,#547d9d25 55%,#b6d8ed30);border:1px solid #e4f6ff88;box-shadow:inset 0 1px 2px #fff8,inset 0 -2px 5px #a9d7f34d;backdrop-filter:blur(10px) saturate(170%);-webkit-backdrop-filter:blur(10px) saturate(170%)}
 #detailDialog.prism-project{width:min(860px,92vw);max-height:88svh;overflow:auto;border-radius:30px;border:1px solid #b9d9ef66;background:linear-gradient(145deg,#24394ce8,#0b1220f5);box-shadow:inset 0 1px 2px #fff5,0 24px 90px #0009}.prism-detail-photo{display:block;width:100%;max-height:34svh;object-fit:cover;border-radius:18px;margin-bottom:24px}.prism-project .close{z-index:2}
 @media(prefers-reduced-motion:no-preference){html:not([data-flux-motion=off]) #detailDialog.prism-project[open] .prism-detail-photo{animation:prism-photo .55s cubic-bezier(.2,.7,.2,1) both}@keyframes prism-photo{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}}
+
+/* PRISM 7.6.1 — neutral crystal typography; no decorative model rings. */
+.cosmic .orbit-track {display:none!important}
+html[data-vr-theme] body.cosmic, body.cosmic {
+ --prism-ink:#edf4ff; --ink:var(--prism-ink); --muted:var(--prism-ink);
+ --accent:var(--prism-ink); --vr-text:var(--prism-ink); --vr-muted:var(--prism-ink);
+ --vr-accent:var(--prism-ink); --sp-ink:var(--prism-ink);
+}
+/* Match all visible homepage text, including dynamically inserted repository cards.
+   Keep dark ink on light filled controls and preserve focus indicators. */
+body.cosmic :is(header,main,footer,#mobileNav) :is(h1,h2,h3,h4,h5,p,span,small,strong,b,em,a,label,li,summary,button,select,input,output) {
+ color:var(--prism-ink)!important;
+ -webkit-text-fill-color:currentColor;
+}
+body.cosmic :is(header,main,footer,#mobileNav) :is(h1,h2,h3,h4) span {
+ background:none!important;
+}
+body.cosmic :is(header,main,footer,#mobileNav) :is(.pill.primary,.repo-arrow) {
+ background:linear-gradient(145deg,#b9d7f12e,#7d9ab31a 55%,#c8e4fa26)!important;
+ border:1px solid #d6eaff80!important;
+ box-shadow:inset 0 1px 2px #ffffff55,inset 0 -2px 5px #a9d7f326,0 6px 18px #0003;
+ backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);
+}
+body.cosmic :is(header,main,footer,#mobileNav) :is(h1,h2) {
+ text-shadow:0 1px 0 #ffffff38,0 4px 20px #a9c8ee24;
+}
+@media(prefers-contrast:more){body.cosmic :is(header,main,footer,#mobileNav) :is(h1,h2){text-shadow:none}}
