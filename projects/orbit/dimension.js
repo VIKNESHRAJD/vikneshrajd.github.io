@@ -31,7 +31,7 @@ function face(points){
  return g;
 }
 function brain(){
- const g=new T.Group(),light=new T.Color('#d5a49a'),groove=new T.Color('#7c4946');
+ const g=new T.Group(),light=new T.Color('#167df4'),groove=new T.Color('#8ceeff');
  for(const side of [-1,1]){
   const geo=new T.SphereGeometry(1,112,80),p=geo.attributes.position,col=[];
   for(let i=0;i<p.count;i++){
@@ -42,12 +42,12 @@ function brain(){
    const c=light.clone().lerp(groove,crease*.74);col.push(c.r,c.g,c.b);
   }
   geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.computeVertexNormals();
-  mesh(g,geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.76}));
+  mesh(g,geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.52,emissive:0x003b9e,emissiveIntensity:.30}));
  }
  const folia=new T.SphereGeometry(.38,64,40),p=folia.attributes.position;
  for(let i=0;i<p.count;i++){const y=p.getY(i),r=1-.055*Math.pow(Math.sin(y*100),8);p.setXYZ(i,p.getX(i)*r,y*.64,p.getZ(i)*r)}
- folia.computeVertexNormals();mesh(g,folia,mat('#b78377'),.12,-.56,-.35);
- ball(g,.20,.05,-.70,-.12,mat('#b99b87'),.55,1.65,.72);g.rotation.z=-.08;return g;
+ folia.computeVertexNormals();mesh(g,folia,mat('#2879bd'),.12,-.56,-.35);
+ ball(g,.20,.05,-.70,-.12,mat('#62b5ed'),.55,1.65,.72);g.rotation.z=-.08;return g;
 }
 function dna(){
  const g=new T.Group(),back=mat('#d6d3bb'),bases=['#d27842','#489b92','#728bc7','#c9b04c'].map(c=>mat(c,.42));

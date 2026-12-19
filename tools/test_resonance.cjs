@@ -24,16 +24,16 @@ function harness({stereo=true,compressor=true}={}){
  "\n;globalThis.api={motifs,pitch,panAt,sound,get previous(){return previous},get voices(){return voices},get output(){return output},set enabled(v){enabled=v},set volume(v){volume=v},set spatial(v){spatial=v}};",ctx);
  return {...ctx.api,api:ctx.api,log,doc:ctx.document};
 }
-test('28 unique action patterns; 2,800 successive pitches never repeat',()=>{
- const {api}=harness();assert.equal(Object.keys(api.motifs).length,28);
- const signatures=new Set(Object.values(api.motifs).map(JSON.stringify));assert.equal(signatures.size,28);
+test('34 unique action patterns; 3,400 successive pitches never repeat',()=>{
+ const {api}=harness();assert.equal(Object.keys(api.motifs).length,34);
+ const signatures=new Set(Object.values(api.motifs).map(JSON.stringify));assert.equal(signatures.size,34);
  let previous=0,n=0;
  for(const [notes] of Object.values(api.motifs))for(let i=0;i<100;i++){
   const next=api.pitch(notes[0],i,previous,()=>.4);
   assert(Number.isFinite(next)&&Math.abs(next-previous)>18);
   previous=next;n++;
  }
- assert.equal(n,2800)
+ assert.equal(n,3400)
 });
 test('stereo field, clamped edges, center keyboard and invalid coordinate',()=>{
  const {api,log}=harness();assert.equal(api.panAt(0,1000),-.72);assert.equal(api.panAt(500,1000),0);assert.equal(api.panAt(1000,1000),.72);assert.equal(api.panAt(NaN,1000),0);

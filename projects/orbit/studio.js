@@ -34,6 +34,12 @@ function setEnabled(value){enabled=value;write(local,'vr.sound',enabled?'on':'of
 sync();
 // Notes, waveform, envelope length, note spacing, level: 26 recognisable families.
 const motifs={
+ identity:[[659,988,1318],'sine',.13,.038,.058],
+ neural:[[740,1110,1480],'sine',.13,.032,.055],
+ helix:[[392,587,392,784],'triangle',.092,.036,.054],
+ pixel:[[440,660,550],'triangle',.085,.033,.047],
+ gravity:[[330,247,165],'sine',.165,.045,.062],
+ machinery:[[196,392,294],'triangle',.12,.038,.068],
  research:[[784,1175,1568],'sine',.164,.04,.05],
  success:[[523,659,784,1046],'sine',.108,.054,.062],
  nav:[[880,1320],'sine',.108,.025,.05],play:[[392,587,784],'sine',.155,.045,.070],
@@ -103,6 +109,13 @@ function motif(el){
  if(match('#aiLanguage,[lang]'))return 'language';
  if(match('a[download]'))return 'download';
  if(match('.res-done'))return 'close';
+ const order=['portrait','brain','dna','mac','mainframe','blackhole'];
+ const cues={portrait:'identity',brain:'neural',dna:'helix',mac:'pixel',mainframe:'machinery',blackhole:'gravity'};
+ const current=document.documentElement.dataset.heroScene||'portrait';
+ if(match('#reconstruct'))return cues.portrait;
+ if(match('#systemVariant'))return cues[current==='mac'?'mainframe':'mac'];
+ if(match('.shape-button')&&el.dataset.sceneCue)return cues[el.dataset.sceneCue]||'star';
+ if(match('#previousShape,#nextShape')){const i=Math.max(0,order.indexOf(current));return cues[order[(i+(el.id==='nextShape'?1:5))%6]]}
  if(match('#previousShape,#storyPrev'))return 'prev';
  if(match('#nextShape,#storyNext'))return 'next';
  if(match('.shape-button,#systemVariant,#reconstruct,#mind canvas,.universe-related button'))return 'star';
@@ -212,7 +225,7 @@ if(slot){
  $('.hero-art').addEventListener('touchend',e=>{
   if(!touch)return;
   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2){sound(dx<0?'next':'prev',0,panAt(e.changedTouches[0].clientX,innerWidth));$(dx<0?'#nextShape':'#previousShape').click()}
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2){sound(motif($(dx<0?'#nextShape':'#previousShape')),0,panAt(e.changedTouches[0].clientX,innerWidth));$(dx<0?'#nextShape':'#previousShape').click()}
   touch=null;
  },{passive:true});
  const dialog=$('#detailDialog');

@@ -659,3 +659,9 @@ body.cosmic :is(.eyebrow,.kicker,.shape-label) {font-family:ui-monospace,SFMono-
 .cosmic #home .hero-art {background:radial-gradient(ellipse at 55% 50%,rgba(var(--rim),.085),transparent 69%)}
 [data-hero-scene=blackhole] #home .hero-art {--rim:255,166,79;--halo:153,74,25}
 [data-hero-scene=blackhole] #home #heroCanvas {filter:brightness(1.18)}
+
+/* METAMORPH: the supplied brain reference blends into Cosmic Studio without a black rectangle. */
+.cosmic #brainReference{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:53% 50%;z-index:3;opacity:0;pointer-events:none;mix-blend-mode:screen;padding:clamp(8px,2vw,34px);box-sizing:border-box}
+[data-hero-scene=portrait] .cosmic #heroCanvas{filter:brightness(1.42) saturate(1.1)}
+[data-hero-scene=brain] .cosmic #home .hero-art{background:radial-gradient(ellipse at 55% 50%,#114a8733,transparent 70%)}
+@media(prefers-reduced-motion:reduce){.cosmic #brainReference{transform:none!important}}
