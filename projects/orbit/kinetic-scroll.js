@@ -13,9 +13,9 @@ export function startKineticScroll(){
  const root=document.documentElement,main=document.querySelector('main'),home=document.querySelector('#home');
  if(!main||!home||!('IntersectionObserver'in window))return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),contrast=matchMedia('(prefers-contrast: more)');
- const active=new Set(),known=new Set(),offsets=new WeakMap();let frame=0;
+ const active=new Set(),known=new Set(),offsets=new WeakMap(),last=new WeakMap();let frame=0;
  const allowed=()=>!reduce.matches&&!contrast.matches&&!root.classList.contains('reduce-motion')&&root.dataset.fluxMotion!=='off'&&!document.hidden&&!document.querySelector('dialog[open]');
- const clear=el=>{for(const prop of ['--cortex-shift','--cortex-cut','--cortex-light'])el.style.removeProperty(prop);offsets.delete(el)};
+ const clear=el=>{for(const prop of ['--cortex-shift','--cortex-cut','--cortex-light'])el.style.removeProperty(prop);offsets.delete(el);last.delete(el)};
  const schedule=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(update)};
  const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){if(isIntersecting)active.add(target);else{active.delete(target);clear(target)}}
@@ -23,8 +23,8 @@ export function startKineticScroll(){
  },{rootMargin:'80px 0px'});
  function register(){
   for(const el of known)if(!el.isConnected){observer.unobserve(el);known.delete(el);active.delete(el)}
-  for(const el of main.querySelectorAll('.section h2,#projects .project,.research .paper,.mind-stage')){
-   if(known.has(el))continue;known.add(el);el.dataset.cortexMotion=el.matches('h2')?'title':el.matches('.project')?'photo':el.matches('.paper')?'paper':'universe';observer.observe(el);
+  for(const el of main.querySelectorAll('.section h2,#projects .project,.research .paper,.mind-stage,.aurora-next')){
+   if(known.has(el))continue;known.add(el);el.dataset.cortexMotion=el.matches('.aurora-next')?'bridge':el.matches('h2')?'title':el.matches('.project')?'photo':el.matches('.paper')?'paper':'universe';observer.observe(el);
   }
   schedule();
  }
@@ -36,7 +36,7 @@ export function startKineticScroll(){
    const r=el.getBoundingClientRect(),kind=el.dataset.cortexMotion;
    // Stagger each second project column; don't delay single-column mobile.
    const stagger=kind==='photo'&&innerWidth>650&&el.previousElementSibling&&[...el.parentElement.children].indexOf(el)%2?.07:0;
-   const state=scrollState(r.top-(offsets.get(el)||0),r.height,vh,stagger);
+   const state=scrollState(r.top-(offsets.get(el)||0),kind==='bridge'?vh*.35:r.height,vh,stagger);
    const focus=el.matches(':focus-within');
    writes.push([el,state,focus,kind]);
   }
@@ -44,7 +44,10 @@ export function startKineticScroll(){
   home.style.setProperty('--cortex-drift',(departure(hero.top,hero.height,vh)*38).toFixed(2)+'px');
   for(const [el,state,focus,kind] of writes){
    const shift=focus?0:state.shift,cut=focus?0:state.cut;
-   const y=kind==='title'?shift:0;offsets.set(el,y);
+   const y=kind==='title'?shift:0;
+   const value=focus?1:state.progress;
+   if(last.get(el)===value)continue;
+   last.set(el,value);offsets.set(el,y);
    el.style.setProperty('--cortex-shift',y.toFixed(2)+'px');
    el.style.setProperty('--cortex-cut',cut.toFixed(2)+'%');
    el.style.setProperty('--cortex-light',(focus?1:state.progress).toFixed(3));
